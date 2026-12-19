@@ -4,7 +4,7 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.sensors.external_task import ExternalTaskSensor
 
-with DAG("external_sensor", start_date=pendulum.datetime(2024, 1, 1), schedule_interval="@daily", catchup=False) as dag:
+with DAG("external_sensor", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False) as dag:
     wait_for_orders = ExternalTaskSensor(
         task_id="wait_for_orders",
         external_dag_id="orders_daily",
