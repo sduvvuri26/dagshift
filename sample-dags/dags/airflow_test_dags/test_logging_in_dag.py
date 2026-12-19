@@ -19,9 +19,10 @@ from __future__ import annotations
 
 import logging
 
-from airflow.models.dag import DAG
-from airflow.operators.python import PythonOperator
-from airflow.utils.timezone import datetime
+import pendulum
+
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +37,12 @@ def test_logging_fn(**kwargs):
     print("Log from Print statement")
 
 
-dag = DAG(dag_id="test_logging_dag", schedule=None, start_date=datetime(2016, 1, 1))
+dag = DAG(
+    dag_id="test_logging_dag",
+    schedule=None,
+    start_date=pendulum.datetime(2016, 1, 1, tz="UTC"),
+    catchup=True,
+)
 
 PythonOperator(
     task_id="test_task",
