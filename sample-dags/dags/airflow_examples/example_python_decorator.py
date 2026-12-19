@@ -29,8 +29,8 @@ from pprint import pprint
 
 import pendulum
 
-from airflow.decorators import dag, task
-from airflow.operators.python import is_venv_installed
+from airflow.providers.standard.operators.python import is_venv_installed
+from airflow.sdk import dag, task
 
 log = logging.getLogger(__name__)
 
