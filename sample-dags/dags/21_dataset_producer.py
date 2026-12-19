@@ -1,10 +1,9 @@
 """Publish the cleaned orders table for downstream consumers."""
 import pendulum
-from airflow import DAG
-from airflow.datasets import Dataset
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG, Asset
 
-ORDERS = Dataset("file:///data/warehouse/orders.parquet")
+ORDERS = Asset("file:///data/warehouse/orders.parquet")
 
 with DAG("dataset_producer", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False):
     BashOperator(
