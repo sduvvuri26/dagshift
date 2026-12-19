@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import pendulum
 
-from airflow.models.dag import DAG
+from airflow.sdk import DAG
 
 args = {"owner": "airflow", "retries": 3, "start_date": pendulum.datetime(2022, 1, 1)}
 
@@ -27,12 +27,12 @@ tree_dag = DAG(
     dag_id="test_tree_view",
     default_args=args,
     schedule="0 0 * * *",
-    default_view="grid",
+    catchup=True,
 )
 
 graph_dag = DAG(
     dag_id="test_graph_view",
     default_args=args,
     schedule="0 0 * * *",
-    default_view="graph",
+    catchup=True,
 )
