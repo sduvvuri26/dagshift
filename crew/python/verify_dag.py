@@ -3,6 +3,7 @@
 import ast
 import inspect
 import json
+import os
 import re
 import sys
 
@@ -132,8 +133,30 @@ def check_parse(path, add):
         add("parse", 0, "no DAG found in file")
 
 
+def emit(path, version, findings):
+    result = {"file": path, "airflow": version, "passed": not findings, "findings": findings}
+    sys.stdout.write("@@RESULT@@" + json.dumps(result) + "\n")
+    sys.stdout.flush()
+
+
+def resolve_inside(argument, root):
+    """The real path of `argument` when it lies inside `root`, else None."""
+    base = os.path.realpath(root)
+    resolved = os.path.realpath(os.path.join(base, argument))
+    if resolved == base or not resolved.startswith(base + os.sep):
+        return None
+    return resolved
+
+
 def main():
-    path = sys.argv[1]
+    argument = sys.argv[1]
+    root = sys.argv[2] if len(sys.argv) > 2 else os.getcwd()
+    path = resolve_inside(argument, root)
+    if path is None:
+        message = f"refusing to read {argument}: it is outside {os.path.realpath(root)}"
+        sys.stderr.write(message + "\n")
+        emit(argument, "unknown", [{"check": "checker", "line": 0, "message": message}])
+        sys.exit(2)
     found = set()
 
     def add(check, line, message):
@@ -155,9 +178,7 @@ def main():
         add("parse", 0, f"cannot read file: {exc}")
     check_parse(path, add)
     findings = [{"check": c, "line": ln, "message": m} for ln, c, m in sorted(found)]
-    result = {"file": path, "airflow": version, "passed": not findings, "findings": findings}
-    sys.stdout.write("@@RESULT@@" + json.dumps(result) + "\n")
-    sys.stdout.flush()
+    emit(argument, version, findings)
 
 
 if __name__ == "__main__":

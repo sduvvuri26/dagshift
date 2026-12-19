@@ -33,6 +33,13 @@ interface IssuesBody {
   issues?: { rule?: string; severity?: string; line?: number; message?: string; component?: string }[];
 }
 
+/** Drop trailing "/" characters without a regular expression (no backtracking on long runs of slashes). */
+function trimTrailingSlashes(text: string): string {
+  let end = text.length;
+  while (end > 0 && text[end - 1] === "/") end -= 1;
+  return text.slice(0, end);
+}
+
 async function getJson<T>(fetchFn: typeof fetch, url: string, token: string): Promise<T> {
   const res = await fetchFn(url, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
@@ -57,7 +64,7 @@ export async function scanAndGate(
   const sonar = config.sonar;
   if (!sonar) return { status: "SKIPPED", issues: [], url: "", detail: ["Sonar is not configured"] };
 
-  const host = sonar.host.replace(/\/+$/, "");
+  const host = trimTrailingSlashes(sonar.host);
   const url = `${host}/dashboard?${new URLSearchParams({ id: sonar.projectKey, pullRequest: String(prNumber) })}`;
   const [command, ...baseArgs] = fillCommand(process.env.DAGSHIFT_SONAR_SCANNER ?? DEFAULT_SCANNER, {});
   if (!command) return { status: "SCAN_FAILED", issues: [], url, detail: ["scanner command is empty"] };

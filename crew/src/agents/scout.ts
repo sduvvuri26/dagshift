@@ -17,7 +17,7 @@ export function dagFilesUnder(root: string): string[] {
       const parts = path.split("/");
       return path.endsWith(".py") && parts.every((part) => !part.startsWith("_") && !part.startsWith("."));
     })
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 }
 
 /** Scan every DAG once and fill the queue, riskiest last. Does nothing when the queue was already built. */

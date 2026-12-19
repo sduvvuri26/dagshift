@@ -140,16 +140,23 @@ export function parseTirionOutput(stdout: string): TirionOutput {
 
 /** Parse "resets at <time>" or "resets in 2h 30m" out of a limit message. */
 export function parseResetTime(text: string, now: Date = new Date()): Date | undefined {
-  const relative = /resets?\s+in\s+(?:(\d+)\s*h\w*)?\s*(?:(\d+)\s*m\w*)?/i.exec(text);
-  if (relative && (relative[1] || relative[2])) {
-    const ms = (Number(relative[1] ?? 0) * 60 + Number(relative[2] ?? 0)) * 60_000;
-    return new Date(now.getTime() + ms);
+  // Bounded quantifiers and a short tail keep every match linear in the input.
+  const lead = /resets?\s{1,10}in\b/i.exec(text);
+  if (lead) {
+    const tail = text.slice(lead.index + lead[0].length, lead.index + lead[0].length + 60);
+    const hours = /(\d{1,4})\s{0,5}h/i.exec(tail)?.[1];
+    const minutes = /(\d{1,4})\s{0,5}m/i.exec(tail)?.[1];
+    if (hours || minutes) {
+      const ms = (Number(hours ?? 0) * 60 + Number(minutes ?? 0)) * 60_000;
+      return new Date(now.getTime() + ms);
+    }
   }
-  const at = /resets?\s+(?:at\s+)?([^\n(]+)/i.exec(text);
+  const at = /resets?\s{1,10}(?:at\s{1,10})?([^\n(]+)/i.exec(text);
   const epoch = /limit reached\|(\d{10})/i.exec(text);
   if (epoch?.[1]) return new Date(Number(epoch[1]) * 1000);
   if (!at?.[1]) return undefined;
-  const candidate = at[1].trim().replace(/[.,;]+$/, "");
+  let candidate = at[1].trim();
+  while (candidate !== "" && ".,;".includes(candidate.slice(-1))) candidate = candidate.slice(0, -1);
   if (/\d{4}/.test(candidate)) {
     const parsed = Date.parse(candidate);
     if (!Number.isNaN(parsed)) return new Date(parsed);

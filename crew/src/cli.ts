@@ -127,7 +127,11 @@ function status(io: Output): number {
 }
 
 /** Run the command line; returns the process exit code. */
-export async function cli(argv: string[], io: Output = { out: console.log, err: console.error }): Promise<number> {
+function consoleOutput(): Output {
+  return { out: console.log, err: console.error };
+}
+
+export async function cli(argv: string[], io: Output = consoleOutput()): Promise<number> {
   const [command, ...rest] = argv;
   switch (command) {
     case undefined:

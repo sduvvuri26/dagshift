@@ -19,7 +19,11 @@ export function worktreeFor(config: CrewConfig, file: string): string {
 /** Reuse the DAG's worktree if present; otherwise add it, creating the branch from the base branch only if missing. */
 export async function ensureWorktree(config: CrewConfig, file: string): Promise<string> {
   const path = worktreeFor(config, file);
-  if (existsSync(join(path, ".git"))) return path;
+  if (!existsSync(join(path, ".git"))) await addWorktree(config, file, path);
+  return path;
+}
+
+async function addWorktree(config: CrewConfig, file: string, path: string): Promise<void> {
   const branch = branchFor(config, file);
   mkdirSync(join(config.stateDir, "worktrees"), { recursive: true });
   await exec("git", ["worktree", "prune"], { cwd: config.repoDir });
@@ -29,7 +33,6 @@ export async function ensureWorktree(config: CrewConfig, file: string): Promise<
   } else {
     await mustExec("git", ["worktree", "add", "-b", branch, path, config.baseBranch], { cwd: config.repoDir });
   }
-  return path;
 }
 
 export async function cleanWorktree(worktree: string): Promise<void> {
