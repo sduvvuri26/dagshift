@@ -21,12 +21,10 @@ A DAG with subdag for testing purpose.
 
 from __future__ import annotations
 
-import warnings
 from datetime import datetime, timedelta
 
-from airflow.models.dag import DAG
-from airflow.operators.empty import EmptyOperator
-from airflow.operators.subdag import SubDagOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.sdk import DAG, TaskGroup
 
 DAG_NAME = "test_subdag_operator"
 
@@ -37,24 +35,17 @@ DEFAULT_TASK_ARGS = {
 }
 
 
-def subdag(parent_dag_name, child_dag_name, args):
+def section_group(group_id):
     """
-    Create a subdag.
+    Create a task group (replaces the former subdag).
     """
-    dag_subdag = DAG(
-        dag_id=f"{parent_dag_name}.{child_dag_name}",
-        default_args=args,
-        schedule="@daily",
-    )
+    with TaskGroup(group_id=group_id) as group:
+        for i in range(2):
+            EmptyOperator(
+                task_id=f"{group_id}-task-{i + 1}",
+            )
 
-    for i in range(2):
-        EmptyOperator(
-            task_id=f"{child_dag_name}-task-{i + 1}",
-            default_args=args,
-            dag=dag_subdag,
-        )
-
-    return dag_subdag
+    return group
 
 
 with DAG(
@@ -63,21 +54,13 @@ with DAG(
     max_active_runs=1,
     default_args=DEFAULT_TASK_ARGS,
     schedule=timedelta(minutes=1),
+    catchup=True,
 ):
     start = EmptyOperator(
         task_id="start",
     )
 
-    with warnings.catch_warnings():
-        warnings.filterwarnings(
-            "ignore",
-            message=r"This class is deprecated\. Please use `airflow\.utils\.task_group\.TaskGroup`\.",
-        )
-        section_1 = SubDagOperator(
-            task_id="section-1",
-            subdag=subdag(DAG_NAME, "section-1", DEFAULT_TASK_ARGS),
-            default_args=DEFAULT_TASK_ARGS,
-        )
+    section_1 = section_group("section-1")
 
     some_other_task = EmptyOperator(
         task_id="some-other-task",
