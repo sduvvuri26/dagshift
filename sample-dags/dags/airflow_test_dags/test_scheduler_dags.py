@@ -19,8 +19,8 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from airflow.models.dag import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.sdk import DAG
 from airflow.utils import timezone
 
 DEFAULT_DATE = timezone.datetime(2016, 1, 1)
@@ -31,6 +31,7 @@ dag1 = DAG(
     dag_id="test_start_date_scheduling",
     start_date=timezone.utcnow() + timedelta(days=1),
     schedule=timedelta(days=1),
+    catchup=True,
 )
 dag1_task1 = EmptyOperator(task_id="dummy", dag=dag1, owner="airflow")
 
@@ -38,6 +39,7 @@ dag2 = DAG(
     dag_id="test_task_start_date_scheduling",
     start_date=DEFAULT_DATE,
     schedule=timedelta(days=1),
+    catchup=True,
 )
 dag2_task1 = EmptyOperator(
     task_id="dummy1", dag=dag2, owner="airflow", start_date=DEFAULT_DATE + timedelta(days=3)
