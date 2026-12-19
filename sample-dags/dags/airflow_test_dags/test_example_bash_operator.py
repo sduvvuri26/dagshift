@@ -19,14 +19,15 @@ from __future__ import annotations
 
 import datetime
 
-from airflow.models.dag import DAG
-from airflow.operators.bash import BashOperator
-from airflow.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.sdk import DAG
 
 dag = DAG(
     dag_id="test_example_bash_operator",
     default_args={"owner": "airflow", "retries": 3, "start_date": datetime.datetime(2022, 1, 1)},
     schedule="0 0 * * *",
+    catchup=True,
     dagrun_timeout=datetime.timedelta(minutes=60),
 )
 
@@ -48,4 +49,4 @@ task = BashOperator(
 task.set_downstream(run_this_last)
 
 if __name__ == "__main__":
-    dag.cli()
+    dag.test()
