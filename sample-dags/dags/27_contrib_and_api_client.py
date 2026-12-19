@@ -10,5 +10,5 @@ def trigger_reorder():
     client.trigger_dag(dag_id="weekly_reorder", run_id="manual-reorder")
 
 
-with DAG("contrib_and_api_client", start_date=pendulum.datetime(2024, 1, 1), schedule_interval="@weekly", catchup=False):
+with DAG("contrib_and_api_client", start_date=pendulum.datetime(2024, 1, 1), schedule="@weekly", catchup=False):
     PythonOperator(task_id="trigger_reorder", python_callable=trigger_reorder)
