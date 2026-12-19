@@ -40,10 +40,24 @@ node src/cli.ts check ../sample-dags/dags/01_weather_ingest.py   # exit 1: it ha
 cd .. && make test                 # unit and end-to-end tests with a stand-in Tirion, no tokens
 make night                         # run the crew; output is also kept in .dagshift/night.log
 make report                        # rebuild .dagshift/report/index.html and summary.md
+make reset                         # dry run: print what a clean re-run would remove
+make reset ARGS=--yes              # do it
 ```
 
-Commands: `dagshift run`, `dagshift check <dag.py>`, `dagshift report`, `dagshift status`, `dagshift --version`.
-`dagshift --help` lists every environment variable.
+Commands: `dagshift run`, `dagshift check <dag.py>`, `dagshift report`, `dagshift status`, `dagshift reset [--yes]`,
+`dagshift --version`. `dagshift --help` lists every environment variable.
+
+### Clean re-runs: `dagshift reset`
+
+`dagshift reset` (or `make reset`, which reads `.env` like `make night`) gets you back to a blank slate:
+
+- It lists the open PRs in `DAGSHIFT_GITHUB_REPO` whose head branch starts with the branch prefix (default `dagshift/`),
+  prints each one, closes it with the comment "Closed by dagshift reset before a new run" and deletes its remote branch.
+- It deletes the local branches with that prefix, prunes git worktrees and removes the crew state in `.dagshift/`: the
+  ledger, worktrees, tasks, report and `night.log` (like `make clean`).
+- It never touches `main` (or the base branch), other branches, PRs from other prefixes or PRs from forks.
+- Without `--yes` it only prints what it would do. If GitHub fails, it stops before touching anything local, so you can
+  run it again.
 
 ## How the three tools are used
 

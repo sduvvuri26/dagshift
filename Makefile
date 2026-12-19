@@ -46,6 +46,14 @@ report:
 	  export DAGSHIFT_REPO_DIR="$${DAGSHIFT_REPO_DIR:-$(CURDIR)}"; \
 	  cd crew && node src/cli.ts report
 
+# Prepare a clean re-run: close the crew's open PRs, delete its branches and clear its state. Reads .env like night.
+# Without ARGS=--yes it only prints what it would do:  make reset  /  make reset ARGS=--yes
+.PHONY: reset
+reset:
+	set -a; [ -f .env ] && . ./.env; set +a; \
+	  export DAGSHIFT_REPO_DIR="$${DAGSHIFT_REPO_DIR:-$(CURDIR)}"; \
+	  cd crew && node src/cli.ts reset $(ARGS)
+
 .PHONY: clean
 clean:
 	-git worktree prune

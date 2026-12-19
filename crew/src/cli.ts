@@ -8,6 +8,7 @@ import { loadConfig } from "./config.ts";
 import { main } from "./crew.ts";
 import { Ledger } from "./ledger.ts";
 import { summarize, writeReport } from "./report.ts";
+import { reset } from "./reset.ts";
 
 export interface Output {
   out: (line: string) => void;
@@ -21,6 +22,9 @@ Usage:
   dagshift check <dag.py>      Check one DAG against Airflow 3. Exit 1 when it has problems.
   dagshift report              Rebuild <state dir>/report/index.html and summary.md from the ledger.
   dagshift status              Print the ledger: counts and one line per DAG.
+  dagshift reset [--yes]       Prepare a clean re-run: close the crew's open PRs and delete their branches, delete the
+                               local crew branches, prune worktrees and remove the crew state. Without --yes it only
+                               prints what it would do.
   dagshift --version           Print the version.
   dagshift --help              Print this text.
 
@@ -126,11 +130,25 @@ function status(io: Output): number {
   }
 }
 
-/** Run the command line; returns the process exit code. */
+async function resetCommand(args: string[], io: Output): Promise<number> {
+  if (args.some((arg) => arg !== "--yes")) {
+    io.err("usage: dagshift reset [--yes]");
+    return 2;
+  }
+  try {
+    await reset(loadConfig(), { yes: args.includes("--yes"), out: io.out });
+    return 0;
+  } catch (err) {
+    io.err(`dagshift: reset failed: ${err instanceof Error ? err.message : String(err)}`);
+    return 1;
+  }
+}
+
 function consoleOutput(): Output {
   return { out: console.log, err: console.error };
 }
 
+/** Run the command line; returns the process exit code. */
 export async function cli(argv: string[], io: Output = consoleOutput()): Promise<number> {
   const [command, ...rest] = argv;
   switch (command) {
@@ -153,6 +171,8 @@ export async function cli(argv: string[], io: Output = consoleOutput()): Promise
       return report(io);
     case "status":
       return status(io);
+    case "reset":
+      return resetCommand(rest, io);
     default:
       io.err(`dagshift: unknown command "${command}"\n\n${HELP}`);
       return 2;

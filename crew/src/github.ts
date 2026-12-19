@@ -25,6 +25,8 @@ async function call<T>(
   method: string,
   path: string,
   body?: unknown,
+  /** Statuses that are not errors: the call then returns undefined. */
+  tolerate: readonly number[] = [],
 ): Promise<T> {
   const res = await fetchFn(`${API}${path}`, {
     method,
@@ -38,10 +40,13 @@ async function call<T>(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  if (tolerate.includes(res.status)) return undefined as T;
   if (!res.ok) {
     const text = (await res.text()).slice(0, 300);
     throw new Error(`GitHub ${method} ${path} failed with ${res.status}: ${text}`);
   }
+  // 204 No Content (for example after deleting a branch) has no body to read.
+  if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
 
@@ -146,6 +151,55 @@ export async function updatePr(
   if (input.title !== undefined) change.title = input.title;
   if (input.body !== undefined) change.body = input.body;
   await call<PullBody>(gh, fetchFn, "PATCH", `/repos/${gh.repo}/pulls/${number}`, change);
+}
+
+export interface OpenPr {
+  number: number;
+  url: string;
+  title: string;
+  /** Name of the PR's head branch. */
+  branch: string;
+  /** True when the head branch lives in the same repository (not in a fork). */
+  sameRepo: boolean;
+}
+
+interface OpenPrBody extends PullBody {
+  title?: string;
+  head?: { sha?: string; ref?: string; repo?: { full_name?: string } | null };
+}
+
+const PAGE_SIZE = 100;
+const MAX_PAGES = 20;
+
+/** Every open PR of the repository (all pages). */
+export async function listOpenPrs(gh: GithubConfig, fetchFn: typeof fetch = fetch): Promise<OpenPr[]> {
+  const found: OpenPr[] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const query = new URLSearchParams({ state: "open", per_page: String(PAGE_SIZE), page: String(page) });
+    const batch = await call<OpenPrBody[]>(gh, fetchFn, "GET", `/repos/${gh.repo}/pulls?${query}`);
+    for (const pr of batch) {
+      found.push({
+        number: pr.number,
+        url: pr.html_url,
+        title: pr.title ?? "",
+        branch: pr.head?.ref ?? "",
+        sameRepo: (pr.head?.repo?.full_name ?? "").toLowerCase() === gh.repo.toLowerCase(),
+      });
+    }
+    if (batch.length < PAGE_SIZE) break;
+  }
+  return found;
+}
+
+/** Close a PR without merging it. Only `dagshift reset` calls this. */
+export async function closePr(gh: GithubConfig, number: number, fetchFn: typeof fetch = fetch): Promise<void> {
+  await call<PullBody>(gh, fetchFn, "PATCH", `/repos/${gh.repo}/pulls/${number}`, { state: "closed" });
+}
+
+/** Delete a branch of the repository; a branch that is already gone is not an error. */
+export async function deleteBranch(gh: GithubConfig, branch: string, fetchFn: typeof fetch = fetch): Promise<void> {
+  const ref = branch.split("/").map(encodeURIComponent).join("/");
+  await call<unknown>(gh, fetchFn, "DELETE", `/repos/${gh.repo}/git/refs/heads/${ref}`, undefined, [404, 422]);
 }
 
 /** Add a comment to a PR (PR comments live on the issues API). */
