@@ -27,8 +27,9 @@ with DAG(
     schedule="0 0 * * *",
     catchup=True,
     params={
-        # a mandatory str param but pass None as value which is invalid
-        "str_param": Param(default=None, type="string", minLength=2, maxLength=4),
+        # Airflow 3 refuses a scheduled Dag whose params lack a valid default,
+        # so use a string that satisfies minLength=2 and maxLength=4.
+        "str_param": Param(default="abc", type="string", minLength=2, maxLength=4),
     },
 ) as the_dag:
 
