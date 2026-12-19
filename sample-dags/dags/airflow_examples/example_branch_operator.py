@@ -29,12 +29,11 @@ from pathlib import Path
 
 import pendulum
 
-from airflow.operators.python import is_venv_installed
+from airflow.providers.standard.operators.python import is_venv_installed
 
 if is_venv_installed():
-    from airflow.models.dag import DAG
-    from airflow.operators.empty import EmptyOperator
-    from airflow.operators.python import (
+    from airflow.providers.standard.operators.empty import EmptyOperator
+    from airflow.providers.standard.operators.python import (
         BranchExternalPythonOperator,
         BranchPythonOperator,
         BranchPythonVirtualenvOperator,
@@ -42,8 +41,7 @@ if is_venv_installed():
         PythonOperator,
         PythonVirtualenvOperator,
     )
-    from airflow.utils.edgemodifier import Label
-    from airflow.utils.trigger_rule import TriggerRule
+    from airflow.sdk import DAG, Label, TriggerRule
 
     PATH_TO_PYTHON_BINARY = sys.executable
 
@@ -53,7 +51,6 @@ if is_venv_installed():
         catchup=False,
         schedule="@daily",
         tags=["example", "example2"],
-        orientation="TB",
     ) as dag:
         run_this_first = EmptyOperator(
             task_id="run_this_first",
