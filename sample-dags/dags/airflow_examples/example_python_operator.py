@@ -29,13 +29,13 @@ from pprint import pprint
 
 import pendulum
 
-from airflow.models.dag import DAG
-from airflow.operators.python import (
+from airflow.providers.standard.operators.python import (
     ExternalPythonOperator,
     PythonOperator,
     PythonVirtualenvOperator,
     is_venv_installed,
 )
+from airflow.sdk import DAG
 
 log = logging.getLogger(__name__)
 
