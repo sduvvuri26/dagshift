@@ -1,9 +1,8 @@
 """Run the weekend restock job only on Saturdays and Sundays."""
 import pendulum
-from airflow import DAG
-from airflow.operators.dummy import DummyOperator
-from airflow.operators.python import BranchPythonOperator
 from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.python import BranchPythonOperator
+from airflow.sdk import DAG
 
 
 def choose(**context):
