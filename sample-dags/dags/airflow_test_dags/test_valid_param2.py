@@ -18,14 +18,14 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from airflow import DAG
-from airflow.models.param import Param
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG, Param
 
 with DAG(
     "test_valid_param2",
     start_date=datetime(2021, 1, 1),
     schedule="0 0 * * *",
+    catchup=True,
     params={
         # mandatory string has default, this is how we want it!
         "str_param": Param("some_default", type="string", minLength=2, maxLength=12),
