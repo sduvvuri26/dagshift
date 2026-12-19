@@ -22,7 +22,9 @@ within a virtual environment.
 
 from __future__ import annotations
 
+import importlib.util
 import logging
+import shutil
 import sys
 import time
 from pprint import pprint
@@ -33,13 +35,17 @@ from airflow.providers.standard.operators.python import (
     ExternalPythonOperator,
     PythonOperator,
     PythonVirtualenvOperator,
-    is_venv_installed,
 )
 from airflow.sdk import DAG
 
 log = logging.getLogger(__name__)
 
 PATH_TO_PYTHON_BINARY = sys.executable
+
+
+def is_venv_installed() -> bool:
+    """Check whether virtualenv is available (removed from the standard provider in Airflow 3)."""
+    return bool(shutil.which("virtualenv") or importlib.util.find_spec("virtualenv"))
 
 
 with DAG(
