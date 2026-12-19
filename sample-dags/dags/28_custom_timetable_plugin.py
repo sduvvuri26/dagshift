@@ -1,11 +1,12 @@
 """Work out the next scheduled run time for the nightly price sync."""
 import pendulum
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
 
 
-def next_run(dag, execution_date, **_):
-    print(f"next price sync at {dag.following_schedule(execution_date)}")
+def next_run(data_interval_end, **_):
+    # The end of the current data interval is the next scheduled run time.
+    print(f"next price sync at {data_interval_end}")
 
 
 with DAG("custom_timetable_plugin", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False):
