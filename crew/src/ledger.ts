@@ -22,7 +22,7 @@ export interface DagRow {
   branch: string | null;
   pr_url: string | null;
   park_reason: string | null;
-  best_guess: number | null;
+  best_guess: string | null;
   findings_before: string | null;
   findings_after: string | null;
   ruff_before: number | null;
@@ -105,7 +105,7 @@ CREATE TABLE IF NOT EXISTS dags (
   branch TEXT,
   pr_url TEXT,
   park_reason TEXT,
-  best_guess INTEGER,
+  best_guess TEXT,
   findings_before TEXT,
   findings_after TEXT,
   ruff_before INTEGER,
