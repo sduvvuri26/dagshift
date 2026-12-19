@@ -20,8 +20,7 @@ from __future__ import annotations
 import warnings
 from datetime import datetime
 
-from airflow.models.baseoperator import BaseOperator
-from airflow.models.dag import DAG
+from airflow.sdk import DAG, BaseOperator
 
 DAG_ID = "test_dag_warnings"
 
@@ -42,7 +41,7 @@ def some_warning():
     warnings.warn("Some Warning", category=UserWarning, stacklevel=1)
 
 
-with DAG(DAG_ID, start_date=datetime(2024, 1, 1), schedule=None):
+with DAG(DAG_ID, start_date=datetime(2024, 1, 1), schedule=None, catchup=True):
     TestOperator(task_id="test-task", parameter="foo")
     TestOperator(task_id="test-task-deprecated", deprecated_parameter="bar")
 
