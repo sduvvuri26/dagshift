@@ -19,13 +19,14 @@ from __future__ import annotations
 
 import datetime
 
-from airflow.models.dag import DAG
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
 
 dag = DAG(
     dag_id="test_backfill_with_upstream_failed_task",
     default_args={"retries": 0, "start_date": datetime.datetime(2010, 1, 1)},
     schedule="0 0 * * *",
+    catchup=True,
 )
 
 failing_task = BashOperator(task_id="failing_task", bash_command="exit 1", dag=dag)
