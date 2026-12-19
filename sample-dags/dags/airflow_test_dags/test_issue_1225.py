@@ -25,9 +25,9 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-from airflow.models.dag import DAG
-from airflow.operators.empty import EmptyOperator
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
 from airflow.utils.trigger_rule import TriggerRule
 
 DEFAULT_DATE = datetime(2016, 1, 1)
@@ -43,6 +43,7 @@ def fail():
 dag1 = DAG(
     dag_id="test_backfill_pooled_task_dag",
     schedule=timedelta(days=1),
+    catchup=True,
     default_args=default_args,
 )
 dag1_task1 = EmptyOperator(
@@ -57,6 +58,7 @@ dag1_task1 = EmptyOperator(
 dag3 = DAG(
     dag_id="test_dagrun_states_fail",
     schedule=timedelta(days=1),
+    catchup=True,
     default_args=default_args,
 )
 dag3_task1 = PythonOperator(task_id="test_dagrun_fail", dag=dag3, python_callable=fail)
@@ -70,6 +72,7 @@ dag3_task2.set_upstream(dag3_task1)
 dag4 = DAG(
     dag_id="test_dagrun_states_success",
     schedule=timedelta(days=1),
+    catchup=True,
     default_args=default_args,
 )
 dag4_task1 = PythonOperator(
@@ -84,6 +87,7 @@ dag4_task2.set_upstream(dag4_task1)
 dag5 = DAG(
     dag_id="test_dagrun_states_root_fail",
     schedule=timedelta(days=1),
+    catchup=True,
     default_args=default_args,
 )
 dag5_task1 = EmptyOperator(
@@ -100,6 +104,7 @@ dag5_task2 = PythonOperator(
 dag6 = DAG(
     dag_id="test_dagrun_states_deadlock",
     schedule=timedelta(days=1),
+    catchup=True,
     default_args=default_args,
 )
 dag6_task1 = EmptyOperator(
@@ -119,6 +124,7 @@ dag6_task2.set_upstream(dag6_task1)
 dag8 = DAG(
     dag_id="test_dagrun_states_root_fail_unfinished",
     schedule=timedelta(days=1),
+    catchup=True,
     default_args=default_args,
 )
 dag8_task1 = EmptyOperator(
@@ -136,6 +142,7 @@ dag8_task2 = PythonOperator(
 dag9 = DAG(
     dag_id="test_dagrun_states_root_future",
     schedule=timedelta(days=1),
+    catchup=True,
     default_args=default_args,
 )
 dag9_task1 = EmptyOperator(
