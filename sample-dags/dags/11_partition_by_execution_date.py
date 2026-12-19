@@ -9,7 +9,7 @@ def partition_path(**context):
     print(context["execution_date"].strftime("year=%Y/month=%m/day=%d"))
 
 
-with DAG("partition_by_execution_date", start_date=pendulum.datetime(2024, 1, 1), schedule_interval="@daily", catchup=False):
+with DAG("partition_by_execution_date", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False):
     path = PythonOperator(task_id="partition_path", python_callable=partition_path)
     export = BashOperator(
         task_id="export_sales",
