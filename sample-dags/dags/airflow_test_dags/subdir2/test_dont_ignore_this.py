@@ -19,10 +19,10 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from airflow.models.dag import DAG
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
 
 DEFAULT_DATE = datetime(2019, 12, 1)
 
-dag = DAG(dag_id="test_dag_under_subdir2", start_date=DEFAULT_DATE, schedule=None)
+dag = DAG(dag_id="test_dag_under_subdir2", start_date=DEFAULT_DATE, schedule=None, catchup=True)
 task = BashOperator(task_id="task1", bash_command='echo "test dag under sub directory subdir2"', dag=dag)
