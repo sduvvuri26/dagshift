@@ -313,11 +313,11 @@ function timelineHtml(snap: Snapshot): string {
   if (started.length === 0) return `<p class="empty">No DAG has started yet.</p>`;
 
   const waits = snap.events
-    .filter((e) => e.kind === "rate-limited")
+    .filter((e) => e.kind === "rate-limited" || e.kind === "provider-retry")
     .map((e) => {
       const at = time(e.ts) ?? 0;
       const ms = Number((e.data as { waitMs?: unknown } | null)?.waitMs ?? 0);
-      return { at, end: at + (Number.isFinite(ms) ? Math.max(0, ms) : 0), dag: e.dag_file };
+      return { at, end: at + (Number.isFinite(ms) ? Math.max(0, ms) : 0), dag: e.dag_file, provider: e.kind === "provider-retry" };
     });
 
   const marks: Mark[] = [];
@@ -358,7 +358,7 @@ function timelineHtml(snap: Snapshot): string {
     .map((w) => {
       const left = pct(w.at);
       const width = Math.max(0.8, pct(Math.min(w.end, end)) - left);
-      const title = `plan usage limit: waited ${duration(w.end - w.at)}${w.dag ? ` on ${dagName(w.dag)}` : ""}`;
+      const title = `${w.provider ? "provider outage" : "plan usage limit"}: waited ${duration(w.end - w.at)}${w.dag ? ` on ${dagName(w.dag)}` : ""}`;
       return `<div class="tl-wait" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%" title="${esc(title)}"></div>`;
     })
     .join("");
@@ -373,7 +373,7 @@ ${rows}
 <div class="tl-axis"><span>${esc(clock(start))}</span><span>${esc(duration(span))}</span><span>${esc(clock(end))}</span></div>
 <div class="legend"><span><i style="background:var(--green)"></i>ready</span><span><i style="background:var(--amber)"></i>parked</span>
 <span><i style="background:var(--red)"></i>crash or resume (${marks.length})</span>
-<span><i style="background:var(--grey);opacity:.5"></i>waiting on plan usage limit (${waits.length})</span></div>
+<span><i style="background:var(--grey);opacity:.5"></i>waiting on a plan usage limit or provider outage (${waits.length})</span></div>
 </div>`;
 }
 

@@ -42,6 +42,20 @@ if (marker && !existsSync(marker)) {
   emit("failed", "Claude usage limit reached. Your limit resets at 3pm.");
 }
 
+// FAKE_TIRION_COUNTER=<file> counts the calls. The first FAKE_TIRION_STREAM_FAIL_TIMES calls fail like a provider
+// outage, the next FAKE_TIRION_PLAIN_FAIL_TIMES calls fail with an ordinary error, and later calls behave normally.
+const counterFile = process.env.FAKE_TIRION_COUNTER;
+const streamFails = Number(process.env.FAKE_TIRION_STREAM_FAIL_TIMES ?? 0);
+const plainFails = Number(process.env.FAKE_TIRION_PLAIN_FAIL_TIMES ?? 0);
+if (counterFile && streamFails + plainFails > 0) {
+  const calls = existsSync(counterFile) ? Number(readFileSync(counterFile, "utf8")) : 0;
+  writeFileSync(counterFile, String(calls + 1));
+  if (calls < streamFails) {
+    emit("failed", "provider stream failed: Claude Code stopped before it answered · try again");
+  }
+  if (calls < streamFails + plainFails) emit("failed", "fake plain failure: something broke");
+}
+
 const promptArg = valueOf("--prompt") ?? "";
 const taskFile = promptArg.startsWith("@") ? promptArg.slice(1) : undefined;
 const cwd = resolve(valueOf("--cd") ?? process.cwd());

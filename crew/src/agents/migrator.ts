@@ -31,7 +31,28 @@ export const RATE_LIMIT_PATTERNS: readonly RegExp[] = [
   /resets? at/i,
 ];
 
-export type TirionStatus = "ok" | "timed_out" | "asked" | "rate_limited" | "failed";
+/** A temporary provider outage: Tirion should be run again later, and the wait is not a failed pass. */
+export function isProviderOutage(text: string): boolean {
+  return (
+    /provider stream failed/i.test(text) ||
+    /stopped before it answered/i.test(text) ||
+    (/connection/i.test(text) && /lost/i.test(text)) ||
+    /overloaded/i.test(text) ||
+    /\b50[23]\b/.test(text)
+  );
+}
+
+/** Waits between provider retries, in minutes (the last one repeats), and the most a DAG waits in total. */
+const PROVIDER_BACKOFF_MIN = [1, 2, 5, 10];
+const PROVIDER_BUDGET_MS = 60 * 60_000;
+
+/** How long to wait before provider retry number `attempt` (0-based), given what was already waited; 0 means give up. */
+export function providerWaitMs(attempt: number, waitedMs: number): number {
+  const minutes = PROVIDER_BACKOFF_MIN[Math.min(attempt, PROVIDER_BACKOFF_MIN.length - 1)] ?? 10;
+  return Math.max(0, Math.min(minutes * 60_000, PROVIDER_BUDGET_MS - waitedMs));
+}
+
+export type TirionStatus = "ok" | "timed_out" | "asked" | "rate_limited" | "provider_retry" | "failed";
 
 export interface TirionOutput {
   summary: string;
@@ -196,6 +217,9 @@ export function classifyTirion(exitCode: number, timedOut: boolean, parsed: Tiri
   if (exitCode === 0 && parsed.error === undefined) return { status: "ok", resetAt: undefined };
   const limit = detectRateLimit(`${parsed.error ?? ""}\n${parsed.summary}`, now);
   if (limit.limited) return { status: "rate_limited", resetAt: limit.resetAt };
+  if (exitCode === EXIT_CONNECTION_LOST || isProviderOutage(`${parsed.error ?? ""}\n${parsed.summary}`)) {
+    return { status: "provider_retry", resetAt: undefined };
+  }
   return { status: "failed", resetAt: undefined };
 }
 
@@ -301,6 +325,8 @@ export async function migrate(
   writeFileSync(taskFile, task);
 
   let tirion: TirionRun;
+  let providerRetries = 0;
+  let providerWaitedMs = 0;
   for (;;) {
     ledger.log(AGENT, dagFile, "tirion-start", `pass ${pass}`, { taskFile });
     tirion = await runTirion(config, worktree, taskFile, task);
@@ -312,6 +338,27 @@ export async function migrate(
       sessionId: tirion.sessionId,
       summary: tirion.summary.slice(0, 2000),
     });
+    if (tirion.status === "provider_retry") {
+      await cleanWorktree(worktree);
+      const message = (tirion.error ?? tirion.summary).slice(0, 500);
+      const ms = providerWaitMs(providerRetries, providerWaitedMs);
+      if (ms <= 0) {
+        // A tool failure, not a failed pass: the crew's cooldown handles it.
+        throw new Error(
+          `Tirion's provider was unavailable on ${dagFile} for ${Math.round(PROVIDER_BUDGET_MS / 60_000)} min: ${message}`.slice(0, 1000),
+        );
+      }
+      ledger.log(AGENT, dagFile, "provider-retry", `provider outage; waiting ${Math.round(ms / 60_000)} min, then trying again`, {
+        waitMs: ms,
+        attempt: providerRetries + 1,
+        waitedMs: providerWaitedMs,
+        message,
+      });
+      providerRetries += 1;
+      providerWaitedMs += ms;
+      await sleep(ms);
+      continue;
+    }
     if (tirion.status !== "rate_limited") break;
     await cleanWorktree(worktree);
     const ms = waitMs(tirion.resetAt);

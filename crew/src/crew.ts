@@ -12,6 +12,10 @@ import type { DagToolHooks } from "./workflow.ts";
 const AGENT = "crew";
 /** Tool failures in a row that mean a tool (Tirion, git, the checker) is down, not that the DAGs are hard. */
 const HALT_AFTER_FAILURES = 3;
+/** After that many tool failures in a row the crew cools down instead of stopping, and works on afterwards. */
+const COOLDOWN_MS = 10 * 60_000;
+/** Cooldowns in a row, with no DAG finishing in between, after which the night really ends as halted. */
+const HALT_AFTER_COOLDOWNS = 6;
 
 export interface CrewOptions {
   /** Environment for `loadConfig`; defaults to `process.env`. */
@@ -87,6 +91,7 @@ export async function main(options: CrewOptions = {}): Promise<number> {
     await scoutAll(config, ledger);
     const built = createRunner(config, ledger, options.hooks);
     const failed: string[] = [];
+    let cooldowns = 0;
 
     for (;;) {
       if (stop.signal.aborted) {
@@ -125,16 +130,36 @@ export async function main(options: CrewOptions = {}): Promise<number> {
         ledger.log(AGENT, dagFile, "dag-failed", parkReason);
         failed.push(dagFile);
         if (failed.length >= HALT_AFTER_FAILURES) {
-          for (const file of failed) ledger.update(file, { status: "queued", park_reason: null, finished_at: null });
-          ledger.log(AGENT, null, "halted", `${failed.length} tool failures in a row: a tool is down; requeued ${failed.join(", ")}`, {
-            requeued: failed,
-          });
-          reason = "halted";
-          exitCode = 1;
-          break;
+          const requeued = [...failed];
+          for (const file of requeued) ledger.update(file, { status: "queued", park_reason: null, finished_at: null });
+          failed.length = 0;
+          if (cooldowns >= HALT_AFTER_COOLDOWNS) {
+            ledger.log(
+              AGENT,
+              null,
+              "halted",
+              `${HALT_AFTER_FAILURES} tool failures in a row after ${cooldowns} cooldowns: a tool is down; requeued ${requeued.join(", ")}`,
+              { requeued, cooldowns },
+            );
+            reason = "halted";
+            exitCode = 1;
+            break;
+          }
+          cooldowns += 1;
+          ledger.log(
+            AGENT,
+            null,
+            "cooldown",
+            `${requeued.length} tool failures in a row: waiting ${COOLDOWN_MS / 60_000} min, then trying again (cooldown ${cooldowns} of ${HALT_AFTER_COOLDOWNS})`,
+            { requeued, cooldown: cooldowns, waitMs: COOLDOWN_MS },
+          );
+          rebuildReport(config, ledger);
+          await (options.hooks?.sleep ? options.hooks.sleep(COOLDOWN_MS) : pause(COOLDOWN_MS, stop.signal));
+          continue;
         }
       } else {
         failed.length = 0;
+        cooldowns = 0;
       }
 
       const row = ledger.dag(dagFile);
