@@ -5,6 +5,7 @@ import { scoutAll } from "./agents/scout.ts";
 import { loadConfig } from "./config.ts";
 import type { CrewConfig } from "./config.ts";
 import { Ledger } from "./ledger.ts";
+import { writeReport } from "./report.ts";
 import { createRunner, runDag, runError } from "./workflow.ts";
 import type { DagToolHooks } from "./workflow.ts";
 
@@ -44,15 +45,11 @@ function pause(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
-/** Rebuild the morning report, if the report module exists. A report problem never stops the night. */
-async function rebuildReport(config: CrewConfig, ledger: Ledger): Promise<void> {
+/** Rebuild the morning report. A report problem never stops the night. */
+function rebuildReport(config: CrewConfig, ledger: Ledger): void {
   try {
-    const spec = new URL("./report.ts", import.meta.url).href;
-    const mod = (await import(spec)) as { writeReport?: (c: CrewConfig, l: Ledger) => unknown };
-    if (typeof mod.writeReport === "function") await mod.writeReport(config, ledger);
+    writeReport(config, ledger);
   } catch (err) {
-    const code = (err as { code?: string }).code;
-    if (code === "ERR_MODULE_NOT_FOUND") return;
     ledger.log(AGENT, null, "report-failed", message(err));
   }
 }
@@ -142,7 +139,7 @@ export async function main(options: CrewOptions = {}): Promise<number> {
 
       const row = ledger.dag(dagFile);
       ledger.log(AGENT, dagFile, "dag-finished", `${row?.status ?? "unknown"}${row?.pr_url ? ` ${row.pr_url}` : ""}`);
-      await rebuildReport(config, ledger);
+      rebuildReport(config, ledger);
       await pause(config.pauseBetweenDagsSec * 1000, stop.signal);
     }
   } catch (err) {
@@ -172,7 +169,7 @@ export async function main(options: CrewOptions = {}): Promise<number> {
     `${reason}: ${counts.ready} ready, ${counts.parked} parked, ${counts.skipped} skipped, ${counts.queued} still queued`,
     { reason, ...counts },
   );
-  await rebuildReport(config, ledger);
+  rebuildReport(config, ledger);
   ledger.endSession(reason);
   ledger.close();
   return exitCode;

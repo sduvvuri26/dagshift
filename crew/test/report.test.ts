@@ -139,6 +139,18 @@ describe("renderMarkdown", () => {
   });
 });
 
+describe("renderMarkdown best guess", () => {
+  it("leaves out the Best guess line when it is empty or the same as the park reason", () => {
+    const ledger = fixture();
+    assert.ok(renderMarkdown(ledger).includes("Best guess: Use the"), "a different guess is kept");
+    ledger.update(B, { best_guess: "  NEEDS HUMAN: the task calls <REST> and\nqueries the metadata database " });
+    assert.ok(!renderMarkdown(ledger).includes("Best guess"), "identical guess is dropped");
+    ledger.update(B, { best_guess: "" });
+    assert.ok(!renderMarkdown(ledger).includes("Best guess"), "empty guess is dropped");
+    ledger.close();
+  });
+});
+
 describe("writeReport", () => {
   it("writes index.html and summary.md under the state dir", () => {
     const stateDir = mkdtempSync(join(tmpdir(), "dagshift-report-"));

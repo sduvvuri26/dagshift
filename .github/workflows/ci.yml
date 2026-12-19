@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  AF3_VERSION: "3.4.1"
+  RUFF_VERSION: "0.16.9"
+  PY: "3.12"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history: SonarQube needs it to find new code
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: crew/package-lock.json
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install Airflow ${{ env.AF3_VERSION }} and Ruff
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.dagshift/airflow-home"
+          uv venv --python "$PY" .venv-af3
+          uv pip install --python .venv-af3/bin/python "apache-airflow==$AF3_VERSION" "ruff==$RUFF_VERSION" \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-$AF3_VERSION/constraints-$PY.txt"
+
+      - name: Install the crew
+        run: npm ci
+        working-directory: crew
+
+      - name: Typecheck
+        run: npm run typecheck
+        working-directory: crew
+
+      - name: Test with coverage
+        run: npm run test:coverage
+        working-directory: crew
+        env:
+          DAGSHIFT_AIRFLOW3_PYTHON: ${{ github.workspace }}/.venv-af3/bin/python
+          AIRFLOW_HOME: ${{ github.workspace }}/.dagshift/airflow-home
+
+      - name: Pull-the-plug test
+        run: npm run plug-test
+        working-directory: crew
+        env:
+          DAGSHIFT_AIRFLOW3_PYTHON: ${{ github.workspace }}/.venv-af3/bin/python
+          AIRFLOW_HOME: ${{ github.workspace }}/.dagshift/airflow-home
+
+      - name: SonarQube scan
+        if: ${{ env.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+            -Dsonar.qualitygate.wait=true

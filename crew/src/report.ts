@@ -425,7 +425,8 @@ export function renderMarkdown(ledger: Ledger): string {
   const needs = parked.map((d) => {
     const reason = oneLine(d.park_reason) || "no reason recorded";
     const guess = oneLine(d.best_guess);
-    return `- \`${dagName(d.dag_file).replace(/`/g, "'")}\`: ${md(reason)}${guess ? `\n  - Best guess: ${md(guess.slice(0, 300))}` : ""}`;
+    const showGuess = guess !== "" && guess !== oneLine(d.park_reason);
+    return `- \`${dagName(d.dag_file).replace(/`/g, "'")}\`: ${md(reason)}${showGuess ? `\n  - Best guess: ${md(guess.slice(0, 300))}` : ""}`;
   });
   const done = ready.map((d) => {
     const url = safeUrl(d.pr_url);
