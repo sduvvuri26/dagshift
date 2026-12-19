@@ -22,6 +22,7 @@ virtual environment.
 
 from __future__ import annotations
 
+import importlib.util
 import logging
 import sys
 import time
@@ -29,7 +30,6 @@ from pprint import pprint
 
 import pendulum
 
-from airflow.providers.standard.operators.python import is_venv_installed
 from airflow.sdk import dag, task
 
 log = logging.getLogger(__name__)
@@ -76,7 +76,7 @@ def example_python_decorator():
         run_this >> log_the_sql >> sleeping_task
     # [END howto_operator_python_kwargs]
 
-    if not is_venv_installed():
+    if importlib.util.find_spec("virtualenv") is None:
         log.warning("The virtalenv_python example task requires virtualenv, please install it.")
     else:
         # [START howto_operator_python_venv]
