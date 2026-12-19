@@ -1,10 +1,11 @@
 """Log the date window covered by each marketing campaign run."""
 import pendulum
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
 
 
-def log_window(ds, next_ds, **_):
+def log_window(ds, data_interval_end, **_):
+    next_ds = data_interval_end.strftime("%Y-%m-%d")
     print(f"campaign window: {ds} -> {next_ds}")
 
 
