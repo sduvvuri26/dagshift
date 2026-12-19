@@ -30,6 +30,8 @@ export interface DagRow {
   sonar: string | null;
   diff: string | null;
   tirion_cost_usd: number;
+  /** Part of tirion_cost_usd covered by the Claude plan. */
+  tirion_covered_usd: number;
   started_at: string | null;
   finished_at: string | null;
 }
@@ -83,6 +85,7 @@ const UPDATABLE = new Set<string>([
   "sonar",
   "diff",
   "tirion_cost_usd",
+  "tirion_covered_usd",
   "started_at",
   "finished_at",
 ]);
@@ -113,6 +116,7 @@ CREATE TABLE IF NOT EXISTS dags (
   sonar TEXT,
   diff TEXT,
   tirion_cost_usd REAL NOT NULL DEFAULT 0,
+  tirion_covered_usd REAL NOT NULL DEFAULT 0,
   started_at TEXT,
   finished_at TEXT
 );
@@ -161,6 +165,11 @@ export class Ledger {
     this.db.exec("PRAGMA journal_mode = WAL");
     this.db.exec("PRAGMA synchronous = FULL");
     this.db.exec(SCHEMA);
+    // Ledgers made before tirion_covered_usd existed get the column added.
+    const columns = rows<{ name: string }>(this.db.prepare("PRAGMA table_info(dags)").all());
+    if (!columns.some((c) => c.name === "tirion_covered_usd")) {
+      this.db.exec("ALTER TABLE dags ADD COLUMN tirion_covered_usd REAL NOT NULL DEFAULT 0");
+    }
   }
 
   /** Start a session. Any earlier session with no end time is marked `killed` and a `resume` event is logged. */
@@ -252,8 +261,12 @@ export class Ledger {
     this.db.prepare(`UPDATE dags SET ${sets} WHERE dag_file = ?`).run(...values, dagFile);
   }
 
-  addCost(dagFile: string, usd: number): void {
-    this.db.prepare("UPDATE dags SET tirion_cost_usd = tirion_cost_usd + ? WHERE dag_file = ?").run(usd, dagFile);
+  addCost(dagFile: string, usd: number, coveredUsd = 0): void {
+    this.db
+      .prepare(
+        "UPDATE dags SET tirion_cost_usd = tirion_cost_usd + ?, tirion_covered_usd = tirion_covered_usd + ? WHERE dag_file = ?",
+      )
+      .run(usd, coveredUsd, dagFile);
   }
 
   dag(dagFile: string): DagRow | undefined {

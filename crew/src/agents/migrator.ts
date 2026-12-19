@@ -36,6 +36,8 @@ export type TirionStatus = "ok" | "timed_out" | "asked" | "rate_limited" | "fail
 export interface TirionOutput {
   summary: string;
   costUsd: number;
+  /** Part of the cost the Claude plan covers (subscription_covered_usd_micros), in dollars. */
+  coveredUsd: number;
   sessionId: string | undefined;
   denied: number;
   error: string | undefined;
@@ -99,11 +101,11 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
-function findCost(usage: Record<string, unknown> | undefined): number {
-  if (!usage) return 0;
-  for (const key of ["cost_usd", "total_cost_usd", "estimated_cost_usd", "cost"]) {
-    const value = usage[key];
-    if (typeof value === "number" && Number.isFinite(value)) return value;
+/** Read a micro-dollar field from usage.session, falling back to usage.turn; returns dollars (0 when absent). */
+function usageUsd(usage: Record<string, unknown> | undefined, key: string): number {
+  for (const scope of ["session", "turn"]) {
+    const value = asRecord(usage?.[scope])?.[key];
+    if (typeof value === "number" && Number.isFinite(value)) return value / 1_000_000;
   }
   return 0;
 }
@@ -126,13 +128,14 @@ export function parseTirionOutput(stdout: string): TirionOutput {
     const denied = asRecord(obj.permissions)?.denied;
     return {
       summary: finalText || error || "",
-      costUsd: findCost(asRecord(obj.usage)),
+      costUsd: usageUsd(asRecord(obj.usage), "estimated_usd_micros"),
+      coveredUsd: usageUsd(asRecord(obj.usage), "subscription_covered_usd_micros"),
       sessionId: typeof obj.session_id === "string" ? obj.session_id : undefined,
       denied: typeof denied === "number" ? denied : 0,
       error,
     };
   }
-  return { summary: text, costUsd: 0, sessionId: undefined, denied: 0, error: undefined };
+  return { summary: text, costUsd: 0, coveredUsd: 0, sessionId: undefined, denied: 0, error: undefined };
 }
 
 /** Parse "resets at <time>" or "resets in 2h 30m" out of a limit message. */
@@ -267,11 +270,15 @@ export async function migrate(
   }
 
   const previous = pass > 1 ? lastTirionSummary(ledger, dagFile) : "";
+  // The verifier saves its feedback (remaining findings or quality-gate issues) under this meta key.
+  const saved = ledger.getMeta(`feedback:${dagFile}`)?.trim() ?? "";
   const feedback =
-    pass > 1
-      ? `Pass ${pass - 1} left these findings:\n${formatFindings(check.findings)}` +
-        (previous ? `\n\nWhat the last pass reported: ${previous}` : "")
-      : "";
+    saved !== ""
+      ? saved
+      : pass > 1
+        ? `Pass ${pass - 1} left these findings:\n${formatFindings(check.findings)}` +
+          (previous ? `\n\nWhat the last pass reported: ${previous}` : "")
+        : "";
   const task = taskPrompt(dagFile, check.findings, feedback, pass);
   const taskFile = join(config.stateDir, "tasks", `${dagStem(dagFile)}.pass${pass}.md`);
   mkdirSync(join(config.stateDir, "tasks"), { recursive: true });
@@ -281,10 +288,11 @@ export async function migrate(
   for (;;) {
     ledger.log(AGENT, dagFile, "tirion-start", `pass ${pass}`, { taskFile });
     tirion = await runTirion(config, worktree, taskFile, task);
-    ledger.addCost(dagFile, tirion.costUsd);
+    ledger.addCost(dagFile, tirion.costUsd, tirion.coveredUsd);
     ledger.log(AGENT, dagFile, "tirion-end", `${tirion.status} (exit ${tirion.exitCode})`, {
       status: tirion.status,
       costUsd: tirion.costUsd,
+      coveredUsd: tirion.coveredUsd,
       sessionId: tirion.sessionId,
       summary: tirion.summary.slice(0, 2000),
     });

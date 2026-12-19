@@ -22,7 +22,7 @@ function emit(status, text, extra = {}) {
     exit_classification: failed ? "failure" : "success",
     tools: { calls: 1, successes: 1, errors: 0, denials: 0 },
     permissions: { mode: "fail-on-ask", auto_approved: 0, denied: 0 },
-    usage: { cost_usd: 0 },
+    usage: { turn: { estimated_usd_micros: 0 }, session: { estimated_usd_micros: 0 } },
     model_steps: 1,
     ...extra,
   };

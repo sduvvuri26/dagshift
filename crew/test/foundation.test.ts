@@ -113,9 +113,10 @@ describe("Ledger", () => {
   it("addCost accumulates", () => {
     const ledger = new Ledger(join(tempDir(), "ledger.db"), { echo: false });
     ledger.upsertQueued("a.py", 1);
-    ledger.addCost("a.py", 0.25);
+    ledger.addCost("a.py", 0.25, 0.25);
     ledger.addCost("a.py", 0.5);
     assert.equal(ledger.dag("a.py")?.tirion_cost_usd, 0.75);
+    assert.equal(ledger.dag("a.py")?.tirion_covered_usd, 0.25);
     ledger.close();
   });
 

@@ -52,7 +52,10 @@ const COMPLETED = JSON.stringify({
   exit_classification: "success",
   tools: { calls: 3, successes: 3, errors: 0, denials: 0 },
   permissions: { mode: "fail-on-ask", auto_approved: 0, denied: 0 },
-  usage: { cost_usd: 0.42 },
+  usage: {
+    turn: { estimated_usd_micros: 420000, subscription_covered_usd_micros: 400000 },
+    session: { estimated_usd_micros: 420000, subscription_covered_usd_micros: 400000 },
+  },
   model_steps: 4,
   final_text: "Migrated the DAG.",
   session_id: "sess_abc",
@@ -63,6 +66,7 @@ describe("parseTirionOutput", () => {
     assert.deepEqual(parseTirionOutput(COMPLETED), {
       summary: "Migrated the DAG.",
       costUsd: 0.42,
+      coveredUsd: 0.4,
       sessionId: "sess_abc",
       denied: 0,
       error: undefined,
@@ -87,10 +91,25 @@ describe("parseTirionOutput", () => {
     assert.deepEqual(parseTirionOutput("  something went wrong\n"), {
       summary: "something went wrong",
       costUsd: 0,
+      coveredUsd: 0,
       sessionId: undefined,
       denied: 0,
       error: undefined,
     });
+  });
+
+  it("reads cost and plan-covered cost from usage.session in micro-dollars", () => {
+    const usage = { estimated_usd_micros: 61728, subscription_covered_usd_micros: 61728 };
+    const parsed = parseTirionOutput(JSON.stringify({ usage: { turn: usage, session: usage } }));
+    assert.equal(parsed.costUsd, 0.061728);
+    assert.equal(parsed.coveredUsd, 0.061728);
+  });
+
+  it("falls back to usage.turn when there is no session usage", () => {
+    const usage = { estimated_usd_micros: 2_000_000, subscription_covered_usd_micros: 500_000 };
+    const parsed = parseTirionOutput(JSON.stringify({ usage: { turn: usage } }));
+    assert.equal(parsed.costUsd, 2);
+    assert.equal(parsed.coveredUsd, 0.5);
   });
 
   it("finds the object after log noise", () => {
