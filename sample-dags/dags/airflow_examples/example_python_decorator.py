@@ -22,19 +22,25 @@ virtual environment.
 
 from __future__ import annotations
 
+import importlib.util
 import logging
+import shutil
 import sys
 import time
 from pprint import pprint
 
 import pendulum
 
-from airflow.providers.standard.operators.python import is_venv_installed
 from airflow.sdk import dag, task
 
 log = logging.getLogger(__name__)
 
 PATH_TO_PYTHON_BINARY = sys.executable
+
+
+def is_venv_installed() -> bool:
+    """Return True if virtualenv is available (``is_venv_installed`` is no longer exported by the provider)."""
+    return bool(shutil.which("virtualenv") or importlib.util.find_spec("virtualenv"))
 
 
 @dag(
