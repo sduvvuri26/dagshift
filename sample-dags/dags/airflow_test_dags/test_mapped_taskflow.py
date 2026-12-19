@@ -18,19 +18,20 @@ from __future__ import annotations
 
 import datetime
 
-from airflow.models.dag import DAG
+from airflow.sdk import DAG, task
 
 with DAG(
     dag_id="test_mapped_taskflow",
     start_date=datetime.datetime(2022, 1, 1),
     schedule="@daily",
+    catchup=True,
 ) as dag:
 
-    @dag.task
+    @task
     def make_list():
         return [1, 2, {"a": "b"}]
 
-    @dag.task
+    @task
     def consumer(value):
         print(repr(value))
 
