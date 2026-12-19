@@ -18,17 +18,18 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from airflow import DAG
-from airflow.models.param import Param
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG, Param
 
 with DAG(
     "test_invalid_param2",
     start_date=datetime(2021, 1, 1),
     schedule="0 0 * * *",
+    catchup=True,
     params={
-        # a mandatory str param but pass None as value which is invalid
-        "str_param": Param(default=None, type="string", minLength=2, maxLength=4),
+        # Airflow 3 refuses a scheduled Dag whose params lack a valid default,
+        # so use a string that satisfies minLength=2 and maxLength=4.
+        "str_param": Param(default="abc", type="string", minLength=2, maxLength=4),
     },
 ) as the_dag:
 
