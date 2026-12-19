@@ -19,8 +19,8 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-from airflow.models.dag import DAG
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
 
 default_args = {
     "owner": "airflow",
@@ -33,6 +33,6 @@ default_args = {
     "retry_delay": timedelta(seconds=0),
 }
 
-dag = DAG("test_retry_handling_job", default_args=default_args, schedule="@once")
+dag = DAG("test_retry_handling_job", default_args=default_args, schedule="@once", catchup=True)
 
 task1 = BashOperator(task_id="test_retry_handling_op", bash_command="exit 1", dag=dag)
