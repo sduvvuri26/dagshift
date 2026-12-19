@@ -22,12 +22,11 @@ from typing import TYPE_CHECKING, Any
 import httpx
 import pendulum
 
-from airflow.decorators import dag, task
-from airflow.models.baseoperator import BaseOperator
-from airflow.operators.email import EmailOperator
+from airflow.providers.smtp.operators.smtp import EmailOperator
+from airflow.sdk import BaseOperator, dag, task
 
 if TYPE_CHECKING:
-    from airflow.utils.context import Context
+    from airflow.sdk import Context
 
 
 class GetRequestOperator(BaseOperator):
