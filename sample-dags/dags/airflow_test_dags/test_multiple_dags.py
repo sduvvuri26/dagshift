@@ -19,8 +19,8 @@ from __future__ import annotations
 
 import datetime
 
-from airflow.models.dag import DAG
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
 
 args = {"owner": "airflow", "retries": 3, "start_date": datetime.datetime(2022, 1, 1)}
 
@@ -30,6 +30,7 @@ def create_dag(suffix):
         dag_id=f"test_multiple_dags__{suffix}",
         default_args=args,
         schedule="0 0 * * *",
+        catchup=True,
         dagrun_timeout=datetime.timedelta(minutes=60),
     )
 
