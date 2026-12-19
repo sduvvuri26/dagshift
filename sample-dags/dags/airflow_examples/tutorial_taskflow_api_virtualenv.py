@@ -17,13 +17,20 @@
 # under the License.
 from __future__ import annotations
 
+import importlib.util
 import logging
+import shutil
 from datetime import datetime
 
-from airflow.decorators import dag, task
-from airflow.operators.python import is_venv_installed
+from airflow.sdk import dag, task
 
 log = logging.getLogger(__name__)
+
+
+def is_venv_installed() -> bool:
+    """Return True if virtualenv is available (``is_venv_installed`` is no longer exported by the provider)."""
+    return bool(shutil.which("virtualenv") or importlib.util.find_spec("virtualenv"))
+
 
 if not is_venv_installed():
     log.warning("The tutorial_taskflow_api_virtualenv example DAG requires virtualenv, please install it.")
