@@ -11,5 +11,5 @@ def report_gap():
     print(f"last good sync: {last_ok}, this run: {this_run}")
 
 
-with DAG("prev_execution_date", start_date=pendulum.datetime(2024, 1, 1), schedule_interval="@daily", catchup=False):
+with DAG("prev_execution_date", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False):
     PythonOperator(task_id="report_gap", python_callable=report_gap)
