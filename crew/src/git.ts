@@ -66,8 +66,20 @@ export async function diffFromBase(config: CrewConfig, worktree: string): Promis
   return result.stdout;
 }
 
+/**
+ * Push `branch` with --force-with-lease. When git rejects it with "stale info" (our remote-tracking ref is out of date,
+ * for example after the remote branch was deleted), refresh it with `git fetch --prune` and push once more.
+ */
 export async function pushBranch(worktree: string, branch: string, remote = "origin"): Promise<void> {
-  await mustExec("git", ["push", "--force-with-lease", remote, `${branch}:${branch}`], { cwd: worktree });
+  const args = ["push", "--force-with-lease", remote, `${branch}:${branch}`];
+  const first = await exec("git", args, { cwd: worktree });
+  if (first.code === 0) return;
+  if (!first.stderr.includes("stale info")) {
+    await mustExec("git", args, { cwd: worktree });
+    return;
+  }
+  await mustExec("git", ["fetch", "--prune", remote], { cwd: worktree });
+  await mustExec("git", args, { cwd: worktree });
 }
 
 export async function headSha(worktree: string): Promise<string> {

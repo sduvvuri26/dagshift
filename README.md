@@ -55,6 +55,8 @@ Commands: `dagshift run`, `dagshift check <dag.py>`, `dagshift report`, `dagshif
   prints each one, closes it with the comment "Closed by dagshift reset before a new run" and deletes its remote branch.
 - It deletes the local branches with that prefix, prunes git worktrees and removes the crew state in `.dagshift/`: the
   ledger, worktrees, tasks, report and `night.log` (like `make clean`).
+- It ends with `git fetch --prune origin`, so the deleted remote branches are forgotten locally and the next push is
+  not rejected with "stale info". (The crew's own push also fetches and retries once on that error.)
 - It never touches `main` (or the base branch), other branches, PRs from other prefixes or PRs from forks.
 - Without `--yes` it only prints what it would do. If GitHub fails, it stops before touching anything local, so you can
   run it again.
@@ -121,3 +123,6 @@ MIT. See [LICENSE](LICENSE).
 
 NOTICE: the files in `sample-dags/dags/airflow_examples/` are unmodified copies of the example DAGs from Apache Airflow 2.11.2,
 used under the Apache License 2.0. Each keeps its original license header. See `sample-dags/dags/airflow_examples/README.md`.
+
+NOTICE: the files in `sample-dags/dags/airflow_test_dags/` are unmodified copies of the `tests/dags` files from Apache Airflow 2.11.0,
+used under the Apache License 2.0. Each keeps its original license header. See `sample-dags/dags/airflow_test_dags/README.md`.

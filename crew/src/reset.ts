@@ -84,6 +84,8 @@ export async function reset(config: CrewConfig, options: ResetOptions): Promise<
   const present = STATE_ENTRIES.map((name) => join(config.stateDir, name)).filter((path) => existsSync(path));
   for (const path of present) out(`${act ? "Removing" : "Would remove"} ${path}`);
   out(act ? "Pruning git worktrees" : "Would prune git worktrees");
+  const hasOrigin = (await exec("git", ["remote", "get-url", "origin"], { cwd: config.repoDir })).code === 0;
+  if (hasOrigin) out(act ? "Running git fetch --prune origin" : "Would run git fetch --prune origin");
   for (const name of kept) out(`Keeping local branch ${name}: it is checked out here`);
   for (const name of doomed) out(`${act ? "Deleting" : "Would delete"} local branch ${name}`);
   if (doomed.length === 0 && kept.length === 0) out(`No local branches start with "${prefix}".`);
@@ -93,6 +95,8 @@ export async function reset(config: CrewConfig, options: ResetOptions): Promise<
     // The worktrees are gone from disk: prune them so their branches can be deleted.
     await mustExec("git", ["worktree", "prune"], { cwd: config.repoDir });
     for (const name of doomed) await mustExec("git", ["branch", "-D", name], { cwd: config.repoDir });
+    // Forget the remote branches that were just deleted, so a new run's push is not rejected as "stale info".
+    if (hasOrigin) await mustExec("git", ["fetch", "--prune", "origin"], { cwd: config.repoDir });
   }
   result.removed.push(...present);
   result.localBranches.push(...doomed);
