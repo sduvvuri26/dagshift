@@ -20,8 +20,8 @@ from __future__ import annotations
 import logging
 from datetime import datetime
 
-from airflow.decorators import dag, task
-from airflow.operators.python import is_venv_installed
+from airflow.providers.standard.operators.python import is_venv_installed
+from airflow.sdk import dag, task
 
 log = logging.getLogger(__name__)
 
