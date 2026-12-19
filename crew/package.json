@@ -40,7 +40,7 @@
     "postpack": "rm -f README.md LICENSE",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "test:coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.ts",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.ts",
     "plug-test": "node scripts/plug-test.ts"
   },
   "dependencies": {
