@@ -4,7 +4,7 @@ import type { CrewConfig } from "../config.ts";
 import { branchFor, diffFromBase, ensureWorktree, pushBranch } from "../git.ts";
 import { openOrReusePr } from "../github.ts";
 import type { Ledger } from "../ledger.ts";
-import { prBody, prTitle } from "./reporter.ts";
+import { buildPrBody, prTitle } from "./reporter.ts";
 import { scanAndGate } from "../sonar.ts";
 import type { GateResult } from "../sonar.ts";
 
@@ -61,7 +61,7 @@ export async function verify(
     if (!row) throw new Error(`${dagFile} is not in the ledger`);
     const pr = await openOrReusePr(
       config.github,
-      { branch, base: config.baseBranch, title: prTitle(dagFile), body: prBody(row) },
+      { branch, base: config.baseBranch, title: prTitle(dagFile), body: await buildPrBody(config, row) },
       fetchFn,
     );
     ledger.update(dagFile, { pr_url: pr.url });

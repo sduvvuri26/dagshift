@@ -22,18 +22,21 @@ import type {
 
 import { migrate } from "./agents/migrator.ts";
 import { publish } from "./agents/reporter.ts";
+import type { PublishOptions } from "./agents/reporter.ts";
 import { verify } from "./agents/verifier.ts";
 import type { CrewConfig } from "./config.ts";
 import type { Ledger } from "./ledger.ts";
 
 const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
-const TEN_MINUTES_MS = 10 * 60 * 1000;
+const ONE_HOUR_MS = 60 * 60 * 1000;
 
 export interface DagToolHooks {
   /** Passed on to `migrate`, so tests need not wait for a usage limit. */
   sleep?: (ms: number) => Promise<void>;
   /** Passed on to `verify` and `publish` (fake GitHub or Sonar in tests). */
   fetchFn?: typeof fetch;
+  /** Passed on to `publish`: clock, sleep and limits of the CI wait (tests). */
+  ci?: PublishOptions;
 }
 
 /** The three tools that wrap the agents. Each takes `{ dagFile }`; a throw in an agent fails the tool and the run. */
@@ -67,11 +70,12 @@ export function createDagTools(config: CrewConfig, ledger: Ledger, hooks: DagToo
 
   const publishTool = tool({
     name: "publish_dag",
-    description: "Open or reuse the pull request for a verified DAG, or park an unverified one. Never merges.",
+    description: "Open or reuse the pull request for a verified DAG and wait for its CI, or park the DAG. Never merges.",
     inputSchema: { dagFile: "string", verified: "boolean" },
-    annotations: { timeoutMs: TEN_MINUTES_MS },
+    // Publishing waits for the PR's CI run: up to 40 minutes, plus the GitHub calls around it.
+    annotations: { timeoutMs: ONE_HOUR_MS },
     execute: async ({ dagFile, verified }: { dagFile: string; verified: boolean }): Promise<JsonValue> => {
-      const result = await publish(config, ledger, dagFile, verified, hooks.fetchFn);
+      const result = await publish(config, ledger, dagFile, verified, hooks.fetchFn, hooks.ci);
       return { status: result.status, prUrl: result.prUrl ?? null, reason: result.reason ?? null };
     },
   });

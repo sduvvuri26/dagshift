@@ -6,6 +6,8 @@ const TIMEOUT_MS = 30_000;
 export interface PullRequest {
   url: string;
   number: number;
+  /** The commit the PR's branch points at, as GitHub reports it. */
+  headSha?: string;
   /** True when an open PR for the branch already existed. */
   reused: boolean;
 }
@@ -46,6 +48,11 @@ async function call<T>(
 interface PullBody {
   html_url: string;
   number: number;
+  head?: { sha?: string };
+}
+
+function headOf(pr: PullBody): { headSha?: string } {
+  return pr.head?.sha ? { headSha: pr.head.sha } : {};
 }
 
 /** Open a PR for `branch` into `base`, unless an open one exists: a re-run never opens a second PR. */
@@ -58,14 +65,74 @@ export async function openOrReusePr(
   const query = new URLSearchParams({ state: "open", head: `${owner}:${input.branch}` });
   const open = await call<PullBody[]>(gh, fetchFn, "GET", `/repos/${gh.repo}/pulls?${query}`);
   const existing = open[0];
-  if (existing) return { url: existing.html_url, number: existing.number, reused: true };
+  if (existing) return { url: existing.html_url, number: existing.number, ...headOf(existing), reused: true };
   const created = await call<PullBody>(gh, fetchFn, "POST", `/repos/${gh.repo}/pulls`, {
     title: input.title,
     head: input.branch,
     base: input.base,
     body: input.body,
   });
-  return { url: created.html_url, number: created.number, reused: false };
+  return { url: created.html_url, number: created.number, ...headOf(created), reused: false };
+}
+
+export interface WorkflowRun {
+  id: number;
+  name: string;
+  /** queued, in_progress or completed. */
+  status: string;
+  /** success, failure, cancelled, ... once completed. */
+  conclusion: string | null;
+  url: string;
+  startedAt: string | null;
+  updatedAt: string | null;
+}
+
+interface RunBody {
+  id?: number;
+  name?: string;
+  status?: string;
+  conclusion?: string | null;
+  html_url?: string;
+  created_at?: string;
+  run_started_at?: string;
+  updated_at?: string;
+}
+
+/** GitHub Actions runs for one commit (all workflows). */
+export async function workflowRunsForSha(gh: GithubConfig, sha: string, fetchFn: typeof fetch = fetch): Promise<WorkflowRun[]> {
+  const query = new URLSearchParams({ head_sha: sha, per_page: "100" });
+  const body = await call<{ workflow_runs?: RunBody[] }>(gh, fetchFn, "GET", `/repos/${gh.repo}/actions/runs?${query}`);
+  return (body.workflow_runs ?? []).map((run) => ({
+    id: run.id ?? 0,
+    name: run.name ?? "",
+    status: run.status ?? "",
+    conclusion: run.conclusion ?? null,
+    url: run.html_url ?? "",
+    startedAt: run.run_started_at ?? run.created_at ?? null,
+    updatedAt: run.updated_at ?? null,
+  }));
+}
+
+export interface RunJob {
+  name: string;
+  conclusion: string | null;
+  steps: { name: string; conclusion: string | null }[];
+}
+
+interface JobBody {
+  name?: string;
+  conclusion?: string | null;
+  steps?: { name?: string; conclusion?: string | null }[];
+}
+
+/** The jobs (and their steps) of one workflow run. */
+export async function jobsForRun(gh: GithubConfig, runId: number, fetchFn: typeof fetch = fetch): Promise<RunJob[]> {
+  const body = await call<{ jobs?: JobBody[] }>(gh, fetchFn, "GET", `/repos/${gh.repo}/actions/runs/${runId}/jobs?per_page=100`);
+  return (body.jobs ?? []).map((job) => ({
+    name: job.name ?? "",
+    conclusion: job.conclusion ?? null,
+    steps: (job.steps ?? []).map((s) => ({ name: s.name ?? "", conclusion: s.conclusion ?? null })),
+  }));
 }
 
 /** Change the title and/or body of a PR. Never touches its state: the crew does not merge or close. */

@@ -104,3 +104,6 @@ AI tool used besides Tirion here before submitting._
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+NOTICE: the files in `sample-dags/dags/airflow_examples/` are unmodified copies of the example DAGs from Apache Airflow 2.11.2,
+used under the Apache License 2.0. Each keeps its original license header. See `sample-dags/dags/airflow_examples/README.md`.

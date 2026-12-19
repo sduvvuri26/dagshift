@@ -219,6 +219,37 @@ function gateChip(row: DagRow): string {
     : `<span class="chip ${cls}">${label}</span>`;
 }
 
+/** "official Airflow 3 version: found / not found", only for the example DAGs the crew looked up. */
+function officialChip(row: DagRow): string {
+  if (row.official_path === null) return "";
+  return row.official_path === ""
+    ? `<span class="chip">official Airflow 3 version: not found</span>`
+    : `<span class="chip ok">official Airflow 3 version: found</span>`;
+}
+
+interface CiRecord {
+  status?: string;
+  url?: string;
+  durationMs?: number;
+  detail?: string;
+}
+
+/** The CI result and how long it took; "not run" for a DAG with a PR that never got that far. */
+function ciChip(row: DagRow): string {
+  const ci = parseJson<CiRecord | undefined>(row.ci, undefined);
+  if (!ci) return row.pr_url ? `<span class="chip">CI: not run</span>` : "";
+  const took = typeof ci.durationMs === "number" ? ` (${esc(duration(ci.durationMs))})` : "";
+  const label =
+    ci.status === "success"
+      ? `CI passed${took}`
+      : ci.status === "timeout"
+        ? `CI timed out${took}`
+        : `CI failed${took}`;
+  const cls = ci.status === "success" ? "ok" : "bad";
+  const url = safeUrl(ci.url);
+  return url ? `<a class="chip ${cls}" href="${esc(url)}">${label}</a>` : `<span class="chip ${cls}">${label}</span>`;
+}
+
 function diffHtml(diff: string | null): string {
   if (!diff) return `<p class="empty">No diff recorded.</p>`;
   const lines = diff.replace(/\n$/, "").split("\n");
@@ -244,7 +275,9 @@ function needsYouCard(row: DagRow, id: string): string {
 <summary><span class="name">${esc(dagName(row.dag_file))}</span><span class="reason">${esc(reason)}</span></summary>
 <div class="body"><h3>The agent's best guess</h3>${
     guess ? `<p class="guess">${esc(guess)}</p>` : `<p class="empty">The agent left no guess.</p>`
-  }<h3>Where</h3><p class="guess">${esc(row.dag_file)}${row.branch ? ` on branch ${esc(row.branch)}` : ""}</p></div>
+  }<h3>Where</h3><p class="guess">${esc(row.dag_file)}${row.branch ? ` on branch ${esc(row.branch)}` : ""}</p>${
+    officialChip(row) + ciChip(row) !== "" ? `<h3>Checks</h3><p class="facts" style="margin-left:0">${officialChip(row)}${ciChip(row)}</p>` : ""
+  }</div>
 </details>`;
 }
 
@@ -261,11 +294,11 @@ function readyCard(row: DagRow, id: string): string {
       : `<ul>${before.map((f) => `<li><code>${esc(f.check)}</code> line ${esc(f.line)}: ${esc(f.message)}</li>`).join("")}</ul>`;
   return `<details class="card ready" id="${id}">
 <summary><span class="name">${esc(dagName(row.dag_file))}</span>
-<span class="facts"><span>${ruff}</span>${gateChip(row)}<span>${esc(row.passes)} ${plural(row.passes, "pass", "passes")}</span><span>${esc(money(row.tirion_cost_usd))}</span>${
+<span class="facts"><span>${ruff}</span>${gateChip(row)}${ciChip(row)}${officialChip(row)}<span>${esc(row.passes)} ${plural(row.passes, "pass", "passes")}</span><span>${esc(money(row.tirion_cost_usd))}</span>${
     url ? `<a href="${esc(url)}">pull request</a>` : `<span>no PR (local branch ${esc(row.branch ?? "?")})</span>`
   }</span></summary>
 <div class="body"><h3>What broke under Airflow 3</h3>${broke}
-<h3>Evidence</h3><ul><li>${ruff}</li><li>${gateChip(row)}</li><li>Passes: ${esc(row.passes)}</li><li>Tirion cost: ${esc(cost)}</li></ul>
+<h3>Evidence</h3><ul><li>${ruff}</li><li>${gateChip(row)}</li>${ciChip(row) ? `<li>${ciChip(row)}</li>` : ""}${officialChip(row) ? `<li>${officialChip(row)}</li>` : ""}<li>Passes: ${esc(row.passes)}</li><li>Tirion cost: ${esc(cost)}</li></ul>
 <h3>Diff</h3>${diffHtml(row.diff)}</div>
 </details>`;
 }

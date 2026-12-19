@@ -1,12 +1,24 @@
 import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 
 import { checkDag, riskScore } from "../checks.ts";
 import type { CheckResult } from "../checks.ts";
 import type { CrewConfig } from "../config.ts";
 import type { Ledger } from "../ledger.ts";
+import { findOfficial, isAirflowExample, sitePackagesOf } from "../official.ts";
 
 const AGENT = "scout";
+
+/** Every DAG file below `root`, at any depth, as paths relative to it: `.py` files not starting with `_`. */
+export function dagFilesUnder(root: string): string[] {
+  return (readdirSync(root, { recursive: true }) as string[])
+    .map((path) => path.split(sep).join("/"))
+    .filter((path) => {
+      const parts = path.split("/");
+      return path.endsWith(".py") && parts.every((part) => !part.startsWith("_") && !part.startsWith("."));
+    })
+    .sort();
+}
 
 /** Scan every DAG once and fill the queue, riskiest last. Does nothing when the queue was already built. */
 export async function scoutAll(config: CrewConfig, ledger: Ledger): Promise<void> {
@@ -16,9 +28,9 @@ export async function scoutAll(config: CrewConfig, ledger: Ledger): Promise<void
     return;
   }
 
-  const names = readdirSync(join(config.repoDir, config.dagsSubdir))
-    .filter((name) => name.endsWith(".py") && !name.startsWith("_"))
-    .sort();
+  const names = dagFilesUnder(join(config.repoDir, config.dagsSubdir));
+  // Where Airflow 3's own example DAGs live; only asked for when there is an example to compare.
+  const sitePackages = names.some(isAirflowExample) ? await sitePackagesOf(config.airflow3Python) : undefined;
 
   const scanned: { file: string; result: CheckResult; risk: number }[] = [];
   for (const name of names) {
@@ -43,6 +55,10 @@ export async function scoutAll(config: CrewConfig, ledger: Ledger): Promise<void
         ruffBefore: result.ruffCount,
         ...(clean ? { parkReason: "already Airflow 3 ready" } : {}),
       });
+      if (isAirflowExample(file)) {
+        const official = sitePackages === undefined ? undefined : findOfficial(sitePackages, file);
+        ledger.update(file, { official_path: official ?? "" });
+      }
     });
     ledger.setMeta("scouted_at", new Date().toISOString());
   });

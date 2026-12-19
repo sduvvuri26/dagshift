@@ -29,6 +29,10 @@ export interface DagRow {
   ruff_after: number | null;
   sonar: string | null;
   diff: string | null;
+  /** Official Airflow 3 file of the same example: null = not an example DAG, "" = looked and not found, else its path. */
+  official_path: string | null;
+  /** JSON of the CI result (status, url, durationMs, detail), or null when CI was not waited for. */
+  ci: string | null;
   tirion_cost_usd: number;
   /** Part of tirion_cost_usd covered by the Claude plan. */
   tirion_covered_usd: number;
@@ -84,6 +88,8 @@ const UPDATABLE = new Set<string>([
   "ruff_after",
   "sonar",
   "diff",
+  "official_path",
+  "ci",
   "tirion_cost_usd",
   "tirion_covered_usd",
   "started_at",
@@ -115,6 +121,8 @@ CREATE TABLE IF NOT EXISTS dags (
   ruff_after INTEGER,
   sonar TEXT,
   diff TEXT,
+  official_path TEXT,
+  ci TEXT,
   tirion_cost_usd REAL NOT NULL DEFAULT 0,
   tirion_covered_usd REAL NOT NULL DEFAULT 0,
   started_at TEXT,
@@ -169,6 +177,9 @@ export class Ledger {
     const columns = rows<{ name: string }>(this.db.prepare("PRAGMA table_info(dags)").all());
     if (!columns.some((c) => c.name === "tirion_covered_usd")) {
       this.db.exec("ALTER TABLE dags ADD COLUMN tirion_covered_usd REAL NOT NULL DEFAULT 0");
+    }
+    for (const added of ["official_path", "ci"]) {
+      if (!columns.some((c) => c.name === added)) this.db.exec(`ALTER TABLE dags ADD COLUMN ${added} TEXT`);
     }
   }
 

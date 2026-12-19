@@ -6,7 +6,7 @@ import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { migrate } from "../src/agents/migrator.ts";
-import { publish } from "../src/agents/reporter.ts";
+import { METADATA_DB_REASON, publish } from "../src/agents/reporter.ts";
 import { NEEDS_PR_DETAIL, verify } from "../src/agents/verifier.ts";
 import { loadConfig } from "../src/config.ts";
 import { exec } from "../src/exec.ts";
@@ -181,8 +181,43 @@ function ledgerWith(dagFile: string): Ledger {
   return ledger;
 }
 
+const SHA = "0123456789abcdef0123456789abcdef01234567";
+const RUN_URL = "https://github.com/owner/shop/actions/runs/55";
+
+/** An answer of GET /actions/runs: one run of the "CI" workflow (a finished, successful one unless told otherwise). */
+function ciRuns(run: Record<string, unknown> = {}): unknown {
+  return {
+    workflow_runs: [
+      {
+        id: 55,
+        name: "CI",
+        status: "completed",
+        conclusion: "success",
+        html_url: RUN_URL,
+        run_started_at: "2026-01-01T00:00:00Z",
+        updated_at: "2026-01-01T00:04:00Z",
+        ...run,
+      },
+    ],
+  };
+}
+
+/** A clock that only moves when the CI wait sleeps, so no test waits for real. */
+function fakeClock(): { now: () => number; sleep: (ms: number) => Promise<void> } {
+  let t = 0;
+  return {
+    now: () => t,
+    sleep: async (ms: number) => {
+      t += ms;
+    },
+  };
+}
+
 describe("publish", () => {
   const dagFile = "sample-dags/dags/25_db_session_in_task.py";
+  const githubConfig = () =>
+    loadConfig({ DAGSHIFT_REPO_DIR: "/repo", GITHUB_TOKEN: "t", DAGSHIFT_GITHUB_REPO: "owner/shop" });
+  const prAnswer = { html_url: "https://github.com/owner/shop/pull/9", number: 9, head: { sha: SHA } };
 
   it("parks with Tirion's NEEDS HUMAN sentence", async () => {
     const ledger = ledgerWith(dagFile);
@@ -231,8 +266,8 @@ describe("publish", () => {
     });
     const ledger = ledgerWith(dagFile);
     ledger.addCost(dagFile, 0.061728, 0.061728);
-    const first = fakeFetch([[], { html_url: "https://github.com/owner/shop/pull/9", number: 9 }]);
-    const opened = await publish(config, ledger, dagFile, true, first.fetchFn);
+    const first = fakeFetch([[], { html_url: "https://github.com/owner/shop/pull/9", number: 9, head: { sha: SHA } }, ciRuns(), {}]);
+    const opened = await publish(config, ledger, dagFile, true, first.fetchFn, fakeClock());
     assert.equal(opened.prUrl, "https://github.com/owner/shop/pull/9");
     const body = (first.calls[1]?.body as { body: string }).body;
     assert.match(body, /The crew merged nothing/);
@@ -240,15 +275,147 @@ describe("publish", () => {
     assert.match(body, /\[xcom\] line 3: m/);
     assert.match(body, /\$0\.0617 \(\$0\.0617 covered by the Claude plan\)/);
     assert.equal(ledger.dag(dagFile)?.pr_url, opened.prUrl);
+    assert.equal(ledger.dag(dagFile)?.status, "ready");
+    // After CI passed, the PR body is refreshed with the result.
+    assert.deepEqual(first.calls.map((c) => c.method), ["GET", "POST", "GET", "PATCH"]);
+    assert.match((first.calls[3]?.body as { body: string }).body, /CI workflow: passed in 4 min/);
 
-    const second = fakeFetch([[{ html_url: "https://github.com/owner/shop/pull/9", number: 9 }]]);
-    const again = await publish(config, ledger, dagFile, true, second.fetchFn);
+    const second = fakeFetch([
+      [{ html_url: "https://github.com/owner/shop/pull/9", number: 9, head: { sha: SHA } }],
+      ciRuns(),
+      {},
+    ]);
+    const again = await publish(config, ledger, dagFile, true, second.fetchFn, fakeClock());
     assert.equal(again.prUrl, opened.prUrl);
-    // The reused PR is only looked up and refreshed (title and body): no second PR, no state change.
-    assert.deepEqual(second.calls.map((c) => c.method), ["GET", "PATCH"]);
-    assert.match(second.calls[1]?.url ?? "", /\/pulls\/9$/);
-    assert.deepEqual(Object.keys(second.calls[1]?.body as object).sort(), ["body", "title"]);
+    // The reused PR is only looked up, its CI read and its title and body refreshed: no second PR, no state change.
+    assert.deepEqual(second.calls.map((c) => c.method), ["GET", "GET", "PATCH"]);
+    assert.match(second.calls[2]?.url ?? "", /\/pulls\/9$/);
+    assert.deepEqual(Object.keys(second.calls[2]?.body as object).sort(), ["body", "title"]);
     ledger.close();
+  });
+
+  it("waits for CI: polls until the run finishes, then marks the DAG ready and logs ci-wait and ci-done", async () => {
+    const ledger = ledgerWith(dagFile);
+    const { fetchFn, calls } = fakeFetch([
+      [],
+      prAnswer,
+      { workflow_runs: [] },
+      ciRuns({ status: "in_progress", conclusion: null }),
+      ciRuns(),
+      {},
+    ]);
+    const result = await publish(githubConfig(), ledger, dagFile, true, fetchFn, fakeClock());
+    assert.equal(result.status, "ready");
+    const polls = calls.filter((c) => c.url.includes("/actions/runs?"));
+    assert.equal(polls.length, 3);
+    assert.equal(new URL(polls[0]?.url ?? "").searchParams.get("head_sha"), SHA);
+    assert.ok(ledger.events().some((e) => e.kind === "ci-wait" && JSON.stringify(e.data).includes(RUN_URL)));
+    const done = ledger.events().find((e) => e.kind === "ci-done");
+    assert.equal((done?.data as { url: string; durationMs: number }).url, RUN_URL);
+    assert.equal((done?.data as { durationMs: number }).durationMs, 4 * 60_000);
+    assert.deepEqual(JSON.parse(ledger.dag(dagFile)?.ci ?? "{}"), {
+      status: "success",
+      url: RUN_URL,
+      durationMs: 240_000,
+      detail: "",
+    });
+    ledger.close();
+  });
+
+  it("parks with \"CI failed: <job / step>\", comments on the PR and prefixes its title", async () => {
+    const ledger = ledgerWith(dagFile);
+    const { fetchFn, calls } = fakeFetch([
+      [],
+      prAnswer,
+      ciRuns({ conclusion: "failure" }),
+      {
+        jobs: [
+          { name: "lint", conclusion: "success", steps: [{ name: "Ruff", conclusion: "success" }] },
+          { name: "test", conclusion: "failure", steps: [{ name: "Checkout", conclusion: "success" }, { name: "Typecheck", conclusion: "failure" }] },
+        ],
+      },
+      {},
+      {},
+    ]);
+    const result = await publish(githubConfig(), ledger, dagFile, true, fetchFn, fakeClock());
+    assert.equal(result.status, "parked");
+    assert.equal(result.reason, "CI failed: test / Typecheck");
+    assert.equal(result.prUrl, prAnswer.html_url);
+    const row = ledger.dag(dagFile);
+    assert.equal(row?.status, "parked");
+    assert.equal(row?.park_reason, "CI failed: test / Typecheck");
+    assert.equal(JSON.parse(row?.ci ?? "{}").status, "failure");
+    const [comment, patch] = calls.slice(-2);
+    assert.match(comment?.url ?? "", /\/issues\/9\/comments$/);
+    assert.match((comment?.body as { body: string }).body, /CI failed: test \/ Typecheck/);
+    assert.equal((patch?.body as { title: string }).title, "[needs human] Migrate 25_db_session_in_task to Airflow 3");
+    assert.ok(calls.every((c) => c.method !== "DELETE" && !(c.body as { state?: string } | undefined)?.state));
+    ledger.close();
+  });
+
+  it("parks with \"CI did not finish in 40 min\" after polling every 30 s for 40 minutes", async () => {
+    const ledger = ledgerWith(dagFile);
+    const unfinished = ciRuns({ status: "in_progress", conclusion: null });
+    const answers: unknown[] = [[], prAnswer];
+    for (let i = 0; i < 100; i++) answers.push(unfinished);
+    const { fetchFn, calls } = fakeFetch(answers);
+    const clock = fakeClock();
+    const slept: number[] = [];
+    const result = await publish(githubConfig(), ledger, dagFile, true, fetchFn, {
+      now: clock.now,
+      sleep: async (ms) => {
+        slept.push(ms);
+        await clock.sleep(ms);
+      },
+    });
+    assert.equal(result.status, "parked");
+    assert.equal(result.reason, "CI did not finish in 40 min");
+    assert.ok(slept.every((ms) => ms === 30_000));
+    assert.equal(slept.length, 80);
+    assert.equal(ledger.dag(dagFile)?.status, "parked");
+    assert.match(calls.at(-1)?.url ?? "", /pulls\/9$/);
+    assert.ok(ledger.events().some((e) => e.kind === "ci-done" && e.message === "CI did not finish in 40 min"));
+    ledger.close();
+  });
+
+  it("throws when GitHub fails while waiting for CI: a tool failure, not a parked DAG", async () => {
+    const ledger = ledgerWith(dagFile);
+    let n = 0;
+    const fetchFn = (async () => {
+      n += 1;
+      if (n === 1) return new Response("[]", { status: 200 });
+      if (n === 2) return new Response(JSON.stringify(prAnswer), { status: 200 });
+      return new Response("server error", { status: 502 });
+    }) as typeof fetch;
+    await assert.rejects(publish(githubConfig(), ledger, dagFile, true, fetchFn, fakeClock()), /502/);
+    assert.equal(ledger.dag(dagFile)?.status, "running");
+    ledger.close();
+  });
+
+  it("always parks a DAG with a metadata_db finding, keeping the PR open with the reason, without waiting for CI", async () => {
+    const ledger = ledgerWith(dagFile);
+    ledger.update(dagFile, { findings_before: JSON.stringify([{ check: "metadata_db", line: 7, message: "session" }]) });
+    const { fetchFn, calls } = fakeFetch([[], prAnswer, {}, {}]);
+    const result = await publish(githubConfig(), ledger, dagFile, true, fetchFn, fakeClock());
+    assert.equal(result.status, "parked");
+    assert.equal(result.reason, METADATA_DB_REASON);
+    assert.equal(METADATA_DB_REASON, "touches the Airflow metadata database: a person must approve the replacement approach");
+    assert.equal(result.prUrl, prAnswer.html_url);
+    assert.equal(ledger.dag(dagFile)?.pr_url, prAnswer.html_url);
+    assert.equal(ledger.dag(dagFile)?.park_reason, METADATA_DB_REASON);
+    assert.ok(calls.every((c) => !c.url.includes("/actions/")));
+    assert.deepEqual(calls.map((c) => c.method), ["GET", "POST", "POST", "PATCH"]);
+    assert.match((calls[2]?.body as { body: string }).body, /metadata database/);
+    assert.match((calls[3]?.body as { title: string }).title, /^\[needs human\] /);
+    ledger.close();
+
+    // Without GitHub it is parked on its local branch.
+    const local = ledgerWith(dagFile);
+    local.update(dagFile, { findings_before: JSON.stringify([{ check: "metadata_db", line: 7, message: "session" }]) });
+    const parked = await publish(loadConfig({ DAGSHIFT_REPO_DIR: "/repo" }), local, dagFile, true);
+    assert.equal(parked.status, "parked");
+    assert.equal(local.dag(dagFile)?.branch, "dagshift/25_db_session_in_task");
+    local.close();
   });
 
   it("comments the park reason on the PR and puts [needs human] in its title, without closing it", async () => {
@@ -368,10 +535,11 @@ describe("verify with pull request analysis", { skip: python ? false : "DAGSHIFT
       assert.ok(args.includes("-Dsonar.pullrequest.base=main"));
       assert.ok(args.includes(`-Dsonar.pullrequest.branch=${config.branchPrefix}01_weather_ingest`));
 
-      const again = fakeFetch([[{ html_url: prUrl, number: 11 }]]);
-      const published = await publish(config, ledger, dagFile, true, again.fetchFn);
+      const again = fakeFetch([[{ html_url: prUrl, number: 11, head: { sha: SHA } }], ciRuns(), {}]);
+      const published = await publish(config, ledger, dagFile, true, again.fetchFn, fakeClock());
       assert.equal(published.prUrl, prUrl);
-      assert.deepEqual(again.calls.map((c) => c.method), ["GET", "PATCH"]);
+      assert.equal(published.status, "ready");
+      assert.deepEqual(again.calls.map((c) => c.method), ["GET", "GET", "PATCH"]);
       ledger.close();
     } finally {
       scanner.restore();
