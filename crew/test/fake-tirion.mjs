@@ -78,6 +78,7 @@ const rewrites = [
   [/\{\{ execution_date/g, "{{ logical_date"],
   [/context\["execution_date"\]/g, 'context["logical_date"]'],
   [/\{\{ yesterday_ds \}\}/g, "{{ macros.ds_add(ds, -1) }}"],
+  [/\{\{ prev_ds \}\}/g, "{{ macros.ds_add(ds, -1) }}"],
   [/\{\{ tomorrow_ds \}\}/g, "{{ macros.ds_add(ds, 1) }}"],
   [/default_var=/g, "default="],
 ];
