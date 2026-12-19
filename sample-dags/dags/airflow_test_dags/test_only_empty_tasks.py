@@ -20,9 +20,8 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Sequence
 
-from airflow.datasets import Dataset
-from airflow.models.dag import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.sdk import DAG, Asset
 
 DEFAULT_DATE = datetime(2016, 1, 1)
 
@@ -31,7 +30,7 @@ default_args = {
     "start_date": DEFAULT_DATE,
 }
 
-dag = DAG(dag_id="test_only_empty_tasks", default_args=default_args, schedule="@once")
+dag = DAG(dag_id="test_only_empty_tasks", default_args=default_args, schedule="@once", catchup=True)
 
 
 class MyEmptyOperator(EmptyOperator):
@@ -56,4 +55,4 @@ with dag:
 
     EmptyOperator(task_id="test_task_on_success", on_success_callback=lambda *args, **kwargs: None)
 
-    EmptyOperator(task_id="test_task_outlets", outlets=[Dataset("hello")])
+    EmptyOperator(task_id="test_task_outlets", outlets=[Asset("hello")])
