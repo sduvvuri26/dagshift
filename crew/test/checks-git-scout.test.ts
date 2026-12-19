@@ -77,7 +77,7 @@ describe("scoutAll", { skip: python ? false : "DAGSHIFT_AIRFLOW3_PYTHON is not s
     const repo = tempDir();
     const dags = join(repo, "sample-dags", "dags");
     mkdirSync(dags, { recursive: true });
-    const source = resolve(here, "..", "..", "sample-dags", "dags");
+    const source = resolve(here, "fixtures", "dags");
     for (const name of ["01_weather_ingest.py", "16_xcom_without_task_ids.py", "25_db_session_in_task.py"]) {
       copyFileSync(join(source, name), join(dags, name));
     }

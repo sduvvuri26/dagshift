@@ -308,7 +308,7 @@ async function migratedRepo(): Promise<{ repo: string; dagFile: string }> {
   const name = "01_weather_ingest.py";
   const dagFile = `sample-dags/dags/${name}`;
   mkdirSync(join(repo, "sample-dags", "dags"), { recursive: true });
-  copyFileSync(resolve(here, "..", "..", "sample-dags", "dags", name), join(repo, dagFile));
+  copyFileSync(resolve(here, "fixtures", "dags", name), join(repo, dagFile));
   writeFileSync(join(repo, ".gitignore"), ".dagshift/\n");
   const git = (cwd: string, ...args: string[]) =>
     exec("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd });

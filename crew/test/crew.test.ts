@@ -11,7 +11,7 @@ import { Ledger } from "../src/ledger.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fake = join(here, "fake-tirion.mjs");
-const samples = resolve(here, "..", "..", "sample-dags", "dags");
+const samples = resolve(here, "fixtures", "dags");
 const python = process.env.DAGSHIFT_AIRFLOW3_PYTHON;
 const dirs: string[] = [];
 

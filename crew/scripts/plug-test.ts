@@ -12,6 +12,8 @@ import { Ledger } from "../src/ledger.ts";
 const here = dirname(fileURLToPath(import.meta.url));
 const crewDir = resolve(here, "..");
 const repoRoot = resolve(crewDir, "..");
+/** Exact copies of the sample DAGs: the crew's own PRs fix sample-dags/dags, which must not change this test. */
+const fixtureDags = join(crewDir, "test", "fixtures", "dags");
 const python = process.env.DAGSHIFT_AIRFLOW3_PYTHON ?? join(repoRoot, ".venv-af3", "bin", "python");
 const airflowHome = process.env.AIRFLOW_HOME ?? join(repoRoot, ".dagshift", "airflow-home");
 const TIMEOUT_MS = 25 * 60_000;
@@ -77,9 +79,9 @@ const repo = mkdtempSync(join(tmpdir(), "dagshift-plug-"));
 mkdirSync(join(repo, "sample-dags", "dags"), { recursive: true });
 for (let n = 1; n <= DAG_COUNT; n++) {
   const prefix = String(n).padStart(2, "0");
-  const name = readdirSync(join(repoRoot, "sample-dags", "dags")).find((f) => f.startsWith(`${prefix}_`));
+  const name = readdirSync(fixtureDags).find((f) => f.startsWith(`${prefix}_`));
   if (!name) throw new Error(`sample DAG ${prefix} not found`);
-  copyFileSync(join(repoRoot, "sample-dags", "dags", name), join(repo, "sample-dags", "dags", name));
+  copyFileSync(join(fixtureDags, name), join(repo, "sample-dags", "dags", name));
 }
 writeFileSync(join(repo, ".gitignore"), ".dagshift/\n");
 const git = (...args: string[]) =>

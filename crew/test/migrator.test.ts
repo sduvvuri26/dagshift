@@ -289,7 +289,7 @@ describe("migrate with the fake", { skip: python ? false : "DAGSHIFT_AIRFLOW3_PY
     mkdirSync(dags, { recursive: true });
     const name = "16_xcom_without_task_ids.py";
     const dagFile = `sample-dags/dags/${name}`;
-    copyFileSync(resolve(here, "..", "..", "sample-dags", "dags", name), join(dags, name));
+    copyFileSync(resolve(here, "fixtures", "dags", name), join(dags, name));
     const git = (...args: string[]) =>
       exec("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: repo });
     await git("init", "-q", "-b", "main");
