@@ -3,7 +3,7 @@ import pendulum
 from airflow.decorators import dag, task
 
 
-@dag(schedule_interval="@daily", start_date=pendulum.datetime(2024, 1, 1), catchup=False)
+@dag(schedule="@daily", start_date=pendulum.datetime(2024, 1, 1), catchup=False)
 def orders_daily():
     @task
     def extract():
