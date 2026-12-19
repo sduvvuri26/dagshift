@@ -18,8 +18,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from airflow.models.dag import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.sdk import DAG
 
 DEFAULT_DATE = datetime(2016, 1, 1)
 
@@ -28,5 +28,5 @@ default_args = {
     "start_date": DEFAULT_DATE,
 }
 
-with DAG(dag_id="test_dag_with_no_tags", default_args=default_args, schedule="@once") as dag:
+with DAG(dag_id="test_dag_with_no_tags", default_args=default_args, schedule="@once", catchup=True) as dag:
     task_a = EmptyOperator(task_id="test_task_a")
