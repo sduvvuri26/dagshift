@@ -21,9 +21,9 @@ from __future__ import annotations
 
 import datetime
 
-from airflow.models.dag import DAG
-from airflow.operators.bash import BashOperator
-from airflow.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.sdk import DAG
 
 args = {
     "owner": "airflow",
@@ -34,6 +34,7 @@ dag = DAG(
     default_args=args,
     schedule="0 0 * * *",
     start_date=datetime.datetime(2022, 1, 1),
+    catchup=True,
     dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["example", "example2"],
     params={"example_key": "example_value"},
@@ -72,4 +73,4 @@ also_run_this = BashOperator(
 also_run_this >> run_this_last
 
 if __name__ == "__main__":
-    dag.cli()
+    dag.test()
