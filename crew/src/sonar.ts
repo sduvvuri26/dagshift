@@ -42,18 +42,23 @@ async function getJson<T>(fetchFn: typeof fetch, url: string, token: string): Pr
   return (await res.json()) as T;
 }
 
-/** Run the scanner on the worktree, wait for the quality gate, then read the gate status and new-code issues. */
+/**
+ * Run the scanner on the worktree as pull request analysis (the SonarQube Cloud free plan refuses branch analysis),
+ * wait for the quality gate, then read the gate status and new-code issues of that pull request.
+ */
 export async function scanAndGate(
   config: CrewConfig,
   worktree: string,
   branch: string,
+  prNumber: number,
+  baseBranch: string,
   fetchFn: typeof fetch = fetch,
 ): Promise<GateResult> {
   const sonar = config.sonar;
   if (!sonar) return { status: "SKIPPED", issues: [], url: "", detail: ["Sonar is not configured"] };
 
   const host = sonar.host.replace(/\/+$/, "");
-  const url = `${host}/dashboard?${new URLSearchParams({ id: sonar.projectKey, branch })}`;
+  const url = `${host}/dashboard?${new URLSearchParams({ id: sonar.projectKey, pullRequest: String(prNumber) })}`;
   const [command, ...baseArgs] = fillCommand(process.env.DAGSHIFT_SONAR_SCANNER ?? DEFAULT_SCANNER, {});
   if (!command) return { status: "SCAN_FAILED", issues: [], url, detail: ["scanner command is empty"] };
 
@@ -64,7 +69,9 @@ export async function scanAndGate(
       `-Dsonar.host.url=${host}`,
       `-Dsonar.organization=${sonar.organization}`,
       `-Dsonar.projectKey=${sonar.projectKey}`,
-      `-Dsonar.branch.name=${branch}`,
+      `-Dsonar.pullrequest.key=${prNumber}`,
+      `-Dsonar.pullrequest.branch=${branch}`,
+      `-Dsonar.pullrequest.base=${baseBranch}`,
       "-Dsonar.qualitygate.wait=true",
       "-Dsonar.qualitygate.timeout=900",
     ],
@@ -74,7 +81,7 @@ export async function scanAndGate(
   const scannerTail = (scan.stderr.trim() || scan.stdout.trim()).slice(-800);
 
   const query = (extra: Record<string, string>) =>
-    new URLSearchParams({ branch, ...extra }).toString();
+    new URLSearchParams({ pullRequest: String(prNumber), ...extra }).toString();
   let body: StatusBody;
   try {
     body = await getJson<StatusBody>(

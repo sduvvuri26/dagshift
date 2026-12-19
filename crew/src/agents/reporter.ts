@@ -3,7 +3,7 @@ import { formatFindings } from "../checks.ts";
 import type { CrewConfig } from "../config.ts";
 import { dagStem } from "../git.ts";
 import { branchFor } from "../git.ts";
-import { openOrReusePr } from "../github.ts";
+import { commentOnPr, openOrReusePr, prNumberFromUrl, updatePr } from "../github.ts";
 import type { DagRow, Ledger } from "../ledger.ts";
 import type { GateResult } from "../sonar.ts";
 
@@ -50,6 +50,12 @@ export function parkReason(ledger: Ledger, dagFile: string): string {
   return `quality gate still failing after ${row?.passes ?? 0} passes`;
 }
 
+export const NEEDS_HUMAN_PREFIX = "[needs human] ";
+
+export function prTitle(dagFile: string): string {
+  return `Migrate ${dagStem(dagFile)} to Airflow 3`;
+}
+
 function money(usd: number): string {
   return `$${usd.toFixed(4)}`;
 }
@@ -82,6 +88,29 @@ export function prBody(row: DagRow): string {
   ].join("\n");
 }
 
+/**
+ * When a parked DAG already has a PR (the verifier opens it before the SonarQube scan), say why on the PR: a comment
+ * with the reason and a "[needs human] " title prefix. Never merges or closes. The park itself is already saved, so a
+ * GitHub failure here is logged instead of thrown.
+ */
+async function markPrNeedsHuman(
+  config: CrewConfig,
+  ledger: Ledger,
+  dagFile: string,
+  reason: string,
+  fetchFn: typeof fetch,
+): Promise<void> {
+  const number = prNumberFromUrl(ledger.dag(dagFile)?.pr_url);
+  if (!config.github || number === undefined) return;
+  try {
+    await commentOnPr(config.github, number, `Parked by the DAGshift crew: this DAG needs a human.\n\n${reason}`, fetchFn);
+    await updatePr(config.github, number, { title: `${NEEDS_HUMAN_PREFIX}${prTitle(dagFile)}` }, fetchFn);
+    ledger.log(AGENT, dagFile, "pr-parked", `commented on PR #${number} and marked it [needs human]`);
+  } catch (err) {
+    ledger.log(AGENT, dagFile, "pr-note-failed", err instanceof Error ? err.message : String(err));
+  }
+}
+
 /** Park an unverified DAG with a one-sentence reason; open or reuse a PR for a verified one. Never merges. */
 export async function publish(
   config: CrewConfig,
@@ -97,6 +126,7 @@ export async function publish(
     const reason = parkReason(ledger, dagFile);
     ledger.update(dagFile, { status: "parked", park_reason: reason, finished_at });
     ledger.log(AGENT, dagFile, "parked", reason);
+    await markPrNeedsHuman(config, ledger, dagFile, reason, fetchFn);
     return { status: "parked", prUrl: undefined, branch, reason };
   }
 
@@ -113,11 +143,13 @@ export async function publish(
     {
       branch,
       base: config.baseBranch,
-      title: `Migrate ${dagStem(dagFile)} to Airflow 3`,
+      title: prTitle(dagFile),
       body: prBody(row),
     },
     fetchFn,
   );
+  // The verifier opened this PR before the scan, so its body and title are stale: refresh them with the evidence.
+  if (pr.reused) await updatePr(config.github, pr.number, { title: prTitle(dagFile), body: prBody(row) }, fetchFn);
   ledger.update(dagFile, { status: "ready", branch, pr_url: pr.url, finished_at });
   ledger.log(AGENT, dagFile, "ready", `${pr.reused ? "reused" : "opened"} PR ${pr.url}`);
   return { status: "ready", prUrl: pr.url, branch, reason: undefined };

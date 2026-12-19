@@ -192,6 +192,18 @@ export function classifyTirion(exitCode: number, timedOut: boolean, parsed: Tiri
   return { status: "failed", resetAt: undefined };
 }
 
+/** Variables Tirion's "Claude plan" provider needs and the sandbox would strip. Always passed on. */
+const TIRION_BASE_ENV = ["USER", "LOGNAME"];
+
+/** Names of the environment variables passed to Tirion: USER and LOGNAME, plus those in DAGSHIFT_TIRION_ENV. */
+export function tirionEnvNames(env: Record<string, string | undefined> = process.env): string[] {
+  const extra = (env.DAGSHIFT_TIRION_ENV ?? "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter((name) => name.length > 0);
+  return [...new Set([...TIRION_BASE_ENV, ...extra])];
+}
+
 /** Run Tirion headlessly as a supervised Omega shell subagent inside the DAG's worktree. */
 export async function runTirion(
   config: CrewConfig,
@@ -202,10 +214,7 @@ export async function runTirion(
   const argv = fillCommand(config.tirionCommand, { task: taskFile, worktree, timeout: config.tirionTimeoutSec });
   const [command, ...args] = argv;
   if (!command) throw new Error("tirionCommand is empty");
-  const secretEnv = (process.env.DAGSHIFT_TIRION_ENV ?? "")
-    .split(",")
-    .map((name) => name.trim())
-    .filter((name) => name.length > 0);
+  const secretEnv = tirionEnvNames();
   const profile = createShellSubagentProfile({
     id: "tirion-migrator",
     name: "Tirion migrator",

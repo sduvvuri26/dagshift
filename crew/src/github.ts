@@ -68,6 +68,35 @@ export async function openOrReusePr(
   return { url: created.html_url, number: created.number, reused: false };
 }
 
+/** Change the title and/or body of a PR. Never touches its state: the crew does not merge or close. */
+export async function updatePr(
+  gh: GithubConfig,
+  number: number,
+  input: { title?: string; body?: string },
+  fetchFn: typeof fetch = fetch,
+): Promise<void> {
+  const change: { title?: string; body?: string } = {};
+  if (input.title !== undefined) change.title = input.title;
+  if (input.body !== undefined) change.body = input.body;
+  await call<PullBody>(gh, fetchFn, "PATCH", `/repos/${gh.repo}/pulls/${number}`, change);
+}
+
+/** Add a comment to a PR (PR comments live on the issues API). */
+export async function commentOnPr(
+  gh: GithubConfig,
+  number: number,
+  body: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<void> {
+  await call<unknown>(gh, fetchFn, "POST", `/repos/${gh.repo}/issues/${number}/comments`, { body });
+}
+
+/** The PR number at the end of a GitHub PR URL, or undefined. */
+export function prNumberFromUrl(url: string | null | undefined): number | undefined {
+  const match = /\/pull\/(\d+)(?:[/?#]|$)/.exec(url ?? "");
+  return match?.[1] ? Number(match[1]) : undefined;
+}
+
 interface IssueBody extends PullBody {
   title: string;
   pull_request?: unknown;

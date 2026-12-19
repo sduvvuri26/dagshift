@@ -14,6 +14,7 @@ import {
   parseTirionOutput,
   runTirion,
   taskPrompt,
+  tirionEnvNames,
   waitMs,
 } from "../src/agents/migrator.ts";
 import { loadConfig } from "../src/config.ts";
@@ -209,6 +210,47 @@ function fakeConfig(repo: string) {
     DAGSHIFT_TIRION_TIMEOUT_SEC: "60",
   });
 }
+
+describe("USER and LOGNAME for Tirion", () => {
+  it("always adds USER and LOGNAME to the names from DAGSHIFT_TIRION_ENV, without repeats", () => {
+    assert.deepEqual(tirionEnvNames({}), ["USER", "LOGNAME"]);
+    assert.deepEqual(tirionEnvNames({ DAGSHIFT_TIRION_ENV: " A_KEY, ,USER,B_KEY " }), ["USER", "LOGNAME", "A_KEY", "B_KEY"]);
+  });
+
+  it("reaches the Tirion process although the sandbox strips the environment", async () => {
+    const worktree = tempDir();
+    const script = join(tempDir(), "print-env.mjs");
+    writeFileSync(
+      script,
+      'console.log(JSON.stringify({ final_text: `${process.env.USER}|${process.env.LOGNAME}|${process.env.DAGSHIFT_UNLISTED ?? "-"}` }));\n',
+    );
+    const taskFile = join(tempDir(), "t.md");
+    writeFileSync(taskFile, "task");
+    const config = loadConfig({
+      DAGSHIFT_REPO_DIR: worktree,
+      DAGSHIFT_TIRION_COMMAND: `${process.execPath} ${script}`,
+      DAGSHIFT_TIRION_TIMEOUT_SEC: "60",
+    });
+    const saved = { USER: process.env.USER, LOGNAME: process.env.LOGNAME, DAGSHIFT_UNLISTED: process.env.DAGSHIFT_UNLISTED };
+    process.env.DAGSHIFT_UNLISTED = "leaked";
+    process.env.USER = "test-user";
+    process.env.LOGNAME = "test-logname";
+    try {
+      const run = await runTirion(config, worktree, taskFile, "task");
+      assert.equal(run.status, "ok", run.error);
+      const [user, logname, unlisted] = run.summary.split("|");
+      assert.equal(user, "test-user");
+      assert.equal(logname, "test-logname");
+      // Only the named variables are passed on.
+      assert.equal(unlisted, "-");
+    } finally {
+      for (const [key, value] of Object.entries(saved)) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
+  });
+});
 
 describe("runTirion with the fake", () => {
   it("rewrites a DAG and reports ok", async () => {
