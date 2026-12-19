@@ -1,11 +1,10 @@
 """Email the finance team when the nightly ledger export fails."""
-from airflow import DAG
-from airflow.operators.bash import BashOperator
-from airflow.operators.email import EmailOperator
-from airflow.utils.dates import days_ago
-from airflow.utils.trigger_rule import TriggerRule
+import pendulum
+from airflow.providers.smtp.operators.smtp import EmailOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG, TriggerRule
 
-with DAG("email_on_failure", start_date=days_ago(1), schedule_interval="@daily", catchup=False) as dag:
+with DAG("email_on_failure", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False) as dag:
     export = BashOperator(task_id="export_ledger", bash_command="echo exporting ledger")
     alert = EmailOperator(
         task_id="alert_finance",
