@@ -9,6 +9,7 @@ import { main } from "./crew.ts";
 import { Ledger } from "./ledger.ts";
 import { summarize, writeReport } from "./report.ts";
 import { reset } from "./reset.ts";
+import { safeLog } from "./safe-log.ts";
 
 export interface Output {
   out: (line: string) => void;
@@ -69,21 +70,22 @@ async function check(args: string[], io: Output): Promise<number> {
   }
   const file = resolve(target);
   if (!existsSync(file)) {
-    io.err(`dagshift: no such file: ${target}`);
+    io.err(`dagshift: no such file: ${safeLog(target)}`);
     return 2;
   }
   const config = loadConfig();
   if (!existsSync(config.airflow3Python)) {
-    io.err(`dagshift: Airflow 3 Python not found at ${config.airflow3Python}; set DAGSHIFT_AIRFLOW3_PYTHON`);
+    io.err(`dagshift: Airflow 3 Python not found at ${safeLog(config.airflow3Python)}; set DAGSHIFT_AIRFLOW3_PYTHON`);
     return 2;
   }
   const result = await checkDag(config.airflow3Python, file, dirname(file));
   if (result.passed) {
-    io.out(`${target}: ok under Airflow ${result.airflow ?? "3"}`);
+    io.out(`${safeLog(target)}: ok under Airflow ${safeLog(result.airflow ?? "3")}`);
     return 0;
   }
-  io.out(`${target}: ${result.findings.length} problem(s) under Airflow ${result.airflow ?? "3"}`);
-  io.out(formatFindings(result.findings));
+  io.out(`${safeLog(target)}: ${result.findings.length} problem(s) under Airflow ${safeLog(result.airflow ?? "3")}`);
+  // Finding messages come from the checked file and the tools: print each on one safe line.
+  for (const line of formatFindings(result.findings).split("\n")) io.out(safeLog(line));
   return 1;
 }
 
@@ -91,7 +93,7 @@ function openLedger(io: Output): { config: ReturnType<typeof loadConfig>; ledger
   const config = loadConfig();
   const path = ledgerPath(config.stateDir);
   if (!existsSync(path)) {
-    io.err(`dagshift: no ledger at ${path}; run \`dagshift run\` first`);
+    io.err(`dagshift: no ledger at ${safeLog(path)}; run \`dagshift run\` first`);
     return undefined;
   }
   return { config, ledger: new Ledger(path, { echo: false }) };
@@ -102,8 +104,8 @@ function report(io: Output): number {
   if (!opened) return 2;
   try {
     const paths = writeReport(opened.config, opened.ledger);
-    io.out(`wrote ${paths.html}`);
-    io.out(`wrote ${paths.markdown}`);
+    io.out(`wrote ${safeLog(paths.html)}`);
+    io.out(`wrote ${safeLog(paths.markdown)}`);
     return 0;
   } finally {
     opened.ledger.close();
@@ -121,8 +123,8 @@ function status(io: Output): number {
         `${s.hours.toFixed(1)} h, ${s.crashes} crash(es), Tirion cost $${s.costUsd.toFixed(4)}`,
     );
     for (const dag of ledger.dags()) {
-      const note = dag.status === "parked" ? ` (${(dag.park_reason ?? "").replace(/\s+/g, " ").trim()})` : "";
-      io.out(`  ${dag.status.padEnd(8)} ${dag.dag_file}${dag.pr_url ? ` ${dag.pr_url}` : ""}${note}`);
+      const note = dag.status === "parked" ? ` (${safeLog(dag.park_reason ?? "").trim()})` : "";
+      io.out(`  ${dag.status.padEnd(8)} ${safeLog(dag.dag_file)}${dag.pr_url ? ` ${safeLog(dag.pr_url)}` : ""}${note}`);
     }
     return 0;
   } finally {
@@ -136,10 +138,11 @@ async function resetCommand(args: string[], io: Output): Promise<number> {
     return 2;
   }
   try {
-    await reset(loadConfig(), { yes: args.includes("--yes"), out: io.out });
+    // The plan names PR titles and branches that come from GitHub: print each line safely.
+    await reset(loadConfig(), { yes: args.includes("--yes"), out: (line) => io.out(safeLog(line)) });
     return 0;
   } catch (err) {
-    io.err(`dagshift: reset failed: ${err instanceof Error ? err.message : String(err)}`);
+    io.err(`dagshift: reset failed: ${safeLog(err)}`);
     return 1;
   }
 }
@@ -174,7 +177,7 @@ export async function cli(argv: string[], io: Output = consoleOutput()): Promise
     case "reset":
       return resetCommand(rest, io);
     default:
-      io.err(`dagshift: unknown command "${command}"\n\n${HELP}`);
+      io.err(`dagshift: unknown command "${safeLog(command)}"\n\n${HELP}`);
       return 2;
   }
 }
