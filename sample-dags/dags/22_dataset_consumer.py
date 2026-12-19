@@ -1,14 +1,13 @@
 """Rebuild the revenue dashboard whenever the orders table updates."""
 import pendulum
-from airflow import DAG
-from airflow.datasets import Dataset
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG, Asset
 
-ORDERS = Dataset("file:///data/warehouse/orders.parquet")
+ORDERS = Asset("file:///data/warehouse/orders.parquet")
 
 
 def rebuild(**context):
-    events = context["triggering_dataset_events"]
+    events = context["triggering_asset_events"]
     print(f"rebuilding after {len(events)} dataset update(s)")
 
 
