@@ -21,10 +21,14 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from airflow.decorators import task
-from airflow.models.dag import DAG
+from airflow.sdk import DAG, task
 
-with DAG(dag_id="example_dynamic_task_mapping", schedule=None, start_date=datetime(2022, 3, 4)) as dag:
+with DAG(
+    dag_id="example_dynamic_task_mapping",
+    schedule=None,
+    start_date=datetime(2022, 3, 4),
+    catchup=True,
+) as dag:
 
     @task
     def add_one(x: int):
