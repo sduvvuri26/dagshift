@@ -25,12 +25,10 @@ from __future__ import annotations
 
 import datetime
 
-from airflow.datasets import Dataset
-from airflow.decorators import task
-from airflow.models.dag import DAG
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG, Asset, task
 
-ds = Dataset("s3://output/1.txt")
+ds = Asset("s3://output/1.txt")
 
 with DAG(
     dag_id="read_dataset_event",
@@ -57,5 +55,5 @@ with DAG(
     BashOperator(
         task_id="read_dataset_event_from_classic",
         inlets=[ds],
-        bash_command="echo '{{ inlet_events[Dataset('s3://output/1.txt')][-1].extra | tojson }}'",
+        bash_command="echo '{{ inlet_events[Asset('s3://output/1.txt')][-1].extra | tojson }}'",
     )
