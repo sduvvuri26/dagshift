@@ -22,24 +22,30 @@ within a virtual environment.
 
 from __future__ import annotations
 
+import importlib.util
 import logging
+import shutil
 import sys
 import time
 from pprint import pprint
 
 import pendulum
 
-from airflow.models.dag import DAG
-from airflow.operators.python import (
+from airflow.providers.standard.operators.python import (
     ExternalPythonOperator,
     PythonOperator,
     PythonVirtualenvOperator,
-    is_venv_installed,
 )
+from airflow.sdk import DAG
 
 log = logging.getLogger(__name__)
 
 PATH_TO_PYTHON_BINARY = sys.executable
+
+
+def is_venv_installed() -> bool:
+    """Return True if virtualenv is available on PATH or importable."""
+    return bool(shutil.which("virtualenv") or importlib.util.find_spec("virtualenv"))
 
 
 with DAG(
