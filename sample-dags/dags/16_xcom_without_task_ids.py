@@ -1,7 +1,7 @@
 """Pass a batch id between two inventory tasks through XCom."""
 import pendulum
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
 
 
 def produce(ti):
@@ -9,7 +9,7 @@ def produce(ti):
 
 
 def consume(ti):
-    print(ti.xcom_pull(key="batch"))
+    print(ti.xcom_pull(task_ids="produce", key="batch"))
 
 
 with DAG("xcom_without_task_ids", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False):
