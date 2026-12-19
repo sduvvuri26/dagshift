@@ -19,13 +19,14 @@ from __future__ import annotations
 
 import datetime
 
-from airflow.models.dag import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.sdk import DAG
 
 with DAG(
     dag_id="test_with_non_default_owner",
     schedule="0 0 * * *",
     start_date=datetime.datetime(2022, 1, 1),
+    catchup=True,
     dagrun_timeout=datetime.timedelta(minutes=60),
     tags=["example"],
 ) as dag:
