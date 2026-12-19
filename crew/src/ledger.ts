@@ -16,15 +16,15 @@ export interface SessionRow {
 export interface DagRow {
   dag_file: string;
   rank: number;
-  risk: string | null;
+  risk: number | null;
   status: DagStatus;
   passes: number;
   branch: string | null;
   pr_url: string | null;
   park_reason: string | null;
   best_guess: number | null;
-  findings_before: number | null;
-  findings_after: number | null;
+  findings_before: string | null;
+  findings_after: string | null;
   ruff_before: number | null;
   ruff_after: number | null;
   sonar: string | null;
@@ -52,6 +52,14 @@ export interface CheckpointRecord {
   completed: string[];
   next: string[];
   checkpoint: unknown;
+}
+
+export interface QueuedExtra {
+  status?: DagStatus;
+  /** JSON text of the findings recorded before migration. */
+  findingsBefore?: string;
+  ruffBefore?: number;
+  parkReason?: string;
 }
 
 export interface LedgerOptions {
@@ -90,7 +98,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 CREATE TABLE IF NOT EXISTS dags (
   dag_file TEXT PRIMARY KEY,
   rank INTEGER NOT NULL,
-  risk TEXT,
+  risk INTEGER,
   status TEXT NOT NULL DEFAULT 'queued'
     CHECK (status IN ('queued', 'running', 'ready', 'parked', 'skipped')),
   passes INTEGER NOT NULL DEFAULT 0,
@@ -98,8 +106,8 @@ CREATE TABLE IF NOT EXISTS dags (
   pr_url TEXT,
   park_reason TEXT,
   best_guess INTEGER,
-  findings_before INTEGER,
-  findings_after INTEGER,
+  findings_before TEXT,
+  findings_after TEXT,
   ruff_before INTEGER,
   ruff_after INTEGER,
   sonar TEXT,
@@ -202,11 +210,35 @@ export class Ledger {
     return found.map((row) => ({ ...row, data: row.data === null ? null : JSON.parse(row.data) }));
   }
 
-  /** Insert a queued DAG; an existing row is never overwritten. */
-  upsertQueued(dagFile: string, rank: number, risk: string | null = null): void {
+  /** Run `fn` inside one transaction: commit when it returns, roll back when it throws. */
+  transaction<T>(fn: () => T): T {
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const result = fn();
+      this.db.exec("COMMIT");
+      return result;
+    } catch (err) {
+      this.db.exec("ROLLBACK");
+      throw err;
+    }
+  }
+
+  /** Insert a DAG (queued unless `status` says otherwise); an existing row is never overwritten. */
+  upsertQueued(dagFile: string, rank: number, risk: number | null = null, extra: QueuedExtra = {}): void {
     this.db
-      .prepare("INSERT INTO dags (dag_file, rank, risk, status) VALUES (?, ?, ?, 'queued') ON CONFLICT(dag_file) DO NOTHING")
-      .run(dagFile, rank, risk);
+      .prepare(
+        `INSERT INTO dags (dag_file, rank, risk, status, findings_before, ruff_before, park_reason)
+         VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(dag_file) DO NOTHING`,
+      )
+      .run(
+        dagFile,
+        rank,
+        risk,
+        extra.status ?? "queued",
+        extra.findingsBefore ?? null,
+        extra.ruffBefore ?? null,
+        extra.parkReason ?? null,
+      );
   }
 
   update(dagFile: string, partial: Partial<Omit<DagRow, "dag_file">>): void {

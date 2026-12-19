@@ -89,6 +89,27 @@ describe("Ledger", () => {
     ledger.close();
   });
 
+  it("upsertQueued stores findings_before, ruff_before and status, and transaction rolls back", () => {
+    const ledger = new Ledger(join(tempDir(), "ledger.db"), { echo: false });
+    ledger.upsertQueued("a.py", 1, 7, { findingsBefore: '[{"check":"xcom"}]', ruffBefore: 2 });
+    ledger.upsertQueued("b.py", 2, 0, { status: "skipped", parkReason: "already Airflow 3 ready" });
+    assert.equal(ledger.dag("a.py")?.findings_before, '[{"check":"xcom"}]');
+    assert.equal(ledger.dag("a.py")?.ruff_before, 2);
+    assert.equal(ledger.dag("a.py")?.risk, 7);
+    assert.equal(ledger.dag("a.py")?.status, "queued");
+    assert.equal(ledger.dag("b.py")?.status, "skipped");
+    assert.equal(ledger.nextDag()?.dag_file, "a.py");
+
+    assert.throws(() =>
+      ledger.transaction(() => {
+        ledger.upsertQueued("c.py", 3);
+        throw new Error("boom");
+      }),
+    );
+    assert.equal(ledger.dag("c.py"), undefined);
+    ledger.close();
+  });
+
   it("addCost accumulates", () => {
     const ledger = new Ledger(join(tempDir(), "ledger.db"), { echo: false });
     ledger.upsertQueued("a.py", 1);
