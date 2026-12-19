@@ -17,15 +17,19 @@
 # under the License.
 from __future__ import annotations
 
-from airflow.models.dag import DAG
-from airflow.operators.empty import EmptyOperator
-from airflow.sensors.external_task import ExternalTaskSensor
-from tests.models import DEFAULT_DATE
+from datetime import datetime, timezone
+
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.providers.standard.sensors.external_task import ExternalTaskSensor
+from airflow.sdk import DAG
+
+DEFAULT_DATE = datetime(2016, 1, 1, tzinfo=timezone.utc)
 
 with DAG(
     dag_id="test_external_task_sensor_check_existence_ext",
     schedule=None,
     start_date=DEFAULT_DATE,
+    catchup=True,
 ) as dag1:
     EmptyOperator(task_id="empty")
 
@@ -33,6 +37,7 @@ with DAG(
     dag_id="test_external_task_sensor_check_existence",
     schedule=None,
     start_date=DEFAULT_DATE,
+    catchup=True,
 ) as dag2:
     ExternalTaskSensor(
         task_id="external_task_sensor",
