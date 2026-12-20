@@ -112,6 +112,10 @@ Airflow 2.11.2 and 3.4.1, Ruff 0.16.9, Python 3.12, Node 22, `@future-agi/omega-
 Built with Tirion, one task at a time (the prompts are in `docs/tirion-build/`). Other AI tools used: _list every
 AI tool used besides Tirion here before submitting._
 
+## Real overnight run
+
+The log, report and summary from one unattended overnight run (2026-12-19, commit `07782f1`, 7 h 1 min, 80 ready, 18 parked, 32 skipped) are in [`runs/2026-12-19/`](runs/2026-12-19/README.md).
+
 ## Links
 
 - Demo video: _placeholder_

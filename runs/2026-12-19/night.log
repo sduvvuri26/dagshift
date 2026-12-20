@@ -1,0 +1,1176 @@
+(node:27160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-19T17:27:50.246Z [scout] sample-dags/dags/01_weather_ingest.py scanned: 3 finding(s), risk 3
+2026-12-19T17:27:50.973Z [scout] sample-dags/dags/02_orders_daily.py scanned: 3 finding(s), risk 3
+2026-12-19T17:27:51.690Z [scout] sample-dags/dags/03_cleanup_tmp.py scanned: 6 finding(s), risk 6
+2026-12-19T17:27:52.318Z [scout] sample-dags/dags/04_branch_by_weekday.py scanned: 5 finding(s), risk 5
+2026-12-19T17:27:52.942Z [scout] sample-dags/dags/05_wait_for_file.py scanned: 3 finding(s), risk 3
+2026-12-19T17:27:53.557Z [scout] sample-dags/dags/06_trigger_downstream.py scanned: 3 finding(s), risk 3
+2026-12-19T17:27:54.193Z [scout] sample-dags/dags/07_email_on_failure.py scanned: 5 finding(s), risk 5
+2026-12-19T17:27:54.788Z [scout] sample-dags/dags/08_external_sensor.py scanned: 3 finding(s), risk 3
+2026-12-19T17:27:55.388Z [scout] sample-dags/dags/09_short_circuit.py scanned: 3 finding(s), risk 3
+2026-12-19T17:27:56.007Z [scout] sample-dags/dags/10_task_group_etl.py scanned: 3 finding(s), risk 3
+2026-12-19T17:27:56.647Z [scout] sample-dags/dags/11_partition_by_execution_date.py scanned: 5 finding(s), risk 9
+2026-12-19T17:27:57.240Z [scout] sample-dags/dags/12_compare_with_yesterday.py scanned: 5 finding(s), risk 9
+2026-12-19T17:27:57.835Z [scout] sample-dags/dags/13_window_next_ds.py scanned: 4 finding(s), risk 6
+2026-12-19T17:27:58.439Z [scout] sample-dags/dags/14_tomorrow_ds_template.py scanned: 6 finding(s), risk 12
+2026-12-19T17:27:59.035Z [scout] sample-dags/dags/15_prev_execution_date.py scanned: 6 finding(s), risk 10
+2026-12-19T17:27:59.626Z [scout] sample-dags/dags/16_xcom_without_task_ids.py scanned: 4 finding(s), risk 6
+2026-12-19T17:28:00.222Z [scout] sample-dags/dags/17_xcom_template.py scanned: 4 finding(s), risk 6
+2026-12-19T17:28:00.806Z [scout] sample-dags/dags/18_cron_backfill.py scanned: 4 finding(s), risk 4
+2026-12-19T17:28:01.423Z [scout] sample-dags/dags/19_timedelta_schedule.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:02.012Z [scout] sample-dags/dags/20_default_args_sla.py scanned: 5 finding(s), risk 9
+2026-12-19T17:28:02.598Z [scout] sample-dags/dags/21_dataset_producer.py scanned: 5 finding(s), risk 7
+2026-12-19T17:28:03.178Z [scout] sample-dags/dags/22_dataset_consumer.py scanned: 5 finding(s), risk 9
+2026-12-19T17:28:03.760Z [scout] sample-dags/dags/23_subdag_regions.py scanned: 7 finding(s), risk 7
+2026-12-19T17:28:04.341Z [scout] sample-dags/dags/24_subdag_nested_deps.py scanned: 5 finding(s), risk 5
+2026-12-19T17:28:04.927Z [scout] sample-dags/dags/25_db_session_in_task.py scanned: 5 finding(s), risk 19
+2026-12-19T17:28:05.516Z [scout] sample-dags/dags/26_dagrun_cleanup_db.py scanned: 5 finding(s), risk 19
+2026-12-19T17:28:06.112Z [scout] sample-dags/dags/27_contrib_and_api_client.py scanned: 4 finding(s), risk 11
+2026-12-19T17:28:06.707Z [scout] sample-dags/dags/28_custom_timetable_plugin.py scanned: 5 finding(s), risk 9
+2026-12-19T17:28:07.293Z [scout] sample-dags/dags/airflow_examples/example_bash_operator.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:07.879Z [scout] sample-dags/dags/airflow_examples/example_branch_datetime_operator.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:08.467Z [scout] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py scanned: 2 finding(s), risk 2
+2026-12-19T17:28:09.053Z [scout] sample-dags/dags/airflow_examples/example_branch_labels.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:09.638Z [scout] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:10.223Z [scout] sample-dags/dags/airflow_examples/example_branch_operator.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:10.824Z [scout] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py scanned: 5 finding(s), risk 9
+2026-12-19T17:28:11.424Z [scout] sample-dags/dags/airflow_examples/example_complex.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:12.024Z [scout] sample-dags/dags/airflow_examples/example_dag_decorator.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:12.609Z [scout] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py scanned: 6 finding(s), risk 10
+2026-12-19T17:28:13.192Z [scout] sample-dags/dags/airflow_examples/example_dataset_alias.py scanned: 6 finding(s), risk 10
+2026-12-19T17:28:13.777Z [scout] sample-dags/dags/airflow_examples/example_datasets.py scanned: 20 finding(s), risk 35
+2026-12-19T17:28:14.368Z [scout] sample-dags/dags/airflow_examples/example_display_name.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:14.959Z [scout] sample-dags/dags/airflow_examples/example_dynamic_task_mapping_with_no_taskflow_operators.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:15.552Z [scout] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:16.158Z [scout] sample-dags/dags/airflow_examples/example_external_task_marker_dag.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:16.743Z [scout] sample-dags/dags/airflow_examples/example_inlet_event_extra.py scanned: 4 finding(s), risk 6
+2026-12-19T17:28:17.327Z [scout] sample-dags/dags/airflow_examples/example_latest_only_with_trigger.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:17.910Z [scout] sample-dags/dags/airflow_examples/example_latest_only.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:18.509Z [scout] sample-dags/dags/airflow_examples/example_nested_branch_dag.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:19.095Z [scout] sample-dags/dags/airflow_examples/example_outlet_event_extra.py scanned: 4 finding(s), risk 6
+2026-12-19T17:28:19.688Z [scout] sample-dags/dags/airflow_examples/example_params_trigger_ui.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:20.281Z [scout] sample-dags/dags/airflow_examples/example_params_ui_tutorial.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:20.876Z [scout] sample-dags/dags/airflow_examples/example_passing_params_via_test_command.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:21.475Z [scout] sample-dags/dags/airflow_examples/example_python_decorator.py scanned: 2 finding(s), risk 2
+2026-12-19T17:28:22.067Z [scout] sample-dags/dags/airflow_examples/example_python_operator.py scanned: 2 finding(s), risk 2
+2026-12-19T17:28:22.664Z [scout] sample-dags/dags/airflow_examples/example_sensor_decorator.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:23.261Z [scout] sample-dags/dags/airflow_examples/example_sensors.py scanned: 2 finding(s), risk 2
+2026-12-19T17:28:23.854Z [scout] sample-dags/dags/airflow_examples/example_setup_teardown_taskflow.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:24.439Z [scout] sample-dags/dags/airflow_examples/example_setup_teardown.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:25.037Z [scout] sample-dags/dags/airflow_examples/example_short_circuit_decorator.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:25.628Z [scout] sample-dags/dags/airflow_examples/example_short_circuit_operator.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:26.214Z [scout] sample-dags/dags/airflow_examples/example_skip_dag.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:26.815Z [scout] sample-dags/dags/airflow_examples/example_sla_dag.py scanned: 2 finding(s), risk 6
+2026-12-19T17:28:27.411Z [scout] sample-dags/dags/airflow_examples/example_task_group_decorator.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:27.997Z [scout] sample-dags/dags/airflow_examples/example_task_group.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:28.585Z [scout] sample-dags/dags/airflow_examples/example_time_delta_sensor_async.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:29.183Z [scout] sample-dags/dags/airflow_examples/example_trigger_controller_dag.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:29.776Z [scout] sample-dags/dags/airflow_examples/example_trigger_target_dag.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:30.374Z [scout] sample-dags/dags/airflow_examples/example_xcom.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:30.970Z [scout] sample-dags/dags/airflow_examples/example_xcomargs.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:31.559Z [scout] sample-dags/dags/airflow_examples/tutorial_dag.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:32.199Z [scout] sample-dags/dags/airflow_examples/tutorial_objectstorage.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:32.793Z [scout] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py scanned: 2 finding(s), risk 2
+2026-12-19T17:28:33.386Z [scout] sample-dags/dags/airflow_examples/tutorial_taskflow_api.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:33.982Z [scout] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:34.566Z [scout] sample-dags/dags/airflow_examples/tutorial.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:35.148Z [scout] sample-dags/dags/airflow_test_dags/no_dags.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:35.732Z [scout] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py scanned: 2 finding(s), risk 2
+2026-12-19T17:28:36.317Z [scout] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:36.907Z [scout] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:37.492Z [scout] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:38.077Z [scout] sample-dags/dags/airflow_test_dags/test_clear_subdag.py scanned: 5 finding(s), risk 5
+2026-12-19T17:28:38.666Z [scout] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:39.253Z [scout] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:39.841Z [scout] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:40.426Z [scout] sample-dags/dags/airflow_test_dags/test_dag_warnings.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:41.012Z [scout] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:41.604Z [scout] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py scanned: 2 finding(s), risk 4
+2026-12-19T17:28:42.200Z [scout] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:42.793Z [scout] sample-dags/dags/airflow_test_dags/test_dags_folder.py scanned: 0 finding(s), risk 0
+2026-12-19T17:28:43.378Z [scout] sample-dags/dags/airflow_test_dags/test_datasets.py scanned: 5 finding(s), risk 8
+2026-12-19T17:28:43.960Z [scout] sample-dags/dags/airflow_test_dags/test_default_impersonation.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:44.543Z [scout] sample-dags/dags/airflow_test_dags/test_default_views.py scanned: 6 finding(s), risk 6
+2026-12-19T17:28:45.133Z [scout] sample-dags/dags/airflow_test_dags/test_double_trigger.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:45.718Z [scout] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:46.308Z [scout] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py scanned: 4 finding(s), risk 4
+2026-12-19T17:28:46.892Z [scout] sample-dags/dags/airflow_test_dags/test_failing.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:47.479Z [scout] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:48.070Z [scout] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py scanned: 5 finding(s), risk 5
+2026-12-19T17:28:48.655Z [scout] sample-dags/dags/airflow_test_dags/test_impersonation.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:49.242Z [scout] sample-dags/dags/airflow_test_dags/test_imports.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:49.832Z [scout] sample-dags/dags/airflow_test_dags/test_invalid_cron.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:50.421Z [scout] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:51.013Z [scout] sample-dags/dags/airflow_test_dags/test_invalid_param.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:51.606Z [scout] sample-dags/dags/airflow_test_dags/test_invalid_param2.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:52.196Z [scout] sample-dags/dags/airflow_test_dags/test_invalid_param3.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:52.789Z [scout] sample-dags/dags/airflow_test_dags/test_invalid_param4.py scanned: 3 finding(s), risk 3
+2026-12-19T17:28:53.384Z [scout] sample-dags/dags/airflow_test_dags/test_issue_1225.py scanned: 7 finding(s), risk 7
+2026-12-19T17:28:53.969Z [scout] sample-dags/dags/airflow_test_dags/test_latest_runs.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:54.561Z [scout] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:55.155Z [scout] sample-dags/dags/airflow_test_dags/test_mapped_classic.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:55.756Z [scout] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:56.352Z [scout] sample-dags/dags/airflow_test_dags/test_mark_state.py scanned: 4 finding(s), risk 25
+2026-12-19T17:28:56.940Z [scout] sample-dags/dags/airflow_test_dags/test_miscellaneous.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:57.524Z [scout] sample-dags/dags/airflow_test_dags/test_missing_owner.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:58.109Z [scout] sample-dags/dags/airflow_test_dags/test_multiple_dags.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:58.694Z [scout] sample-dags/dags/airflow_test_dags/test_no_impersonation.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:59.287Z [scout] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py scanned: 1 finding(s), risk 1
+2026-12-19T17:28:59.871Z [scout] sample-dags/dags/airflow_test_dags/test_on_kill.py scanned: 1 finding(s), risk 1
+2026-12-19T17:29:00.454Z [scout] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py scanned: 5 finding(s), risk 7
+2026-12-19T17:29:01.041Z [scout] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py scanned: 6 finding(s), risk 9
+2026-12-19T17:29:01.626Z [scout] sample-dags/dags/airflow_test_dags/test_parsing_context.py scanned: 3 finding(s), risk 3
+2026-12-19T17:29:02.211Z [scout] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py scanned: 2 finding(s), risk 2
+2026-12-19T17:29:02.796Z [scout] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py scanned: 1 finding(s), risk 1
+2026-12-19T17:29:03.386Z [scout] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py scanned: 2 finding(s), risk 2
+2026-12-19T17:29:03.983Z [scout] sample-dags/dags/airflow_test_dags/test_sensor.py scanned: 0 finding(s), risk 0
+2026-12-19T17:29:04.568Z [scout] sample-dags/dags/airflow_test_dags/test_subdag.py scanned: 5 finding(s), risk 5
+2026-12-19T17:29:05.158Z [scout] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py scanned: 1 finding(s), risk 1
+2026-12-19T17:29:05.753Z [scout] sample-dags/dags/airflow_test_dags/test_valid_param.py scanned: 1 finding(s), risk 1
+2026-12-19T17:29:06.343Z [scout] sample-dags/dags/airflow_test_dags/test_valid_param2.py scanned: 1 finding(s), risk 1
+2026-12-19T17:29:06.928Z [scout] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py scanned: 1 finding(s), risk 1
+2026-12-19T17:29:06.931Z [scout] - done: queued 130 DAG(s)
+2026-12-19T17:29:07.678Z [migrator] sample-dags/dags/airflow_examples/example_dag_decorator.py tirion-start: pass 1
+2026-12-19T17:29:27.268Z [migrator] sample-dags/dags/airflow_examples/example_dag_decorator.py tirion-end: provider_retry (exit 1)
+2026-12-19T17:29:27.310Z [migrator] sample-dags/dags/airflow_examples/example_dag_decorator.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-19T17:30:27.312Z [migrator] sample-dags/dags/airflow_examples/example_dag_decorator.py tirion-start: pass 1
+2026-12-19T17:31:10.969Z [migrator] sample-dags/dags/airflow_examples/example_dag_decorator.py tirion-end: ok (exit 0)
+2026-12-19T17:31:16.101Z [verifier] sample-dags/dags/airflow_examples/example_dag_decorator.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/32 for the SonarQube scan
+2026-12-19T17:31:37.988Z [verifier] sample-dags/dags/airflow_examples/example_dag_decorator.py verify: passed (quality gate OK)
+2026-12-19T17:31:38.486Z [reporter] sample-dags/dags/airflow_examples/example_dag_decorator.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/32
+2026-12-19T17:31:38.487Z [reporter] sample-dags/dags/airflow_examples/example_dag_decorator.py ci-wait: waiting for the CI workflow on 6861fc1
+2026-12-19T17:31:39.086Z [reporter] sample-dags/dags/airflow_examples/example_dag_decorator.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50517704334 is in_progress
+2026-12-19T17:35:13.029Z [reporter] sample-dags/dags/airflow_examples/example_dag_decorator.py ci-done: CI passed in 223 s: https://github.com/sduvvuri26/dagshift/actions/runs/50517704334
+2026-12-19T17:35:13.834Z [reporter] sample-dags/dags/airflow_examples/example_dag_decorator.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/32, CI passed
+2026-12-19T17:35:13.838Z [crew] sample-dags/dags/airflow_examples/example_dag_decorator.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/32
+2026-12-19T17:35:14.810Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-start: pass 1
+2026-12-19T17:35:31.960Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-end: provider_retry (exit 1)
+2026-12-19T17:35:31.997Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-19T17:36:31.999Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-start: pass 1
+2026-12-19T17:36:47.588Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-end: provider_retry (exit 1)
+2026-12-19T17:36:47.614Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py provider-retry: provider outage; waiting 2 min, then trying again
+2026-12-19T17:38:47.616Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-start: pass 1
+2026-12-19T17:39:05.573Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-end: provider_retry (exit 1)
+2026-12-19T17:39:05.615Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py provider-retry: provider outage; waiting 5 min, then trying again
+2026-12-19T17:44:05.616Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-start: pass 1
+2026-12-19T17:44:23.596Z [migrator] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py tirion-end: ok (exit 0)
+2026-12-19T17:44:28.688Z [verifier] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/33 for the SonarQube scan
+2026-12-19T17:44:53.490Z [verifier] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py verify: passed (quality gate OK)
+2026-12-19T17:44:53.932Z [reporter] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/33
+2026-12-19T17:44:53.932Z [reporter] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py ci-wait: waiting for the CI workflow on 5e9aec4
+2026-12-19T17:44:54.479Z [reporter] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50519070834 is in_progress
+2026-12-19T17:48:58.977Z [reporter] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py ci-done: CI passed in 259 s: https://github.com/sduvvuri26/dagshift/actions/runs/50519070834
+2026-12-19T17:48:59.904Z [reporter] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/33, CI passed
+2026-12-19T17:48:59.907Z [crew] sample-dags/dags/airflow_examples/example_dynamic_task_mapping.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/33
+2026-12-19T17:49:00.992Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py tirion-start: pass 1
+2026-12-19T17:49:32.178Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py tirion-end: ok (exit 0)
+2026-12-19T17:49:37.265Z [verifier] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/34 for the SonarQube scan
+2026-12-19T17:50:03.527Z [verifier] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py verify: passed (quality gate OK)
+2026-12-19T17:50:04.089Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/34
+2026-12-19T17:50:04.089Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py ci-wait: waiting for the CI workflow on 247d771
+2026-12-19T17:50:04.589Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50519599234 is in_progress
+2026-12-19T17:54:09.358Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py ci-done: CI passed in 251 s: https://github.com/sduvvuri26/dagshift/actions/runs/50519599234
+2026-12-19T17:54:10.172Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/34, CI passed
+2026-12-19T17:54:10.174Z [crew] sample-dags/dags/airflow_examples/tutorial_taskflow_templates.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/34
+2026-12-19T17:54:11.140Z [migrator] sample-dags/dags/airflow_test_dags/no_dags.py tirion-start: pass 1
+2026-12-19T17:54:20.258Z [migrator] sample-dags/dags/airflow_test_dags/no_dags.py tirion-end: ok (exit 0)
+2026-12-19T17:54:21.439Z [verifier] sample-dags/dags/airflow_test_dags/no_dags.py verify: failed: 1 finding(s) remain
+2026-12-19T17:54:22.024Z [migrator] sample-dags/dags/airflow_test_dags/no_dags.py tirion-start: pass 2
+2026-12-19T17:54:29.836Z [migrator] sample-dags/dags/airflow_test_dags/no_dags.py tirion-end: ok (exit 0)
+2026-12-19T17:54:31.019Z [verifier] sample-dags/dags/airflow_test_dags/no_dags.py verify: failed: 1 finding(s) remain
+2026-12-19T17:54:31.608Z [migrator] sample-dags/dags/airflow_test_dags/no_dags.py tirion-start: pass 3
+2026-12-19T17:54:39.204Z [migrator] sample-dags/dags/airflow_test_dags/no_dags.py tirion-end: ok (exit 0)
+2026-12-19T17:54:40.395Z [verifier] sample-dags/dags/airflow_test_dags/no_dags.py verify: failed: 1 finding(s) remain
+2026-12-19T17:54:40.396Z [reporter] sample-dags/dags/airflow_test_dags/no_dags.py parked: NEEDS HUMAN: `no_dags.py` has only the license header and `from __future__ import annotations`. It defines no DAG, so no dag_id, task_ids, schedule or dependencies exist to migrate or preserve. I left the file unchanged.
+2026-12-19T17:54:40.397Z [crew] sample-dags/dags/airflow_test_dags/no_dags.py dag-finished: parked
+2026-12-19T17:54:41.074Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py tirion-start: pass 1
+2026-12-19T17:54:47.700Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py tirion-end: ok (exit 0)
+2026-12-19T17:54:48.899Z [verifier] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py verify: failed: 1 finding(s) remain
+2026-12-19T17:54:49.487Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py tirion-start: pass 2
+2026-12-19T17:54:58.318Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py tirion-end: ok (exit 0)
+2026-12-19T17:54:59.506Z [verifier] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py verify: failed: 1 finding(s) remain
+2026-12-19T17:55:00.095Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py tirion-start: pass 3
+2026-12-19T17:55:08.287Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py tirion-end: ok (exit 0)
+2026-12-19T17:55:09.472Z [verifier] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py verify: failed: 1 finding(s) remain
+2026-12-19T17:55:09.473Z [reporter] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py parked: NEEDS HUMAN: `test_nested_dag.py` defines no DAG. It holds only the license header, `from __future__ import annotations` and a `# should be ignored` comment. It looks like a deliberate Airflow test fixture for DAG-discovery that should be skipped. There is no dag_id, task or schedule to migrate, so I left the file unchanged. Adding a DAG would change its behaviour, and the "no DAG found" finding is probably a false positive that the checker should ignore for this file.
+2026-12-19T17:55:09.474Z [crew] sample-dags/dags/airflow_test_dags/subdir2/subdir3/test_nested_dag.py dag-finished: parked
+2026-12-19T17:55:10.169Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py tirion-start: pass 1
+2026-12-19T17:55:20.818Z [migrator] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py tirion-end: ok (exit 0)
+2026-12-19T17:55:25.590Z [verifier] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/35 for the SonarQube scan
+2026-12-19T17:55:47.772Z [verifier] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py verify: passed (quality gate OK)
+2026-12-19T17:55:48.262Z [reporter] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/35
+2026-12-19T17:55:48.262Z [reporter] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py ci-wait: waiting for the CI workflow on 96f19f1
+2026-12-19T17:55:48.791Z [reporter] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50520192343 is in_progress
+2026-12-19T17:59:22.808Z [reporter] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py ci-done: CI passed in 227 s: https://github.com/sduvvuri26/dagshift/actions/runs/50520192343
+2026-12-19T17:59:23.731Z [reporter] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/35, CI passed
+2026-12-19T17:59:23.733Z [crew] sample-dags/dags/airflow_test_dags/subdir2/test_dont_ignore_this.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/35
+2026-12-19T17:59:24.724Z [migrator] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py tirion-start: pass 1
+2026-12-19T17:59:37.927Z [migrator] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py tirion-end: ok (exit 0)
+2026-12-19T17:59:43.032Z [verifier] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/36 for the SonarQube scan
+2026-12-19T18:00:05.958Z [verifier] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py verify: passed (quality gate OK)
+2026-12-19T18:00:06.558Z [reporter] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/36
+2026-12-19T18:00:06.558Z [reporter] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py ci-wait: waiting for the CI workflow on 98e5940
+2026-12-19T18:00:07.151Z [reporter] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50520607411 is in_progress
+2026-12-19T18:03:41.363Z [reporter] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py ci-done: CI passed in 224 s: https://github.com/sduvvuri26/dagshift/actions/runs/50520607411
+2026-12-19T18:03:42.298Z [reporter] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/36, CI passed
+2026-12-19T18:03:42.300Z [crew] sample-dags/dags/airflow_test_dags/test_backfill_with_upstream_failed_task.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/36
+2026-12-19T18:03:43.283Z [migrator] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py tirion-start: pass 1
+2026-12-19T18:04:00.813Z [migrator] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py tirion-end: ok (exit 0)
+2026-12-19T18:04:05.800Z [verifier] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/37 for the SonarQube scan
+2026-12-19T18:04:27.675Z [verifier] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py verify: passed (quality gate OK)
+2026-12-19T18:04:28.189Z [reporter] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/37
+2026-12-19T18:04:28.190Z [reporter] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py ci-wait: waiting for the CI workflow on 2b9a13e
+2026-12-19T18:04:28.727Z [reporter] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50521092092 is in_progress
+2026-12-19T18:08:02.765Z [reporter] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py ci-done: CI passed in 222 s: https://github.com/sduvvuri26/dagshift/actions/runs/50521092092
+2026-12-19T18:08:03.588Z [reporter] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/37, CI passed
+2026-12-19T18:08:03.590Z [crew] sample-dags/dags/airflow_test_dags/test_cli_triggered_dags.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/37
+2026-12-19T18:08:04.560Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py tirion-start: pass 1
+2026-12-19T18:08:16.746Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py tirion-end: ok (exit 0)
+2026-12-19T18:08:21.667Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/38 for the SonarQube scan
+2026-12-19T18:08:43.637Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py verify: passed (quality gate OK)
+2026-12-19T18:08:44.047Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/38
+2026-12-19T18:08:44.048Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py ci-wait: waiting for the CI workflow on 0ddaf05
+2026-12-19T18:08:44.597Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50521545466 is in_progress
+2026-12-19T18:12:49.170Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py ci-done: CI passed in 242 s: https://github.com/sduvvuri26/dagshift/actions/runs/50521545466
+2026-12-19T18:12:49.960Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/38, CI passed
+2026-12-19T18:12:49.962Z [crew] sample-dags/dags/airflow_test_dags/test_dag_for_db_queries_counter.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/38
+2026-12-19T18:12:50.924Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_warnings.py tirion-start: pass 1
+2026-12-19T18:13:02.463Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_warnings.py tirion-end: ok (exit 0)
+2026-12-19T18:13:07.132Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_warnings.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/39 for the SonarQube scan
+2026-12-19T18:13:27.814Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_warnings.py verify: passed (quality gate OK)
+2026-12-19T18:13:28.259Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_warnings.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/39
+2026-12-19T18:13:28.259Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_warnings.py ci-wait: waiting for the CI workflow on 6cd8e88
+2026-12-19T18:13:28.953Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_warnings.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50522058804 is in_progress
+2026-12-19T18:18:04.458Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_warnings.py ci-done: CI passed in 269 s: https://github.com/sduvvuri26/dagshift/actions/runs/50522058804
+2026-12-19T18:18:05.249Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_warnings.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/39, CI passed
+2026-12-19T18:18:05.252Z [crew] sample-dags/dags/airflow_test_dags/test_dag_warnings.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/39
+2026-12-19T18:18:06.326Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py tirion-start: pass 1
+2026-12-19T18:18:17.394Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py tirion-end: ok (exit 0)
+2026-12-19T18:18:22.192Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/40 for the SonarQube scan
+2026-12-19T18:18:44.591Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py verify: passed (quality gate OK)
+2026-12-19T18:18:45.096Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/40
+2026-12-19T18:18:45.097Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py ci-wait: waiting for the CI workflow on a5832ac
+2026-12-19T18:18:45.765Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50522621059 is in_progress
+2026-12-19T18:22:19.591Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py ci-done: CI passed in 207 s: https://github.com/sduvvuri26/dagshift/actions/runs/50522621059
+2026-12-19T18:22:20.377Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/40, CI passed
+2026-12-19T18:22:20.381Z [crew] sample-dags/dags/airflow_test_dags/test_dag_with_no_tags.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/40
+2026-12-19T18:22:21.487Z [migrator] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py tirion-start: pass 1
+2026-12-19T18:22:33.636Z [migrator] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py tirion-end: ok (exit 0)
+2026-12-19T18:22:38.424Z [verifier] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/41 for the SonarQube scan
+2026-12-19T18:23:00.932Z [verifier] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py verify: passed (quality gate OK)
+2026-12-19T18:23:01.621Z [reporter] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/41
+2026-12-19T18:23:01.622Z [reporter] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py ci-wait: waiting for the CI workflow on 575f2ec
+2026-12-19T18:23:02.191Z [reporter] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50523082001 is queued
+2026-12-19T18:26:36.274Z [reporter] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py ci-done: CI passed in 231 s: https://github.com/sduvvuri26/dagshift/actions/runs/50523082001
+2026-12-19T18:26:37.129Z [reporter] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/41, CI passed
+2026-12-19T18:26:37.133Z [crew] sample-dags/dags/airflow_test_dags/test_dagrun_fast_follow.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/41
+2026-12-19T18:26:38.189Z [migrator] sample-dags/dags/airflow_test_dags/test_default_impersonation.py tirion-start: pass 1
+2026-12-19T18:26:49.741Z [migrator] sample-dags/dags/airflow_test_dags/test_default_impersonation.py tirion-end: ok (exit 0)
+2026-12-19T18:26:54.557Z [verifier] sample-dags/dags/airflow_test_dags/test_default_impersonation.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/42 for the SonarQube scan
+2026-12-19T18:27:17.585Z [verifier] sample-dags/dags/airflow_test_dags/test_default_impersonation.py verify: passed (quality gate OK)
+2026-12-19T18:27:18.602Z [reporter] sample-dags/dags/airflow_test_dags/test_default_impersonation.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/42
+2026-12-19T18:27:18.604Z [reporter] sample-dags/dags/airflow_test_dags/test_default_impersonation.py ci-wait: waiting for the CI workflow on 91b5e71
+2026-12-19T18:27:19.099Z [reporter] sample-dags/dags/airflow_test_dags/test_default_impersonation.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50523534442 is in_progress
+2026-12-19T18:30:53.235Z [reporter] sample-dags/dags/airflow_test_dags/test_default_impersonation.py ci-done: CI passed in 236 s: https://github.com/sduvvuri26/dagshift/actions/runs/50523534442
+2026-12-19T18:30:54.041Z [reporter] sample-dags/dags/airflow_test_dags/test_default_impersonation.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/42, CI passed
+2026-12-19T18:30:54.045Z [crew] sample-dags/dags/airflow_test_dags/test_default_impersonation.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/42
+2026-12-19T18:30:55.034Z [migrator] sample-dags/dags/airflow_test_dags/test_double_trigger.py tirion-start: pass 1
+2026-12-19T18:31:07.270Z [migrator] sample-dags/dags/airflow_test_dags/test_double_trigger.py tirion-end: ok (exit 0)
+2026-12-19T18:31:12.108Z [verifier] sample-dags/dags/airflow_test_dags/test_double_trigger.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/43 for the SonarQube scan
+2026-12-19T18:31:35.510Z [verifier] sample-dags/dags/airflow_test_dags/test_double_trigger.py verify: passed (quality gate OK)
+2026-12-19T18:31:35.996Z [reporter] sample-dags/dags/airflow_test_dags/test_double_trigger.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/43
+2026-12-19T18:31:35.996Z [reporter] sample-dags/dags/airflow_test_dags/test_double_trigger.py ci-wait: waiting for the CI workflow on 499ce56
+2026-12-19T18:31:36.545Z [reporter] sample-dags/dags/airflow_test_dags/test_double_trigger.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50523988061 is in_progress
+2026-12-19T18:35:10.654Z [reporter] sample-dags/dags/airflow_test_dags/test_double_trigger.py ci-done: CI passed in 210 s: https://github.com/sduvvuri26/dagshift/actions/runs/50523988061
+2026-12-19T18:35:11.842Z [reporter] sample-dags/dags/airflow_test_dags/test_double_trigger.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/43, CI passed
+2026-12-19T18:35:11.846Z [crew] sample-dags/dags/airflow_test_dags/test_double_trigger.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/43
+2026-12-19T18:35:12.913Z [migrator] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py tirion-start: pass 1
+2026-12-19T18:35:28.233Z [migrator] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py tirion-end: ok (exit 0)
+2026-12-19T18:35:33.121Z [verifier] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/44 for the SonarQube scan
+2026-12-19T18:35:56.465Z [verifier] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py verify: passed (quality gate OK)
+2026-12-19T18:35:56.882Z [reporter] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/44
+2026-12-19T18:35:56.883Z [reporter] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py ci-wait: waiting for the CI workflow on 186e2e7
+2026-12-19T18:35:57.469Z [reporter] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50524451261 is in_progress
+2026-12-19T18:40:02.168Z [reporter] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py ci-done: CI passed in 260 s: https://github.com/sduvvuri26/dagshift/actions/runs/50524451261
+2026-12-19T18:40:03.051Z [reporter] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/44, CI passed
+2026-12-19T18:40:03.056Z [crew] sample-dags/dags/airflow_test_dags/test_example_bash_operator.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/44
+2026-12-19T18:40:04.177Z [migrator] sample-dags/dags/airflow_test_dags/test_failing.py tirion-start: pass 1
+2026-12-19T18:40:14.499Z [migrator] sample-dags/dags/airflow_test_dags/test_failing.py tirion-end: ok (exit 0)
+2026-12-19T18:40:19.126Z [verifier] sample-dags/dags/airflow_test_dags/test_failing.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/45 for the SonarQube scan
+2026-12-19T18:40:40.282Z [verifier] sample-dags/dags/airflow_test_dags/test_failing.py verify: passed (quality gate OK)
+2026-12-19T18:40:40.692Z [reporter] sample-dags/dags/airflow_test_dags/test_failing.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/45
+2026-12-19T18:40:40.693Z [reporter] sample-dags/dags/airflow_test_dags/test_failing.py ci-wait: waiting for the CI workflow on 973045c
+2026-12-19T18:40:41.326Z [reporter] sample-dags/dags/airflow_test_dags/test_failing.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50524941394 is in_progress
+2026-12-19T18:44:45.948Z [reporter] sample-dags/dags/airflow_test_dags/test_failing.py ci-done: CI passed in 244 s: https://github.com/sduvvuri26/dagshift/actions/runs/50524941394
+2026-12-19T18:44:46.664Z [reporter] sample-dags/dags/airflow_test_dags/test_failing.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/45, CI passed
+2026-12-19T18:44:46.667Z [crew] sample-dags/dags/airflow_test_dags/test_failing.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/45
+2026-12-19T18:44:47.718Z [migrator] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py tirion-start: pass 1
+2026-12-19T18:44:57.129Z [migrator] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py tirion-end: ok (exit 0)
+2026-12-19T18:45:02.704Z [verifier] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/46 for the SonarQube scan
+2026-12-19T18:45:23.559Z [verifier] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py verify: passed (quality gate OK)
+2026-12-19T18:45:24.078Z [reporter] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/46
+2026-12-19T18:45:24.080Z [reporter] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py ci-wait: waiting for the CI workflow on 44aac0a
+2026-12-19T18:45:24.561Z [reporter] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50525427152 is in_progress
+2026-12-19T18:49:29.410Z [reporter] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py ci-done: CI passed in 264 s: https://github.com/sduvvuri26/dagshift/actions/runs/50525427152
+2026-12-19T18:49:30.232Z [reporter] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/46, CI passed
+2026-12-19T18:49:30.237Z [crew] sample-dags/dags/airflow_test_dags/test_heartbeat_failed_fast.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/46
+2026-12-19T18:49:31.316Z [migrator] sample-dags/dags/airflow_test_dags/test_impersonation.py tirion-start: pass 1
+2026-12-19T18:49:43.627Z [migrator] sample-dags/dags/airflow_test_dags/test_impersonation.py tirion-end: ok (exit 0)
+2026-12-19T18:49:48.145Z [verifier] sample-dags/dags/airflow_test_dags/test_impersonation.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/47 for the SonarQube scan
+2026-12-19T18:50:09.481Z [verifier] sample-dags/dags/airflow_test_dags/test_impersonation.py verify: passed (quality gate OK)
+2026-12-19T18:50:09.894Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/47
+2026-12-19T18:50:09.895Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation.py ci-wait: waiting for the CI workflow on 5e80c03
+2026-12-19T18:50:10.474Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50525918702 is in_progress
+2026-12-19T18:53:44.893Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation.py ci-done: CI passed in 221 s: https://github.com/sduvvuri26/dagshift/actions/runs/50525918702
+2026-12-19T18:53:46.124Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/47, CI passed
+2026-12-19T18:53:46.128Z [crew] sample-dags/dags/airflow_test_dags/test_impersonation.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/47
+2026-12-19T18:53:47.103Z [migrator] sample-dags/dags/airflow_test_dags/test_imports.py tirion-start: pass 1
+2026-12-19T18:53:53.431Z [migrator] sample-dags/dags/airflow_test_dags/test_imports.py tirion-end: ok (exit 0)
+2026-12-19T18:53:54.619Z [verifier] sample-dags/dags/airflow_test_dags/test_imports.py verify: failed: 1 finding(s) remain
+2026-12-19T18:53:55.214Z [migrator] sample-dags/dags/airflow_test_dags/test_imports.py tirion-start: pass 2
+2026-12-19T18:54:01.686Z [migrator] sample-dags/dags/airflow_test_dags/test_imports.py tirion-end: ok (exit 0)
+2026-12-19T18:54:02.890Z [verifier] sample-dags/dags/airflow_test_dags/test_imports.py verify: failed: 1 finding(s) remain
+2026-12-19T18:54:03.486Z [migrator] sample-dags/dags/airflow_test_dags/test_imports.py tirion-start: pass 3
+2026-12-19T18:54:10.140Z [migrator] sample-dags/dags/airflow_test_dags/test_imports.py tirion-end: ok (exit 0)
+2026-12-19T18:54:11.339Z [verifier] sample-dags/dags/airflow_test_dags/test_imports.py verify: failed: 1 finding(s) remain
+2026-12-19T18:54:11.340Z [reporter] sample-dags/dags/airflow_test_dags/test_imports.py parked: NEEDS HUMAN: `test_imports.py` defines no DAG, so there is no dag_id, schedule, task or dependency to migrate. It is a lexer fixture of deliberately odd import statements, and the "no DAG found" finding would only clear if I invented a DAG, which would change what the file is for. I left it unchanged.
+2026-12-19T18:54:11.342Z [crew] sample-dags/dags/airflow_test_dags/test_imports.py dag-finished: parked
+2026-12-19T18:54:12.046Z [migrator] sample-dags/dags/airflow_test_dags/test_latest_runs.py tirion-start: pass 1
+2026-12-19T18:54:24.875Z [migrator] sample-dags/dags/airflow_test_dags/test_latest_runs.py tirion-end: ok (exit 0)
+2026-12-19T18:54:29.839Z [verifier] sample-dags/dags/airflow_test_dags/test_latest_runs.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/48 for the SonarQube scan
+2026-12-19T18:54:58.425Z [verifier] sample-dags/dags/airflow_test_dags/test_latest_runs.py verify: passed (quality gate OK)
+2026-12-19T18:54:58.853Z [reporter] sample-dags/dags/airflow_test_dags/test_latest_runs.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/48
+2026-12-19T18:54:58.853Z [reporter] sample-dags/dags/airflow_test_dags/test_latest_runs.py ci-wait: waiting for the CI workflow on 9044a59
+2026-12-19T18:54:59.346Z [reporter] sample-dags/dags/airflow_test_dags/test_latest_runs.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50526395903 is in_progress
+2026-12-19T18:58:33.360Z [reporter] sample-dags/dags/airflow_test_dags/test_latest_runs.py ci-done: CI passed in 230 s: https://github.com/sduvvuri26/dagshift/actions/runs/50526395903
+2026-12-19T18:58:34.229Z [reporter] sample-dags/dags/airflow_test_dags/test_latest_runs.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/48, CI passed
+2026-12-19T18:58:34.233Z [crew] sample-dags/dags/airflow_test_dags/test_latest_runs.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/48
+2026-12-19T18:58:35.318Z [migrator] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py tirion-start: pass 1
+2026-12-19T18:58:47.475Z [migrator] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py tirion-end: ok (exit 0)
+2026-12-19T18:58:52.127Z [verifier] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/49 for the SonarQube scan
+2026-12-19T18:59:13.517Z [verifier] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py verify: passed (quality gate OK)
+2026-12-19T18:59:14.027Z [reporter] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/49
+2026-12-19T18:59:14.029Z [reporter] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py ci-wait: waiting for the CI workflow on 3018f26
+2026-12-19T18:59:14.532Z [reporter] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50526822945 is in_progress
+2026-12-19T19:02:48.733Z [reporter] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py ci-done: CI passed in 219 s: https://github.com/sduvvuri26/dagshift/actions/runs/50526822945
+2026-12-19T19:02:49.555Z [reporter] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/49, CI passed
+2026-12-19T19:02:49.558Z [crew] sample-dags/dags/airflow_test_dags/test_logging_in_dag.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/49
+2026-12-19T19:02:50.527Z [migrator] sample-dags/dags/airflow_test_dags/test_mapped_classic.py tirion-start: pass 1
+2026-12-19T19:03:02.137Z [migrator] sample-dags/dags/airflow_test_dags/test_mapped_classic.py tirion-end: ok (exit 0)
+2026-12-19T19:03:06.669Z [verifier] sample-dags/dags/airflow_test_dags/test_mapped_classic.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/50 for the SonarQube scan
+2026-12-19T19:03:27.696Z [verifier] sample-dags/dags/airflow_test_dags/test_mapped_classic.py verify: passed (quality gate OK)
+2026-12-19T19:03:28.106Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_classic.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/50
+2026-12-19T19:03:28.106Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_classic.py ci-wait: waiting for the CI workflow on 302c68a
+2026-12-19T19:03:28.682Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_classic.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50527280538 is in_progress
+2026-12-19T19:07:02.601Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_classic.py ci-done: CI passed in 233 s: https://github.com/sduvvuri26/dagshift/actions/runs/50527280538
+2026-12-19T19:07:03.455Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_classic.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/50, CI passed
+2026-12-19T19:07:03.459Z [crew] sample-dags/dags/airflow_test_dags/test_mapped_classic.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/50
+2026-12-19T19:07:04.433Z [migrator] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py tirion-start: pass 1
+2026-12-19T19:07:17.860Z [migrator] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py tirion-end: ok (exit 0)
+2026-12-19T19:07:22.639Z [verifier] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/51 for the SonarQube scan
+2026-12-19T19:07:44.252Z [verifier] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py verify: passed (quality gate OK)
+2026-12-19T19:07:44.704Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/51
+2026-12-19T19:07:44.704Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py ci-wait: waiting for the CI workflow on c023cbd
+2026-12-19T19:07:45.208Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50527717908 is in_progress
+2026-12-19T19:11:19.418Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py ci-done: CI passed in 219 s: https://github.com/sduvvuri26/dagshift/actions/runs/50527717908
+2026-12-19T19:11:20.340Z [reporter] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/51, CI passed
+2026-12-19T19:11:20.342Z [crew] sample-dags/dags/airflow_test_dags/test_mapped_taskflow.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/51
+2026-12-19T19:11:21.441Z [migrator] sample-dags/dags/airflow_test_dags/test_miscellaneous.py tirion-start: pass 1
+2026-12-19T19:11:40.236Z [migrator] sample-dags/dags/airflow_test_dags/test_miscellaneous.py tirion-end: ok (exit 0)
+2026-12-19T19:11:45.172Z [verifier] sample-dags/dags/airflow_test_dags/test_miscellaneous.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/52 for the SonarQube scan
+2026-12-19T19:12:07.026Z [verifier] sample-dags/dags/airflow_test_dags/test_miscellaneous.py verify: passed (quality gate OK)
+2026-12-19T19:12:07.490Z [reporter] sample-dags/dags/airflow_test_dags/test_miscellaneous.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/52
+2026-12-19T19:12:07.493Z [reporter] sample-dags/dags/airflow_test_dags/test_miscellaneous.py ci-wait: waiting for the CI workflow on 103e023
+2026-12-19T19:12:08.001Z [reporter] sample-dags/dags/airflow_test_dags/test_miscellaneous.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50528171550 is in_progress
+2026-12-19T19:16:12.551Z [reporter] sample-dags/dags/airflow_test_dags/test_miscellaneous.py ci-done: CI passed in 263 s: https://github.com/sduvvuri26/dagshift/actions/runs/50528171550
+2026-12-19T19:16:13.366Z [reporter] sample-dags/dags/airflow_test_dags/test_miscellaneous.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/52, CI passed
+2026-12-19T19:16:13.368Z [crew] sample-dags/dags/airflow_test_dags/test_miscellaneous.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/52
+2026-12-19T19:16:14.354Z [migrator] sample-dags/dags/airflow_test_dags/test_missing_owner.py tirion-start: pass 1
+2026-12-19T19:16:24.972Z [migrator] sample-dags/dags/airflow_test_dags/test_missing_owner.py tirion-end: ok (exit 0)
+2026-12-19T19:16:29.738Z [verifier] sample-dags/dags/airflow_test_dags/test_missing_owner.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/53 for the SonarQube scan
+2026-12-19T19:16:51.517Z [verifier] sample-dags/dags/airflow_test_dags/test_missing_owner.py verify: passed (quality gate OK)
+2026-12-19T19:16:51.953Z [reporter] sample-dags/dags/airflow_test_dags/test_missing_owner.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/53
+2026-12-19T19:16:51.956Z [reporter] sample-dags/dags/airflow_test_dags/test_missing_owner.py ci-wait: waiting for the CI workflow on 3d8be66
+2026-12-19T19:16:52.470Z [reporter] sample-dags/dags/airflow_test_dags/test_missing_owner.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50528664248 is in_progress
+2026-12-19T19:20:57.379Z [reporter] sample-dags/dags/airflow_test_dags/test_missing_owner.py ci-done: CI passed in 241 s: https://github.com/sduvvuri26/dagshift/actions/runs/50528664248
+2026-12-19T19:20:58.577Z [reporter] sample-dags/dags/airflow_test_dags/test_missing_owner.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/53, CI passed
+2026-12-19T19:20:58.580Z [crew] sample-dags/dags/airflow_test_dags/test_missing_owner.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/53
+2026-12-19T19:20:59.537Z [migrator] sample-dags/dags/airflow_test_dags/test_multiple_dags.py tirion-start: pass 1
+2026-12-19T19:21:10.371Z [migrator] sample-dags/dags/airflow_test_dags/test_multiple_dags.py tirion-end: ok (exit 0)
+2026-12-19T19:21:15.179Z [verifier] sample-dags/dags/airflow_test_dags/test_multiple_dags.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/54 for the SonarQube scan
+2026-12-19T19:21:37.102Z [verifier] sample-dags/dags/airflow_test_dags/test_multiple_dags.py verify: passed (quality gate OK)
+2026-12-19T19:21:37.712Z [reporter] sample-dags/dags/airflow_test_dags/test_multiple_dags.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/54
+2026-12-19T19:21:37.715Z [reporter] sample-dags/dags/airflow_test_dags/test_multiple_dags.py ci-wait: waiting for the CI workflow on 8009f43
+2026-12-19T19:21:38.284Z [reporter] sample-dags/dags/airflow_test_dags/test_multiple_dags.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50529163215 is in_progress
+2026-12-19T19:25:12.250Z [reporter] sample-dags/dags/airflow_test_dags/test_multiple_dags.py ci-done: CI passed in 231 s: https://github.com/sduvvuri26/dagshift/actions/runs/50529163215
+2026-12-19T19:25:13.032Z [reporter] sample-dags/dags/airflow_test_dags/test_multiple_dags.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/54, CI passed
+2026-12-19T19:25:13.035Z [crew] sample-dags/dags/airflow_test_dags/test_multiple_dags.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/54
+2026-12-19T19:25:13.994Z [migrator] sample-dags/dags/airflow_test_dags/test_no_impersonation.py tirion-start: pass 1
+2026-12-19T19:25:26.671Z [migrator] sample-dags/dags/airflow_test_dags/test_no_impersonation.py tirion-end: ok (exit 0)
+2026-12-19T19:25:31.212Z [verifier] sample-dags/dags/airflow_test_dags/test_no_impersonation.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/55 for the SonarQube scan
+2026-12-19T19:25:55.418Z [verifier] sample-dags/dags/airflow_test_dags/test_no_impersonation.py verify: passed (quality gate OK)
+2026-12-19T19:25:56.053Z [reporter] sample-dags/dags/airflow_test_dags/test_no_impersonation.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/55
+2026-12-19T19:25:56.054Z [reporter] sample-dags/dags/airflow_test_dags/test_no_impersonation.py ci-wait: waiting for the CI workflow on 0682abe
+2026-12-19T19:25:56.586Z [reporter] sample-dags/dags/airflow_test_dags/test_no_impersonation.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50529594903 is in_progress
+2026-12-19T19:28:59.902Z [reporter] sample-dags/dags/airflow_test_dags/test_no_impersonation.py ci-done: CI passed in 199 s: https://github.com/sduvvuri26/dagshift/actions/runs/50529594903
+2026-12-19T19:29:00.662Z [reporter] sample-dags/dags/airflow_test_dags/test_no_impersonation.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/55, CI passed
+2026-12-19T19:29:00.664Z [crew] sample-dags/dags/airflow_test_dags/test_no_impersonation.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/55
+2026-12-19T19:29:01.631Z [migrator] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py tirion-start: pass 1
+2026-12-19T19:29:21.209Z [migrator] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py tirion-end: ok (exit 0)
+2026-12-19T19:29:25.729Z [verifier] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/56 for the SonarQube scan
+2026-12-19T19:29:50.700Z [verifier] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py verify: passed (quality gate OK)
+2026-12-19T19:29:51.212Z [reporter] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/56
+2026-12-19T19:29:51.212Z [reporter] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py ci-wait: waiting for the CI workflow on 930cc6e
+2026-12-19T19:29:51.699Z [reporter] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50529967932 is in_progress
+2026-12-19T19:34:27.264Z [reporter] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py ci-done: CI passed in 289 s: https://github.com/sduvvuri26/dagshift/actions/runs/50529967932
+2026-12-19T19:34:28.045Z [reporter] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/56, CI passed
+2026-12-19T19:34:28.048Z [crew] sample-dags/dags/airflow_test_dags/test_on_failure_callback.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/56
+2026-12-19T19:34:29.017Z [migrator] sample-dags/dags/airflow_test_dags/test_on_kill.py tirion-start: pass 1
+2026-12-19T19:34:43.315Z [migrator] sample-dags/dags/airflow_test_dags/test_on_kill.py tirion-end: ok (exit 0)
+2026-12-19T19:34:47.831Z [verifier] sample-dags/dags/airflow_test_dags/test_on_kill.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/57 for the SonarQube scan
+2026-12-19T19:35:10.114Z [verifier] sample-dags/dags/airflow_test_dags/test_on_kill.py verify: passed (quality gate OK)
+2026-12-19T19:35:10.599Z [reporter] sample-dags/dags/airflow_test_dags/test_on_kill.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/57
+2026-12-19T19:35:10.599Z [reporter] sample-dags/dags/airflow_test_dags/test_on_kill.py ci-wait: waiting for the CI workflow on b770212
+2026-12-19T19:35:11.172Z [reporter] sample-dags/dags/airflow_test_dags/test_on_kill.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50530525231 is in_progress
+2026-12-19T19:38:45.031Z [reporter] sample-dags/dags/airflow_test_dags/test_on_kill.py ci-done: CI passed in 220 s: https://github.com/sduvvuri26/dagshift/actions/runs/50530525231
+2026-12-19T19:38:45.837Z [reporter] sample-dags/dags/airflow_test_dags/test_on_kill.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/57, CI passed
+2026-12-19T19:38:45.841Z [crew] sample-dags/dags/airflow_test_dags/test_on_kill.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/57
+2026-12-19T19:38:46.812Z [migrator] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py tirion-start: pass 1
+2026-12-19T19:38:59.869Z [migrator] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py tirion-end: ok (exit 0)
+2026-12-19T19:39:04.944Z [verifier] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/58 for the SonarQube scan
+2026-12-19T19:39:26.998Z [verifier] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py verify: passed (quality gate OK)
+2026-12-19T19:39:27.436Z [reporter] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/58
+2026-12-19T19:39:27.439Z [reporter] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py ci-wait: waiting for the CI workflow on 7ff7c58
+2026-12-19T19:39:27.955Z [reporter] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50530949498 is in_progress
+2026-12-19T19:43:02.240Z [reporter] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py ci-done: CI passed in 228 s: https://github.com/sduvvuri26/dagshift/actions/runs/50530949498
+2026-12-19T19:43:03.031Z [reporter] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/58, CI passed
+2026-12-19T19:43:03.033Z [crew] sample-dags/dags/airflow_test_dags/test_retry_handling_job.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/58
+2026-12-19T19:43:03.994Z [migrator] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py tirion-start: pass 1
+2026-12-19T19:43:14.686Z [migrator] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py tirion-end: ok (exit 0)
+2026-12-19T19:43:19.505Z [verifier] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/59 for the SonarQube scan
+2026-12-19T19:43:41.210Z [verifier] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py verify: passed (quality gate OK)
+2026-12-19T19:43:41.847Z [reporter] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/59
+2026-12-19T19:43:41.848Z [reporter] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py ci-wait: waiting for the CI workflow on 01c3466
+2026-12-19T19:43:42.359Z [reporter] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50531380347 is in_progress
+2026-12-19T19:48:17.762Z [reporter] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py ci-done: CI passed in 279 s: https://github.com/sduvvuri26/dagshift/actions/runs/50531380347
+2026-12-19T19:48:18.661Z [reporter] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/59, CI passed
+2026-12-19T19:48:18.664Z [crew] sample-dags/dags/airflow_test_dags/test_task_view_type_check.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/59
+2026-12-19T19:48:19.632Z [migrator] sample-dags/dags/airflow_test_dags/test_valid_param.py tirion-start: pass 1
+2026-12-19T19:48:29.436Z [migrator] sample-dags/dags/airflow_test_dags/test_valid_param.py tirion-end: ok (exit 0)
+2026-12-19T19:48:34.139Z [verifier] sample-dags/dags/airflow_test_dags/test_valid_param.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/60 for the SonarQube scan
+2026-12-19T19:48:55.756Z [verifier] sample-dags/dags/airflow_test_dags/test_valid_param.py verify: passed (quality gate OK)
+2026-12-19T19:48:56.222Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/60
+2026-12-19T19:48:56.225Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param.py ci-wait: waiting for the CI workflow on 850842a
+2026-12-19T19:48:56.821Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50531903275 is in_progress
+2026-12-19T19:53:01.856Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param.py ci-done: CI passed in 244 s: https://github.com/sduvvuri26/dagshift/actions/runs/50531903275
+2026-12-19T19:53:02.682Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/60, CI passed
+2026-12-19T19:53:02.685Z [crew] sample-dags/dags/airflow_test_dags/test_valid_param.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/60
+2026-12-19T19:53:03.654Z [migrator] sample-dags/dags/airflow_test_dags/test_valid_param2.py tirion-start: pass 1
+2026-12-19T19:53:17.368Z [migrator] sample-dags/dags/airflow_test_dags/test_valid_param2.py tirion-end: ok (exit 0)
+2026-12-19T19:53:21.881Z [verifier] sample-dags/dags/airflow_test_dags/test_valid_param2.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/61 for the SonarQube scan
+2026-12-19T19:53:44.403Z [verifier] sample-dags/dags/airflow_test_dags/test_valid_param2.py verify: passed (quality gate OK)
+2026-12-19T19:53:44.815Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param2.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/61
+2026-12-19T19:53:44.816Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param2.py ci-wait: waiting for the CI workflow on c634516
+2026-12-19T19:53:45.420Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param2.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50532380754 is in_progress
+2026-12-19T19:57:21.176Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param2.py ci-done: CI passed in 216 s: https://github.com/sduvvuri26/dagshift/actions/runs/50532380754
+2026-12-19T19:57:21.986Z [reporter] sample-dags/dags/airflow_test_dags/test_valid_param2.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/61, CI passed
+2026-12-19T19:57:21.989Z [crew] sample-dags/dags/airflow_test_dags/test_valid_param2.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/61
+2026-12-19T19:57:22.952Z [migrator] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py tirion-start: pass 1
+2026-12-19T19:57:36.232Z [migrator] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py tirion-end: ok (exit 0)
+2026-12-19T19:57:40.770Z [verifier] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/62 for the SonarQube scan
+2026-12-19T19:58:01.378Z [verifier] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py verify: passed (quality gate OK)
+2026-12-19T19:58:01.813Z [reporter] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/62
+2026-12-19T19:58:01.814Z [reporter] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py ci-wait: waiting for the CI workflow on 8ead65c
+2026-12-19T19:58:02.305Z [reporter] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50532800441 is in_progress
+2026-12-19T20:02:38.186Z [reporter] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py ci-done: CI passed in 269 s: https://github.com/sduvvuri26/dagshift/actions/runs/50532800441
+2026-12-19T20:02:38.968Z [reporter] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/62, CI passed
+2026-12-19T20:02:38.971Z [crew] sample-dags/dags/airflow_test_dags/test_with_non_default_owner.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/62
+2026-12-19T20:02:39.954Z [migrator] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py tirion-start: pass 1
+2026-12-19T20:04:20.520Z [migrator] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py tirion-end: provider_retry (exit 1)
+2026-12-19T20:04:20.549Z [migrator] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-19T20:05:20.551Z [migrator] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py tirion-start: pass 1
+2026-12-19T20:05:55.690Z [migrator] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py tirion-end: ok (exit 0)
+2026-12-19T20:06:00.665Z [verifier] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/63 for the SonarQube scan
+2026-12-19T20:06:24.214Z [verifier] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py verify: passed (quality gate OK)
+2026-12-19T20:06:24.659Z [reporter] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/63
+2026-12-19T20:06:24.659Z [reporter] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py ci-wait: waiting for the CI workflow on 512e4bc
+2026-12-19T20:06:25.221Z [reporter] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50533659366 is in_progress
+2026-12-19T20:10:29.836Z [reporter] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py ci-done: CI passed in 260 s: https://github.com/sduvvuri26/dagshift/actions/runs/50533659366
+2026-12-19T20:10:30.777Z [reporter] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/63, CI passed
+2026-12-19T20:10:30.779Z [crew] sample-dags/dags/airflow_examples/example_branch_day_of_week_operator.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/63
+2026-12-19T20:10:31.769Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-start: pass 1
+2026-12-19T20:12:09.185Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-end: provider_retry (exit 1)
+2026-12-19T20:12:09.217Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-19T20:13:09.216Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-start: pass 1
+2026-12-19T20:14:52.552Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-end: provider_retry (exit 1)
+2026-12-19T20:14:52.581Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py provider-retry: provider outage; waiting 2 min, then trying again
+2026-12-19T20:16:52.583Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-start: pass 1
+2026-12-19T20:17:11.742Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-end: ok (exit 0)
+2026-12-19T20:17:13.062Z [verifier] sample-dags/dags/airflow_examples/example_python_decorator.py verify: failed: 2 finding(s) remain
+2026-12-19T20:17:13.650Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-start: pass 2
+2026-12-19T20:17:37.867Z [migrator] sample-dags/dags/airflow_examples/example_python_decorator.py tirion-end: ok (exit 0)
+2026-12-19T20:17:42.730Z [verifier] sample-dags/dags/airflow_examples/example_python_decorator.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/64 for the SonarQube scan
+2026-12-19T20:18:07.315Z [verifier] sample-dags/dags/airflow_examples/example_python_decorator.py verify: passed (quality gate OK)
+2026-12-19T20:18:07.751Z [reporter] sample-dags/dags/airflow_examples/example_python_decorator.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/64
+2026-12-19T20:18:07.753Z [reporter] sample-dags/dags/airflow_examples/example_python_decorator.py ci-wait: waiting for the CI workflow on 87336d5
+2026-12-19T20:18:08.314Z [reporter] sample-dags/dags/airflow_examples/example_python_decorator.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50534862408 is in_progress
+2026-12-19T20:22:12.948Z [reporter] sample-dags/dags/airflow_examples/example_python_decorator.py ci-done: CI passed in 243 s: https://github.com/sduvvuri26/dagshift/actions/runs/50534862408
+2026-12-19T20:22:13.873Z [reporter] sample-dags/dags/airflow_examples/example_python_decorator.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/64, CI passed
+2026-12-19T20:22:13.875Z [crew] sample-dags/dags/airflow_examples/example_python_decorator.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/64
+2026-12-19T20:22:14.847Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-start: pass 1
+2026-12-19T20:22:22.275Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-end: asked (exit 1)
+2026-12-19T20:22:23.464Z [verifier] sample-dags/dags/airflow_examples/example_python_operator.py verify: failed: 2 finding(s) remain
+2026-12-19T20:22:24.051Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-start: pass 2
+2026-12-19T20:23:59.972Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-end: provider_retry (exit 1)
+2026-12-19T20:24:00.002Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-19T20:25:00.005Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-start: pass 2
+2026-12-19T20:27:35.844Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-end: ok (exit 0)
+2026-12-19T20:27:37.285Z [verifier] sample-dags/dags/airflow_examples/example_python_operator.py verify: failed: 2 finding(s) remain
+2026-12-19T20:27:37.878Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-start: pass 3
+2026-12-19T20:28:01.201Z [migrator] sample-dags/dags/airflow_examples/example_python_operator.py tirion-end: ok (exit 0)
+2026-12-19T20:28:05.971Z [verifier] sample-dags/dags/airflow_examples/example_python_operator.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/65 for the SonarQube scan
+2026-12-19T20:28:29.740Z [verifier] sample-dags/dags/airflow_examples/example_python_operator.py verify: passed (quality gate OK)
+2026-12-19T20:28:30.343Z [reporter] sample-dags/dags/airflow_examples/example_python_operator.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/65
+2026-12-19T20:28:30.345Z [reporter] sample-dags/dags/airflow_examples/example_python_operator.py ci-wait: waiting for the CI workflow on 7c18437
+2026-12-19T20:28:30.852Z [reporter] sample-dags/dags/airflow_examples/example_python_operator.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50535912778 is in_progress
+2026-12-19T20:32:35.402Z [reporter] sample-dags/dags/airflow_examples/example_python_operator.py ci-done: CI passed in 260 s: https://github.com/sduvvuri26/dagshift/actions/runs/50535912778
+2026-12-19T20:32:36.284Z [reporter] sample-dags/dags/airflow_examples/example_python_operator.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/65, CI passed
+2026-12-19T20:32:36.287Z [crew] sample-dags/dags/airflow_examples/example_python_operator.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/65
+2026-12-19T20:32:37.268Z [migrator] sample-dags/dags/airflow_examples/example_sensors.py tirion-start: pass 1
+2026-12-19T20:33:23.794Z [migrator] sample-dags/dags/airflow_examples/example_sensors.py tirion-end: failed (exit 1)
+2026-12-19T20:33:23.820Z [crew] sample-dags/dags/airflow_examples/example_sensors.py dag-failed: crew error: Tirion failed on sample-dags/dags/airflow_examples/example_sensors.py: fter 46s, 13 tool calls, 6 failed, 1 file, claude-sonnet-5-5, 323,545 input and 4,440 output tokens, $0.15, session sess_5cd775400d6c0f4b warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `~/dagshift/.venv-af3/bin/ruff format --check /tmp/orig_sensors.py` s
+2026-12-19T20:33:23.820Z [crew] sample-dags/dags/airflow_examples/example_sensors.py dag-finished: parked
+2026-12-19T20:33:24.524Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py tirion-start: pass 1
+2026-12-19T20:33:33.667Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py tirion-end: asked (exit 1)
+2026-12-19T20:33:34.874Z [verifier] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py verify: failed: 2 finding(s) remain
+2026-12-19T20:33:35.463Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py tirion-start: pass 2
+2026-12-19T20:34:15.260Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py tirion-end: asked (exit 1)
+2026-12-19T20:34:16.468Z [verifier] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py verify: failed: 1 finding(s) remain
+2026-12-19T20:34:17.056Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py tirion-start: pass 3
+2026-12-19T20:34:40.864Z [migrator] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py tirion-end: ok (exit 0)
+2026-12-19T20:34:46.771Z [verifier] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/66 for the SonarQube scan
+2026-12-19T20:35:10.138Z [verifier] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py verify: passed (quality gate OK)
+2026-12-19T20:35:10.604Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/66
+2026-12-19T20:35:10.604Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py ci-wait: waiting for the CI workflow on 0badb9f
+2026-12-19T20:35:11.199Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50536605392 is in_progress
+2026-12-19T20:38:45.218Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py ci-done: CI passed in 222 s: https://github.com/sduvvuri26/dagshift/actions/runs/50536605392
+2026-12-19T20:38:46.143Z [reporter] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/66, CI passed
+2026-12-19T20:38:46.146Z [crew] sample-dags/dags/airflow_examples/tutorial_taskflow_api_virtualenv.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/66
+2026-12-19T20:38:47.107Z [migrator] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py tirion-start: pass 1
+2026-12-19T20:38:55.144Z [migrator] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py tirion-end: ok (exit 0)
+2026-12-19T20:38:56.315Z [verifier] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py verify: failed: 2 finding(s) remain
+2026-12-19T20:38:56.898Z [migrator] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py tirion-start: pass 2
+2026-12-19T20:39:07.471Z [migrator] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py tirion-end: ok (exit 0)
+2026-12-19T20:39:08.645Z [verifier] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py verify: failed: 2 finding(s) remain
+2026-12-19T20:39:09.232Z [migrator] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py tirion-start: pass 3
+2026-12-19T20:39:17.126Z [migrator] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py tirion-end: ok (exit 0)
+2026-12-19T20:39:18.301Z [verifier] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py verify: failed: 2 finding(s) remain
+2026-12-19T20:39:18.304Z [reporter] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py parked: NEEDS HUMAN: This file is an Airflow test fixture with no DAG that raises on purpose, because Airflow is supposed to skip it through an `.airflowignore`. I found no `.airflowignore` in this directory. Migrating the file would mean inventing a DAG or removing the deliberate exception, which would change its behavior, so I left it unchanged.
+2026-12-19T20:39:18.306Z [crew] sample-dags/dags/airflow_test_dags/subdir1/test_ignore_this.py dag-finished: parked
+2026-12-19T20:39:18.998Z [migrator] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py tirion-start: pass 1
+2026-12-19T20:39:30.835Z [migrator] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py tirion-end: ok (exit 0)
+2026-12-19T20:39:35.869Z [verifier] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/67 for the SonarQube scan
+2026-12-19T20:40:04.255Z [verifier] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py verify: passed (quality gate OK)
+2026-12-19T20:40:04.713Z [reporter] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/67
+2026-12-19T20:40:04.716Z [reporter] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py ci-wait: waiting for the CI workflow on 353997f
+2026-12-19T20:40:05.294Z [reporter] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50537073417 is in_progress
+2026-12-19T20:44:09.829Z [reporter] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py ci-done: CI passed in 263 s: https://github.com/sduvvuri26/dagshift/actions/runs/50537073417
+2026-12-19T20:44:10.557Z [reporter] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/67, CI passed
+2026-12-19T20:44:10.562Z [crew] sample-dags/dags/airflow_test_dags/test_prev_dagrun_dep.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/67
+2026-12-19T20:44:11.526Z [migrator] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py tirion-start: pass 1
+2026-12-19T20:44:25.025Z [migrator] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py tirion-end: ok (exit 0)
+2026-12-19T20:44:29.590Z [verifier] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/68 for the SonarQube scan
+2026-12-19T20:44:51.986Z [verifier] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py verify: passed (quality gate OK)
+2026-12-19T20:44:52.549Z [reporter] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/68
+2026-12-19T20:44:52.552Z [reporter] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py ci-wait: waiting for the CI workflow on d0a1fca
+2026-12-19T20:44:53.059Z [reporter] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50537560066 is in_progress
+2026-12-19T20:48:27.064Z [reporter] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py ci-done: CI passed in 222 s: https://github.com/sduvvuri26/dagshift/actions/runs/50537560066
+2026-12-19T20:48:27.837Z [reporter] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/68, CI passed
+2026-12-19T20:48:27.839Z [crew] sample-dags/dags/airflow_test_dags/test_scheduler_dags.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/68
+2026-12-19T20:48:28.822Z [migrator] sample-dags/dags/01_weather_ingest.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T20:48:33.588Z [verifier] sample-dags/dags/01_weather_ingest.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/69 for the SonarQube scan
+2026-12-19T20:48:55.452Z [verifier] sample-dags/dags/01_weather_ingest.py verify: passed (quality gate OK)
+2026-12-19T20:48:55.959Z [reporter] sample-dags/dags/01_weather_ingest.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/69
+2026-12-19T20:48:55.966Z [reporter] sample-dags/dags/01_weather_ingest.py ci-wait: waiting for the CI workflow on 4b6496f
+2026-12-19T20:48:56.527Z [reporter] sample-dags/dags/01_weather_ingest.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50537962971 is in_progress
+2026-12-19T20:53:01.090Z [reporter] sample-dags/dags/01_weather_ingest.py ci-done: CI passed in 238 s: https://github.com/sduvvuri26/dagshift/actions/runs/50537962971
+2026-12-19T20:53:01.910Z [reporter] sample-dags/dags/01_weather_ingest.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/69, CI passed
+2026-12-19T20:53:01.912Z [crew] sample-dags/dags/01_weather_ingest.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/69
+2026-12-19T20:53:02.899Z [migrator] sample-dags/dags/02_orders_daily.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T20:53:06.776Z [verifier] sample-dags/dags/02_orders_daily.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/70 for the SonarQube scan
+2026-12-19T20:53:26.483Z [verifier] sample-dags/dags/02_orders_daily.py verify: passed (quality gate OK)
+2026-12-19T20:53:26.907Z [reporter] sample-dags/dags/02_orders_daily.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/70
+2026-12-19T20:53:26.908Z [reporter] sample-dags/dags/02_orders_daily.py ci-wait: waiting for the CI workflow on 4612afa
+2026-12-19T20:53:27.508Z [reporter] sample-dags/dags/02_orders_daily.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50538411483 is in_progress
+2026-12-19T20:57:01.527Z [reporter] sample-dags/dags/02_orders_daily.py ci-done: CI passed in 224 s: https://github.com/sduvvuri26/dagshift/actions/runs/50538411483
+2026-12-19T20:57:03.251Z [reporter] sample-dags/dags/02_orders_daily.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/70, CI passed
+2026-12-19T20:57:03.254Z [crew] sample-dags/dags/02_orders_daily.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/70
+2026-12-19T20:57:04.236Z [migrator] sample-dags/dags/05_wait_for_file.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T20:57:08.071Z [verifier] sample-dags/dags/05_wait_for_file.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/71 for the SonarQube scan
+2026-12-19T20:57:29.827Z [verifier] sample-dags/dags/05_wait_for_file.py verify: passed (quality gate OK)
+2026-12-19T20:57:30.231Z [reporter] sample-dags/dags/05_wait_for_file.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/71
+2026-12-19T20:57:30.231Z [reporter] sample-dags/dags/05_wait_for_file.py ci-wait: waiting for the CI workflow on 7df3e91
+2026-12-19T20:57:30.800Z [reporter] sample-dags/dags/05_wait_for_file.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50538791521 is in_progress
+2026-12-19T21:01:05.122Z [reporter] sample-dags/dags/05_wait_for_file.py ci-done: CI passed in 208 s: https://github.com/sduvvuri26/dagshift/actions/runs/50538791521
+2026-12-19T21:01:05.932Z [reporter] sample-dags/dags/05_wait_for_file.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/71, CI passed
+2026-12-19T21:01:05.936Z [crew] sample-dags/dags/05_wait_for_file.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/71
+2026-12-19T21:01:06.926Z [migrator] sample-dags/dags/06_trigger_downstream.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T21:01:10.837Z [verifier] sample-dags/dags/06_trigger_downstream.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/72 for the SonarQube scan
+2026-12-19T21:01:31.505Z [verifier] sample-dags/dags/06_trigger_downstream.py verify: passed (quality gate OK)
+2026-12-19T21:01:32.089Z [reporter] sample-dags/dags/06_trigger_downstream.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/72
+2026-12-19T21:01:32.089Z [reporter] sample-dags/dags/06_trigger_downstream.py ci-wait: waiting for the CI workflow on 1803c5f
+2026-12-19T21:01:32.686Z [reporter] sample-dags/dags/06_trigger_downstream.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50539192629 is in_progress
+2026-12-19T21:05:37.117Z [reporter] sample-dags/dags/06_trigger_downstream.py ci-done: CI passed in 241 s: https://github.com/sduvvuri26/dagshift/actions/runs/50539192629
+2026-12-19T21:05:37.959Z [reporter] sample-dags/dags/06_trigger_downstream.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/72, CI passed
+2026-12-19T21:05:37.962Z [crew] sample-dags/dags/06_trigger_downstream.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/72
+2026-12-19T21:05:38.953Z [migrator] sample-dags/dags/08_external_sensor.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T21:05:42.873Z [verifier] sample-dags/dags/08_external_sensor.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/73 for the SonarQube scan
+2026-12-19T21:06:04.417Z [verifier] sample-dags/dags/08_external_sensor.py verify: passed (quality gate OK)
+2026-12-19T21:06:05.060Z [reporter] sample-dags/dags/08_external_sensor.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/73
+2026-12-19T21:06:05.061Z [reporter] sample-dags/dags/08_external_sensor.py ci-wait: waiting for the CI workflow on cd72366
+2026-12-19T21:06:05.687Z [reporter] sample-dags/dags/08_external_sensor.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50539659199 is in_progress
+2026-12-19T21:09:40.374Z [reporter] sample-dags/dags/08_external_sensor.py ci-done: CI passed in 226 s: https://github.com/sduvvuri26/dagshift/actions/runs/50539659199
+2026-12-19T21:09:41.146Z [reporter] sample-dags/dags/08_external_sensor.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/73, CI passed
+2026-12-19T21:09:41.150Z [crew] sample-dags/dags/08_external_sensor.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/73
+2026-12-19T21:09:42.141Z [migrator] sample-dags/dags/09_short_circuit.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T21:09:46.407Z [verifier] sample-dags/dags/09_short_circuit.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/74 for the SonarQube scan
+2026-12-19T21:10:08.762Z [verifier] sample-dags/dags/09_short_circuit.py verify: passed (quality gate OK)
+2026-12-19T21:10:09.214Z [reporter] sample-dags/dags/09_short_circuit.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/74
+2026-12-19T21:10:09.215Z [reporter] sample-dags/dags/09_short_circuit.py ci-wait: waiting for the CI workflow on adf7519
+2026-12-19T21:10:09.723Z [reporter] sample-dags/dags/09_short_circuit.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50540069416 is in_progress
+2026-12-19T21:14:14.347Z [reporter] sample-dags/dags/09_short_circuit.py ci-done: CI passed in 255 s: https://github.com/sduvvuri26/dagshift/actions/runs/50540069416
+2026-12-19T21:14:15.126Z [reporter] sample-dags/dags/09_short_circuit.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/74, CI passed
+2026-12-19T21:14:15.129Z [crew] sample-dags/dags/09_short_circuit.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/74
+2026-12-19T21:14:16.122Z [migrator] sample-dags/dags/10_task_group_etl.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T21:14:20.000Z [verifier] sample-dags/dags/10_task_group_etl.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/75 for the SonarQube scan
+2026-12-19T21:14:47.802Z [verifier] sample-dags/dags/10_task_group_etl.py verify: passed (quality gate OK)
+2026-12-19T21:14:48.238Z [reporter] sample-dags/dags/10_task_group_etl.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/75
+2026-12-19T21:14:48.240Z [reporter] sample-dags/dags/10_task_group_etl.py ci-wait: waiting for the CI workflow on 482c82d
+2026-12-19T21:14:48.764Z [reporter] sample-dags/dags/10_task_group_etl.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50540530411 is in_progress
+2026-12-19T21:18:54.521Z [reporter] sample-dags/dags/10_task_group_etl.py ci-done: CI passed in 251 s: https://github.com/sduvvuri26/dagshift/actions/runs/50540530411
+2026-12-19T21:18:55.232Z [reporter] sample-dags/dags/10_task_group_etl.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/75, CI passed
+2026-12-19T21:18:55.234Z [crew] sample-dags/dags/10_task_group_etl.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/75
+2026-12-19T21:18:56.222Z [migrator] sample-dags/dags/19_timedelta_schedule.py pass: pass 1: already passes, Tirion not needed
+2026-12-19T21:19:00.179Z [verifier] sample-dags/dags/19_timedelta_schedule.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/76 for the SonarQube scan
+2026-12-19T21:19:21.367Z [verifier] sample-dags/dags/19_timedelta_schedule.py verify: passed (quality gate OK)
+2026-12-19T21:19:21.761Z [reporter] sample-dags/dags/19_timedelta_schedule.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/76
+2026-12-19T21:19:21.761Z [reporter] sample-dags/dags/19_timedelta_schedule.py ci-wait: waiting for the CI workflow on aef23d9
+2026-12-19T21:19:22.327Z [reporter] sample-dags/dags/19_timedelta_schedule.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50541005824 is in_progress
+2026-12-19T21:23:27.010Z [reporter] sample-dags/dags/19_timedelta_schedule.py ci-done: CI passed in 262 s: https://github.com/sduvvuri26/dagshift/actions/runs/50541005824
+2026-12-19T21:23:27.830Z [reporter] sample-dags/dags/19_timedelta_schedule.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/76, CI passed
+2026-12-19T21:23:27.834Z [crew] sample-dags/dags/19_timedelta_schedule.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/76
+2026-12-19T21:23:28.809Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py tirion-start: pass 1
+2026-12-19T21:23:47.104Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py tirion-end: ok (exit 0)
+2026-12-19T21:23:48.317Z [verifier] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py verify: failed: 2 finding(s) remain
+2026-12-19T21:23:48.907Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py tirion-start: pass 2
+2026-12-19T21:24:04.052Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py tirion-end: ok (exit 0)
+2026-12-19T21:24:08.783Z [verifier] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/77 for the SonarQube scan
+2026-12-19T21:24:30.491Z [verifier] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py verify: passed (quality gate OK)
+2026-12-19T21:24:30.964Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/77
+2026-12-19T21:24:30.965Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py ci-wait: waiting for the CI workflow on 674e6ca
+2026-12-19T21:24:31.530Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50541536448 is in_progress
+2026-12-19T21:28:35.936Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py ci-done: CI passed in 260 s: https://github.com/sduvvuri26/dagshift/actions/runs/50541536448
+2026-12-19T21:28:36.726Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/77, CI passed
+2026-12-19T21:28:36.728Z [crew] sample-dags/dags/airflow_examples/example_branch_operator_decorator.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/77
+2026-12-19T21:28:37.695Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator.py tirion-start: pass 1
+2026-12-19T21:28:52.815Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator.py tirion-end: provider_retry (exit 1)
+2026-12-19T21:28:52.844Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-19T21:29:52.847Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator.py tirion-start: pass 1
+2026-12-19T21:30:44.717Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator.py tirion-end: ok (exit 0)
+2026-12-19T21:30:45.925Z [verifier] sample-dags/dags/airflow_examples/example_branch_operator.py verify: failed: 2 finding(s) remain
+2026-12-19T21:30:46.518Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator.py tirion-start: pass 2
+2026-12-19T21:31:28.390Z [migrator] sample-dags/dags/airflow_examples/example_branch_operator.py tirion-end: ok (exit 0)
+2026-12-19T21:31:32.933Z [verifier] sample-dags/dags/airflow_examples/example_branch_operator.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/78 for the SonarQube scan
+2026-12-19T21:31:56.349Z [verifier] sample-dags/dags/airflow_examples/example_branch_operator.py verify: passed (quality gate OK)
+2026-12-19T21:31:56.775Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/78
+2026-12-19T21:31:56.777Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator.py ci-wait: waiting for the CI workflow on b531324
+2026-12-19T21:31:57.359Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50542273083 is in_progress
+2026-12-19T21:35:00.840Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator.py ci-done: CI passed in 204 s: https://github.com/sduvvuri26/dagshift/actions/runs/50542273083
+2026-12-19T21:35:01.698Z [reporter] sample-dags/dags/airflow_examples/example_branch_operator.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/78, CI passed
+2026-12-19T21:35:01.701Z [crew] sample-dags/dags/airflow_examples/example_branch_operator.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/78
+2026-12-19T21:35:02.662Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py tirion-start: pass 1
+2026-12-19T21:35:20.035Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py tirion-end: ok (exit 0)
+2026-12-19T21:35:24.652Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/79 for the SonarQube scan
+2026-12-19T21:35:50.495Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py verify: passed (quality gate OK)
+2026-12-19T21:35:50.948Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/79
+2026-12-19T21:35:50.949Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py ci-wait: waiting for the CI workflow on 43c9ab7
+2026-12-19T21:35:51.441Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50542669148 is in_progress
+2026-12-19T21:39:25.252Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py ci-done: CI passed in 218 s: https://github.com/sduvvuri26/dagshift/actions/runs/50542669148
+2026-12-19T21:39:26.056Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/79, CI passed
+2026-12-19T21:39:26.058Z [crew] sample-dags/dags/airflow_test_dags/test_dag_parsing_context.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/79
+2026-12-19T21:39:27.057Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_cron.py tirion-start: pass 1
+2026-12-19T21:39:35.442Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_cron.py tirion-end: ok (exit 0)
+2026-12-19T21:39:36.630Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_cron.py verify: failed: 3 finding(s) remain
+2026-12-19T21:39:37.212Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_cron.py tirion-start: pass 2
+2026-12-19T21:39:44.636Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_cron.py tirion-end: ok (exit 0)
+2026-12-19T21:39:45.816Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_cron.py verify: failed: 3 finding(s) remain
+2026-12-19T21:39:46.398Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_cron.py tirion-start: pass 3
+2026-12-19T21:39:53.950Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_cron.py tirion-end: ok (exit 0)
+2026-12-19T21:39:55.129Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_cron.py verify: failed: 3 finding(s) remain
+2026-12-19T21:39:55.131Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_cron.py parked: NEEDS HUMAN: `test_invalid_cron.py` is a fixture whose schedule `0 100 * * *` is deliberately invalid, so the parse findings (`AirflowTimetableInvalid`, no DAG found) can only be cleared by changing the schedule and defeating the file's purpose. I left the file unchanged.
+2026-12-19T21:39:55.132Z [crew] sample-dags/dags/airflow_test_dags/test_invalid_cron.py dag-finished: parked
+2026-12-19T21:39:55.818Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py tirion-start: pass 1
+2026-12-19T21:40:10.075Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py tirion-end: ok (exit 0)
+2026-12-19T21:40:11.258Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py verify: failed: 3 finding(s) remain
+2026-12-19T21:40:11.840Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py tirion-start: pass 2
+2026-12-19T21:40:19.324Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py tirion-end: ok (exit 0)
+2026-12-19T21:40:20.498Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py verify: failed: 3 finding(s) remain
+2026-12-19T21:40:21.085Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py tirion-start: pass 3
+2026-12-19T21:40:38.953Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py tirion-end: ok (exit 0)
+2026-12-19T21:40:40.144Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py verify: failed: 2 finding(s) remain
+2026-12-19T21:40:40.146Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py parked: NEEDS HUMAN: `test_invalid_dup_task.py` is a deliberate negative test that defines the task id `hi` twice to trigger `DuplicateTaskIdFound`, so the parse errors can't be fixed without removing that duplicate or renaming a task. Either change breaks the required "same task_ids" behaviour and the file's purpose, so I left the file unchanged.
+2026-12-19T21:40:40.148Z [crew] sample-dags/dags/airflow_test_dags/test_invalid_dup_task.py dag-finished: parked
+2026-12-19T21:40:40.848Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param.py tirion-start: pass 1
+2026-12-19T21:40:49.974Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param.py tirion-end: ok (exit 0)
+2026-12-19T21:40:51.177Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param.py verify: failed: 3 finding(s) remain
+2026-12-19T21:40:51.768Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param.py tirion-start: pass 2
+2026-12-19T21:41:02.627Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param.py tirion-end: ok (exit 0)
+2026-12-19T21:41:03.820Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param.py verify: failed: 3 finding(s) remain
+2026-12-19T21:41:04.413Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param.py tirion-start: pass 3
+2026-12-19T21:41:21.131Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param.py tirion-end: ok (exit 0)
+2026-12-19T21:41:25.878Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/80 for the SonarQube scan
+2026-12-19T21:41:48.102Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param.py verify: passed (quality gate OK)
+2026-12-19T21:41:48.512Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/80
+2026-12-19T21:41:48.512Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param.py ci-wait: waiting for the CI workflow on d77516f
+2026-12-19T21:41:49.044Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50543255490 is in_progress
+2026-12-19T21:45:22.994Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param.py ci-done: CI passed in 231 s: https://github.com/sduvvuri26/dagshift/actions/runs/50543255490
+2026-12-19T21:45:23.786Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/80, CI passed
+2026-12-19T21:45:23.788Z [crew] sample-dags/dags/airflow_test_dags/test_invalid_param.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/80
+2026-12-19T21:45:24.791Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param2.py tirion-start: pass 1
+2026-12-19T21:45:41.962Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param2.py tirion-end: ok (exit 0)
+2026-12-19T21:45:43.165Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param2.py verify: failed: 2 finding(s) remain
+2026-12-19T21:45:43.753Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param2.py tirion-start: pass 2
+2026-12-19T21:45:57.517Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param2.py tirion-end: ok (exit 0)
+2026-12-19T21:46:02.057Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param2.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/81 for the SonarQube scan
+2026-12-19T21:46:23.595Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param2.py verify: passed (quality gate OK)
+2026-12-19T21:46:24.107Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param2.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/81
+2026-12-19T21:46:24.109Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param2.py ci-wait: waiting for the CI workflow on 079e2e5
+2026-12-19T21:46:24.614Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param2.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50543709964 is in_progress
+2026-12-19T21:49:58.466Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param2.py ci-done: CI passed in 216 s: https://github.com/sduvvuri26/dagshift/actions/runs/50543709964
+2026-12-19T21:49:59.296Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param2.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/81, CI passed
+2026-12-19T21:49:59.300Z [crew] sample-dags/dags/airflow_test_dags/test_invalid_param2.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/81
+2026-12-19T21:50:00.309Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param3.py tirion-start: pass 1
+2026-12-19T21:50:08.115Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param3.py tirion-end: ok (exit 0)
+2026-12-19T21:50:09.316Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param3.py verify: failed: 3 finding(s) remain
+2026-12-19T21:50:09.911Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param3.py tirion-start: pass 2
+2026-12-19T21:50:17.414Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param3.py tirion-end: ok (exit 0)
+2026-12-19T21:50:18.605Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param3.py verify: failed: 3 finding(s) remain
+2026-12-19T21:50:19.199Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param3.py tirion-start: pass 3
+2026-12-19T21:50:27.621Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param3.py tirion-end: ok (exit 0)
+2026-12-19T21:50:28.811Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param3.py verify: failed: 3 finding(s) remain
+2026-12-19T21:50:28.812Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param3.py parked: NEEDS HUMAN: `test_invalid_param3` is a deliberate negative test whose `Param(default="banana", type="integer")` is invalid on a scheduled DAG, so Airflow 3 refuses to parse it. The only fixes are to change the default, drop the param or drop the schedule, and each one changes what the DAG tests.
+2026-12-19T21:50:28.813Z [crew] sample-dags/dags/airflow_test_dags/test_invalid_param3.py dag-finished: parked
+2026-12-19T21:50:29.517Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param4.py tirion-start: pass 1
+2026-12-19T21:50:40.881Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param4.py tirion-end: ok (exit 0)
+2026-12-19T21:50:42.063Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param4.py verify: failed: 3 finding(s) remain
+2026-12-19T21:50:42.656Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param4.py tirion-start: pass 2
+2026-12-19T21:50:51.485Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param4.py tirion-end: ok (exit 0)
+2026-12-19T21:50:52.672Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param4.py verify: failed: 3 finding(s) remain
+2026-12-19T21:50:53.264Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param4.py tirion-start: pass 3
+2026-12-19T21:51:01.107Z [migrator] sample-dags/dags/airflow_test_dags/test_invalid_param4.py tirion-end: ok (exit 0)
+2026-12-19T21:51:02.296Z [verifier] sample-dags/dags/airflow_test_dags/test_invalid_param4.py verify: failed: 3 finding(s) remain
+2026-12-19T21:51:02.297Z [reporter] sample-dags/dags/airflow_test_dags/test_invalid_param4.py parked: NEEDS HUMAN: `test_invalid_param4` is a deliberate negative test. Its `str_param` default "banana" (6 characters) breaks `maxLength=4` on a scheduled DAG, so Airflow 3 correctly refuses to parse it. The only fix is to change the param default or drop the schedule, which would defeat the file's purpose, so I left it unchanged.
+2026-12-19T21:51:02.299Z [crew] sample-dags/dags/airflow_test_dags/test_invalid_param4.py dag-finished: parked
+2026-12-19T21:51:02.996Z [migrator] sample-dags/dags/airflow_test_dags/test_parsing_context.py tirion-start: pass 1
+2026-12-19T21:51:32.186Z [migrator] sample-dags/dags/airflow_test_dags/test_parsing_context.py tirion-end: ok (exit 0)
+2026-12-19T21:51:39.206Z [verifier] sample-dags/dags/airflow_test_dags/test_parsing_context.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/82 for the SonarQube scan
+2026-12-19T21:52:02.378Z [verifier] sample-dags/dags/airflow_test_dags/test_parsing_context.py verify: passed (quality gate OK)
+2026-12-19T21:52:02.790Z [reporter] sample-dags/dags/airflow_test_dags/test_parsing_context.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/82
+2026-12-19T21:52:02.790Z [reporter] sample-dags/dags/airflow_test_dags/test_parsing_context.py ci-wait: waiting for the CI workflow on 59e6812
+2026-12-19T21:52:03.353Z [reporter] sample-dags/dags/airflow_test_dags/test_parsing_context.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50544259887 is in_progress
+2026-12-19T21:56:09.115Z [reporter] sample-dags/dags/airflow_test_dags/test_parsing_context.py ci-done: CI passed in 262 s: https://github.com/sduvvuri26/dagshift/actions/runs/50544259887
+2026-12-19T21:56:09.837Z [reporter] sample-dags/dags/airflow_test_dags/test_parsing_context.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/82, CI passed
+2026-12-19T21:56:09.839Z [crew] sample-dags/dags/airflow_test_dags/test_parsing_context.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/82
+2026-12-19T21:56:10.836Z [migrator] sample-dags/dags/18_cron_backfill.py tirion-start: pass 1
+2026-12-19T21:56:33.025Z [migrator] sample-dags/dags/18_cron_backfill.py tirion-end: ok (exit 0)
+2026-12-19T21:56:37.812Z [verifier] sample-dags/dags/18_cron_backfill.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/83 for the SonarQube scan
+2026-12-19T21:56:59.837Z [verifier] sample-dags/dags/18_cron_backfill.py verify: passed (quality gate OK)
+2026-12-19T21:57:00.421Z [reporter] sample-dags/dags/18_cron_backfill.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/83
+2026-12-19T21:57:00.422Z [reporter] sample-dags/dags/18_cron_backfill.py ci-wait: waiting for the CI workflow on 02cef5f
+2026-12-19T21:57:00.990Z [reporter] sample-dags/dags/18_cron_backfill.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50544734930 is in_progress
+2026-12-19T22:00:35.155Z [reporter] sample-dags/dags/18_cron_backfill.py ci-done: CI passed in 221 s: https://github.com/sduvvuri26/dagshift/actions/runs/50544734930
+2026-12-19T22:00:35.945Z [reporter] sample-dags/dags/18_cron_backfill.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/83, CI passed
+2026-12-19T22:00:35.949Z [crew] sample-dags/dags/18_cron_backfill.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/83
+2026-12-19T22:00:36.930Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py tirion-start: pass 1
+2026-12-19T22:00:49.928Z [migrator] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py tirion-end: ok (exit 0)
+2026-12-19T22:00:54.413Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/84 for the SonarQube scan
+2026-12-19T22:01:17.854Z [verifier] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py verify: passed (quality gate OK)
+2026-12-19T22:01:18.287Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/84
+2026-12-19T22:01:18.290Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py ci-wait: waiting for the CI workflow on 3548341
+2026-12-19T22:01:18.838Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50545152269 is queued
+2026-12-19T22:04:53.001Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py ci-done: CI passed in 232 s: https://github.com/sduvvuri26/dagshift/actions/runs/50545152269
+2026-12-19T22:04:53.798Z [reporter] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/84, CI passed
+2026-12-19T22:04:53.800Z [crew] sample-dags/dags/airflow_test_dags/test_dag_xcom_openlineage.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/84
+2026-12-19T22:04:54.782Z [migrator] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py tirion-start: pass 1
+2026-12-19T22:05:13.257Z [migrator] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py tirion-end: ok (exit 0)
+2026-12-19T22:05:18.000Z [verifier] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/85 for the SonarQube scan
+2026-12-19T22:05:40.151Z [verifier] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py verify: passed (quality gate OK)
+2026-12-19T22:05:40.552Z [reporter] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/85
+2026-12-19T22:05:40.553Z [reporter] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py ci-wait: waiting for the CI workflow on 9dcc1e2
+2026-12-19T22:05:41.122Z [reporter] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50545606061 is in_progress
+2026-12-19T22:09:15.167Z [reporter] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py ci-done: CI passed in 233 s: https://github.com/sduvvuri26/dagshift/actions/runs/50545606061
+2026-12-19T22:09:15.942Z [reporter] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/85, CI passed
+2026-12-19T22:09:15.946Z [crew] sample-dags/dags/airflow_test_dags/test_external_task_sensor_check_existense.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/85
+2026-12-19T22:09:16.939Z [migrator] sample-dags/dags/04_branch_by_weekday.py tirion-start: pass 1
+2026-12-19T22:09:28.104Z [migrator] sample-dags/dags/04_branch_by_weekday.py tirion-end: ok (exit 0)
+2026-12-19T22:09:32.879Z [verifier] sample-dags/dags/04_branch_by_weekday.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/86 for the SonarQube scan
+2026-12-19T22:09:55.620Z [verifier] sample-dags/dags/04_branch_by_weekday.py verify: passed (quality gate OK)
+2026-12-19T22:09:56.122Z [reporter] sample-dags/dags/04_branch_by_weekday.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/86
+2026-12-19T22:09:56.123Z [reporter] sample-dags/dags/04_branch_by_weekday.py ci-wait: waiting for the CI workflow on 64c2092
+2026-12-19T22:09:56.616Z [reporter] sample-dags/dags/04_branch_by_weekday.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50546034311 is in_progress
+2026-12-19T22:12:59.955Z [reporter] sample-dags/dags/04_branch_by_weekday.py ci-done: CI passed in 197 s: https://github.com/sduvvuri26/dagshift/actions/runs/50546034311
+2026-12-19T22:13:00.838Z [reporter] sample-dags/dags/04_branch_by_weekday.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/86, CI passed
+2026-12-19T22:13:00.841Z [crew] sample-dags/dags/04_branch_by_weekday.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/86
+2026-12-19T22:13:01.871Z [migrator] sample-dags/dags/07_email_on_failure.py tirion-start: pass 1
+2026-12-19T22:13:25.037Z [migrator] sample-dags/dags/07_email_on_failure.py tirion-end: asked (exit 1)
+2026-12-19T22:13:29.670Z [verifier] sample-dags/dags/07_email_on_failure.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/87 for the SonarQube scan
+2026-12-19T22:13:53.164Z [verifier] sample-dags/dags/07_email_on_failure.py verify: passed (quality gate OK)
+2026-12-19T22:13:53.637Z [reporter] sample-dags/dags/07_email_on_failure.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/87
+2026-12-19T22:13:53.639Z [reporter] sample-dags/dags/07_email_on_failure.py ci-wait: waiting for the CI workflow on b8afee1
+2026-12-19T22:13:54.217Z [reporter] sample-dags/dags/07_email_on_failure.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50546440990 is in_progress
+2026-12-19T22:17:59.026Z [reporter] sample-dags/dags/07_email_on_failure.py ci-done: CI failed: test / SonarQube scan (https://github.com/sduvvuri26/dagshift/actions/runs/50546440990)
+2026-12-19T22:17:59.029Z [reporter] sample-dags/dags/07_email_on_failure.py parked: CI failed: test / SonarQube scan
+2026-12-19T22:18:00.566Z [reporter] sample-dags/dags/07_email_on_failure.py pr-parked: commented on PR #87 and marked it [needs human]
+2026-12-19T22:18:00.570Z [crew] sample-dags/dags/07_email_on_failure.py dag-finished: parked https://github.com/sduvvuri26/dagshift/pull/87
+2026-12-19T22:18:01.569Z [migrator] sample-dags/dags/24_subdag_nested_deps.py tirion-start: pass 1
+2026-12-19T22:18:16.638Z [migrator] sample-dags/dags/24_subdag_nested_deps.py tirion-end: ok (exit 0)
+2026-12-19T22:18:21.242Z [verifier] sample-dags/dags/24_subdag_nested_deps.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/88 for the SonarQube scan
+2026-12-19T22:18:42.821Z [verifier] sample-dags/dags/24_subdag_nested_deps.py verify: passed (quality gate OK)
+2026-12-19T22:18:43.241Z [reporter] sample-dags/dags/24_subdag_nested_deps.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/88
+2026-12-19T22:18:43.243Z [reporter] sample-dags/dags/24_subdag_nested_deps.py ci-wait: waiting for the CI workflow on 8a52c4a
+2026-12-19T22:18:43.777Z [reporter] sample-dags/dags/24_subdag_nested_deps.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50546930097 is in_progress
+2026-12-19T22:22:17.796Z [reporter] sample-dags/dags/24_subdag_nested_deps.py ci-done: CI passed in 226 s: https://github.com/sduvvuri26/dagshift/actions/runs/50546930097
+2026-12-19T22:22:18.620Z [reporter] sample-dags/dags/24_subdag_nested_deps.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/88, CI passed
+2026-12-19T22:22:18.622Z [crew] sample-dags/dags/24_subdag_nested_deps.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/88
+2026-12-19T22:22:19.603Z [migrator] sample-dags/dags/airflow_test_dags/test_clear_subdag.py tirion-start: pass 1
+2026-12-19T22:22:43.807Z [migrator] sample-dags/dags/airflow_test_dags/test_clear_subdag.py tirion-end: ok (exit 0)
+2026-12-19T22:22:45.006Z [verifier] sample-dags/dags/airflow_test_dags/test_clear_subdag.py verify: failed: 2 finding(s) remain
+2026-12-19T22:22:45.588Z [migrator] sample-dags/dags/airflow_test_dags/test_clear_subdag.py tirion-start: pass 2
+2026-12-19T22:23:20.864Z [migrator] sample-dags/dags/airflow_test_dags/test_clear_subdag.py tirion-end: failed (exit 1)
+2026-12-19T22:23:20.894Z [crew] sample-dags/dags/airflow_test_dags/test_clear_subdag.py dag-failed: crew error: Tirion failed on sample-dags/dags/airflow_test_dags/test_clear_subdag.py: failed, 1 file, claude-sonnet-5-5, 240,038 input and 3,640 output tokens, $0.13, session sess_2ca41dbf9437812b warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `~/dagshift/.venv-af3/bin/ruff check sample-dags/dags/airflow_test_dags/test_clear_subdag.py`
+2026-12-19T22:23:20.894Z [crew] sample-dags/dags/airflow_test_dags/test_clear_subdag.py dag-finished: parked
+2026-12-19T22:23:21.603Z [migrator] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py tirion-start: pass 1
+2026-12-19T22:23:41.556Z [migrator] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py tirion-end: ok (exit 0)
+2026-12-19T22:23:46.334Z [verifier] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/89 for the SonarQube scan
+2026-12-19T22:24:08.769Z [verifier] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py verify: passed (quality gate OK)
+2026-12-19T22:24:09.180Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/89
+2026-12-19T22:24:09.181Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py ci-wait: waiting for the CI workflow on 2fcebb4
+2026-12-19T22:24:09.662Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50547486317 is in_progress
+2026-12-19T22:27:43.943Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py ci-done: CI passed in 203 s: https://github.com/sduvvuri26/dagshift/actions/runs/50547486317
+2026-12-19T22:27:44.728Z [reporter] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/89, CI passed
+2026-12-19T22:27:44.732Z [crew] sample-dags/dags/airflow_test_dags/test_impersonation_subdag.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/89
+2026-12-19T22:27:45.728Z [migrator] sample-dags/dags/airflow_test_dags/test_subdag.py tirion-start: pass 1
+2026-12-19T22:28:10.361Z [migrator] sample-dags/dags/airflow_test_dags/test_subdag.py tirion-end: ok (exit 0)
+2026-12-19T22:28:15.421Z [verifier] sample-dags/dags/airflow_test_dags/test_subdag.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/90 for the SonarQube scan
+2026-12-19T22:28:36.191Z [verifier] sample-dags/dags/airflow_test_dags/test_subdag.py verify: passed (quality gate OK)
+2026-12-19T22:28:36.834Z [reporter] sample-dags/dags/airflow_test_dags/test_subdag.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/90
+2026-12-19T22:28:36.836Z [reporter] sample-dags/dags/airflow_test_dags/test_subdag.py ci-wait: waiting for the CI workflow on c9330d4
+2026-12-19T22:28:37.401Z [reporter] sample-dags/dags/airflow_test_dags/test_subdag.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50547922074 is in_progress
+2026-12-19T22:32:42.037Z [reporter] sample-dags/dags/airflow_test_dags/test_subdag.py ci-done: CI passed in 261 s: https://github.com/sduvvuri26/dagshift/actions/runs/50547922074
+2026-12-19T22:32:43.254Z [reporter] sample-dags/dags/airflow_test_dags/test_subdag.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/90, CI passed
+2026-12-19T22:32:43.256Z [crew] sample-dags/dags/airflow_test_dags/test_subdag.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/90
+2026-12-19T22:32:44.259Z [migrator] sample-dags/dags/03_cleanup_tmp.py tirion-start: pass 1
+2026-12-19T22:33:06.779Z [migrator] sample-dags/dags/03_cleanup_tmp.py tirion-end: ok (exit 0)
+2026-12-19T22:33:11.365Z [verifier] sample-dags/dags/03_cleanup_tmp.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/91 for the SonarQube scan
+2026-12-19T22:33:33.944Z [verifier] sample-dags/dags/03_cleanup_tmp.py verify: passed (quality gate OK)
+2026-12-19T22:33:34.366Z [reporter] sample-dags/dags/03_cleanup_tmp.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/91
+2026-12-19T22:33:34.367Z [reporter] sample-dags/dags/03_cleanup_tmp.py ci-wait: waiting for the CI workflow on f329589
+2026-12-19T22:33:34.951Z [reporter] sample-dags/dags/03_cleanup_tmp.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50548428199 is in_progress
+2026-12-19T22:37:08.862Z [reporter] sample-dags/dags/03_cleanup_tmp.py ci-done: CI passed in 215 s: https://github.com/sduvvuri26/dagshift/actions/runs/50548428199
+2026-12-19T22:37:09.706Z [reporter] sample-dags/dags/03_cleanup_tmp.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/91, CI passed
+2026-12-19T22:37:09.709Z [crew] sample-dags/dags/03_cleanup_tmp.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/91
+2026-12-19T22:37:10.748Z [migrator] sample-dags/dags/13_window_next_ds.py tirion-start: pass 1
+2026-12-19T22:37:21.415Z [migrator] sample-dags/dags/13_window_next_ds.py tirion-end: ok (exit 0)
+2026-12-19T22:37:26.022Z [verifier] sample-dags/dags/13_window_next_ds.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/92 for the SonarQube scan
+2026-12-19T22:37:49.334Z [verifier] sample-dags/dags/13_window_next_ds.py verify: passed (quality gate OK)
+2026-12-19T22:37:49.753Z [reporter] sample-dags/dags/13_window_next_ds.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/92
+2026-12-19T22:37:49.755Z [reporter] sample-dags/dags/13_window_next_ds.py ci-wait: waiting for the CI workflow on b960778
+2026-12-19T22:37:50.332Z [reporter] sample-dags/dags/13_window_next_ds.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50548852814 is in_progress
+2026-12-19T22:41:25.274Z [reporter] sample-dags/dags/13_window_next_ds.py ci-done: CI passed in 230 s: https://github.com/sduvvuri26/dagshift/actions/runs/50548852814
+2026-12-19T22:41:26.066Z [reporter] sample-dags/dags/13_window_next_ds.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/92, CI passed
+2026-12-19T22:41:26.068Z [crew] sample-dags/dags/13_window_next_ds.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/92
+2026-12-19T22:41:27.105Z [migrator] sample-dags/dags/16_xcom_without_task_ids.py tirion-start: pass 1
+2026-12-19T22:41:38.654Z [migrator] sample-dags/dags/16_xcom_without_task_ids.py tirion-end: ok (exit 0)
+2026-12-19T22:41:43.440Z [verifier] sample-dags/dags/16_xcom_without_task_ids.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/93 for the SonarQube scan
+2026-12-19T22:42:07.482Z [verifier] sample-dags/dags/16_xcom_without_task_ids.py verify: passed (quality gate OK)
+2026-12-19T22:42:08.011Z [reporter] sample-dags/dags/16_xcom_without_task_ids.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/93
+2026-12-19T22:42:08.011Z [reporter] sample-dags/dags/16_xcom_without_task_ids.py ci-wait: waiting for the CI workflow on b05d60d
+2026-12-19T22:42:08.560Z [reporter] sample-dags/dags/16_xcom_without_task_ids.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50549269478 is in_progress
+2026-12-19T22:46:13.374Z [reporter] sample-dags/dags/16_xcom_without_task_ids.py ci-done: CI passed in 255 s: https://github.com/sduvvuri26/dagshift/actions/runs/50549269478
+2026-12-19T22:46:14.184Z [reporter] sample-dags/dags/16_xcom_without_task_ids.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/93, CI passed
+2026-12-19T22:46:14.188Z [crew] sample-dags/dags/16_xcom_without_task_ids.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/93
+2026-12-19T22:46:15.228Z [migrator] sample-dags/dags/17_xcom_template.py tirion-start: pass 1
+2026-12-19T22:46:26.870Z [migrator] sample-dags/dags/17_xcom_template.py tirion-end: ok (exit 0)
+2026-12-19T22:46:31.487Z [verifier] sample-dags/dags/17_xcom_template.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/94 for the SonarQube scan
+2026-12-19T22:46:53.694Z [verifier] sample-dags/dags/17_xcom_template.py verify: passed (quality gate OK)
+2026-12-19T22:46:54.269Z [reporter] sample-dags/dags/17_xcom_template.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/94
+2026-12-19T22:46:54.270Z [reporter] sample-dags/dags/17_xcom_template.py ci-wait: waiting for the CI workflow on 83838d1
+2026-12-19T22:46:54.819Z [reporter] sample-dags/dags/17_xcom_template.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50549735982 is in_progress
+2026-12-19T22:50:30.476Z [reporter] sample-dags/dags/17_xcom_template.py ci-done: CI passed in 227 s: https://github.com/sduvvuri26/dagshift/actions/runs/50549735982
+2026-12-19T22:50:31.500Z [reporter] sample-dags/dags/17_xcom_template.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/94, CI passed
+2026-12-19T22:50:31.503Z [crew] sample-dags/dags/17_xcom_template.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/94
+2026-12-19T22:50:32.508Z [migrator] sample-dags/dags/airflow_examples/example_inlet_event_extra.py tirion-start: pass 1
+2026-12-19T22:50:47.665Z [migrator] sample-dags/dags/airflow_examples/example_inlet_event_extra.py tirion-end: ok (exit 0)
+2026-12-19T22:50:53.287Z [verifier] sample-dags/dags/airflow_examples/example_inlet_event_extra.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/95 for the SonarQube scan
+2026-12-19T22:51:15.424Z [verifier] sample-dags/dags/airflow_examples/example_inlet_event_extra.py verify: passed (quality gate OK)
+2026-12-19T22:51:16.109Z [reporter] sample-dags/dags/airflow_examples/example_inlet_event_extra.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/95
+2026-12-19T22:51:16.109Z [reporter] sample-dags/dags/airflow_examples/example_inlet_event_extra.py ci-wait: waiting for the CI workflow on a0c2c21
+2026-12-19T22:51:16.657Z [reporter] sample-dags/dags/airflow_examples/example_inlet_event_extra.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50550148483 is in_progress
+2026-12-19T22:55:20.996Z [reporter] sample-dags/dags/airflow_examples/example_inlet_event_extra.py ci-done: CI passed in 245 s: https://github.com/sduvvuri26/dagshift/actions/runs/50550148483
+2026-12-19T22:55:21.911Z [reporter] sample-dags/dags/airflow_examples/example_inlet_event_extra.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/95, CI passed
+2026-12-19T22:55:21.917Z [crew] sample-dags/dags/airflow_examples/example_inlet_event_extra.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/95
+2026-12-19T22:55:22.902Z [migrator] sample-dags/dags/airflow_examples/example_outlet_event_extra.py tirion-start: pass 1
+2026-12-19T22:55:36.751Z [migrator] sample-dags/dags/airflow_examples/example_outlet_event_extra.py tirion-end: ok (exit 0)
+2026-12-19T22:55:41.740Z [verifier] sample-dags/dags/airflow_examples/example_outlet_event_extra.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/96 for the SonarQube scan
+2026-12-19T22:56:04.404Z [verifier] sample-dags/dags/airflow_examples/example_outlet_event_extra.py verify: passed (quality gate OK)
+2026-12-19T22:56:04.831Z [reporter] sample-dags/dags/airflow_examples/example_outlet_event_extra.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/96
+2026-12-19T22:56:04.832Z [reporter] sample-dags/dags/airflow_examples/example_outlet_event_extra.py ci-wait: waiting for the CI workflow on 04a560b
+2026-12-19T22:56:05.333Z [reporter] sample-dags/dags/airflow_examples/example_outlet_event_extra.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50550605510 is in_progress
+2026-12-19T22:59:40.426Z [reporter] sample-dags/dags/airflow_examples/example_outlet_event_extra.py ci-done: CI passed in 223 s: https://github.com/sduvvuri26/dagshift/actions/runs/50550605510
+2026-12-19T22:59:41.416Z [reporter] sample-dags/dags/airflow_examples/example_outlet_event_extra.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/96, CI passed
+2026-12-19T22:59:41.419Z [crew] sample-dags/dags/airflow_examples/example_outlet_event_extra.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/96
+2026-12-19T22:59:42.436Z [migrator] sample-dags/dags/airflow_examples/example_sla_dag.py tirion-start: pass 1
+2026-12-19T22:59:54.222Z [migrator] sample-dags/dags/airflow_examples/example_sla_dag.py tirion-end: ok (exit 0)
+2026-12-19T22:59:55.416Z [verifier] sample-dags/dags/airflow_examples/example_sla_dag.py verify: failed: 2 finding(s) remain
+2026-12-19T22:59:56.009Z [migrator] sample-dags/dags/airflow_examples/example_sla_dag.py tirion-start: pass 2
+2026-12-19T23:00:13.714Z [migrator] sample-dags/dags/airflow_examples/example_sla_dag.py tirion-end: ok (exit 0)
+2026-12-19T23:00:14.911Z [verifier] sample-dags/dags/airflow_examples/example_sla_dag.py verify: failed: 2 finding(s) remain
+2026-12-19T23:00:15.500Z [migrator] sample-dags/dags/airflow_examples/example_sla_dag.py tirion-start: pass 3
+2026-12-19T23:00:27.488Z [migrator] sample-dags/dags/airflow_examples/example_sla_dag.py tirion-end: ok (exit 0)
+2026-12-19T23:00:28.686Z [verifier] sample-dags/dags/airflow_examples/example_sla_dag.py verify: failed: 2 finding(s) remain
+2026-12-19T23:00:28.688Z [reporter] sample-dags/dags/airflow_examples/example_sla_dag.py parked: NEEDS HUMAN: Airflow 3 has no task-level equivalent of `sla=` or `sla_miss_callback`, and the closest replacement (Deadline Alerts) works at DAG-run level. A faithful migration would need a decision on whether to drop the SLA, replace it with a DAG-level deadline, or leave the file as it is. I left the file unchanged.
+2026-12-19T23:00:28.689Z [crew] sample-dags/dags/airflow_examples/example_sla_dag.py dag-finished: parked
+2026-12-19T23:00:29.381Z [migrator] sample-dags/dags/airflow_test_dags/test_default_views.py tirion-start: pass 1
+2026-12-19T23:01:02.691Z [migrator] sample-dags/dags/airflow_test_dags/test_default_views.py tirion-end: ok (exit 0)
+2026-12-19T23:01:07.539Z [verifier] sample-dags/dags/airflow_test_dags/test_default_views.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/97 for the SonarQube scan
+2026-12-19T23:01:30.836Z [verifier] sample-dags/dags/airflow_test_dags/test_default_views.py verify: passed (quality gate OK)
+2026-12-19T23:01:31.392Z [reporter] sample-dags/dags/airflow_test_dags/test_default_views.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/97
+2026-12-19T23:01:31.394Z [reporter] sample-dags/dags/airflow_test_dags/test_default_views.py ci-wait: waiting for the CI workflow on 5283635
+2026-12-19T23:01:31.995Z [reporter] sample-dags/dags/airflow_test_dags/test_default_views.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50551132714 is in_progress
+2026-12-19T23:05:36.523Z [reporter] sample-dags/dags/airflow_test_dags/test_default_views.py ci-done: CI passed in 257 s: https://github.com/sduvvuri26/dagshift/actions/runs/50551132714
+2026-12-19T23:05:37.340Z [reporter] sample-dags/dags/airflow_test_dags/test_default_views.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/97, CI passed
+2026-12-19T23:05:37.343Z [crew] sample-dags/dags/airflow_test_dags/test_default_views.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/97
+2026-12-19T23:05:38.365Z [migrator] sample-dags/dags/21_dataset_producer.py tirion-start: pass 1
+2026-12-19T23:05:50.439Z [migrator] sample-dags/dags/21_dataset_producer.py tirion-end: ok (exit 0)
+2026-12-19T23:05:55.210Z [verifier] sample-dags/dags/21_dataset_producer.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/98 for the SonarQube scan
+2026-12-19T23:06:18.403Z [verifier] sample-dags/dags/21_dataset_producer.py verify: passed (quality gate OK)
+2026-12-19T23:06:18.826Z [reporter] sample-dags/dags/21_dataset_producer.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/98
+2026-12-19T23:06:18.828Z [reporter] sample-dags/dags/21_dataset_producer.py ci-wait: waiting for the CI workflow on 66908e3
+2026-12-19T23:06:19.425Z [reporter] sample-dags/dags/21_dataset_producer.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50551631737 is in_progress
+2026-12-19T23:09:53.389Z [reporter] sample-dags/dags/21_dataset_producer.py ci-done: CI passed in 224 s: https://github.com/sduvvuri26/dagshift/actions/runs/50551631737
+2026-12-19T23:09:54.167Z [reporter] sample-dags/dags/21_dataset_producer.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/98, CI passed
+2026-12-19T23:09:54.170Z [crew] sample-dags/dags/21_dataset_producer.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/98
+2026-12-19T23:09:55.202Z [migrator] sample-dags/dags/23_subdag_regions.py tirion-start: pass 1
+2026-12-19T23:10:12.507Z [migrator] sample-dags/dags/23_subdag_regions.py tirion-end: ok (exit 0)
+2026-12-19T23:10:17.327Z [verifier] sample-dags/dags/23_subdag_regions.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/99 for the SonarQube scan
+2026-12-19T23:10:40.360Z [verifier] sample-dags/dags/23_subdag_regions.py verify: passed (quality gate OK)
+2026-12-19T23:10:40.872Z [reporter] sample-dags/dags/23_subdag_regions.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/99
+2026-12-19T23:10:40.875Z [reporter] sample-dags/dags/23_subdag_regions.py ci-wait: waiting for the CI workflow on 4d07c4d
+2026-12-19T23:10:41.380Z [reporter] sample-dags/dags/23_subdag_regions.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50552069629 is in_progress
+2026-12-19T23:14:46.138Z [reporter] sample-dags/dags/23_subdag_regions.py ci-done: CI passed in 266 s: https://github.com/sduvvuri26/dagshift/actions/runs/50552069629
+2026-12-19T23:14:47.027Z [reporter] sample-dags/dags/23_subdag_regions.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/99, CI passed
+2026-12-19T23:14:47.030Z [crew] sample-dags/dags/23_subdag_regions.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/99
+2026-12-19T23:14:48.053Z [migrator] sample-dags/dags/airflow_test_dags/test_issue_1225.py tirion-start: pass 1
+2026-12-19T23:15:03.033Z [migrator] sample-dags/dags/airflow_test_dags/test_issue_1225.py tirion-end: ok (exit 0)
+2026-12-19T23:15:07.626Z [verifier] sample-dags/dags/airflow_test_dags/test_issue_1225.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/100 for the SonarQube scan
+2026-12-19T23:15:29.367Z [verifier] sample-dags/dags/airflow_test_dags/test_issue_1225.py verify: passed (quality gate OK)
+2026-12-19T23:15:30.367Z [reporter] sample-dags/dags/airflow_test_dags/test_issue_1225.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/100
+2026-12-19T23:15:30.370Z [reporter] sample-dags/dags/airflow_test_dags/test_issue_1225.py ci-wait: waiting for the CI workflow on d003311
+2026-12-19T23:15:30.865Z [reporter] sample-dags/dags/airflow_test_dags/test_issue_1225.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50552540808 is in_progress
+2026-12-19T23:19:35.507Z [reporter] sample-dags/dags/airflow_test_dags/test_issue_1225.py ci-done: CI passed in 255 s: https://github.com/sduvvuri26/dagshift/actions/runs/50552540808
+2026-12-19T23:19:36.368Z [reporter] sample-dags/dags/airflow_test_dags/test_issue_1225.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/100, CI passed
+2026-12-19T23:19:36.370Z [crew] sample-dags/dags/airflow_test_dags/test_issue_1225.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/100
+2026-12-19T23:19:37.379Z [migrator] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py tirion-start: pass 1
+2026-12-19T23:19:52.669Z [migrator] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py tirion-end: ok (exit 0)
+2026-12-19T23:19:57.423Z [verifier] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/101 for the SonarQube scan
+2026-12-19T23:20:20.053Z [verifier] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py verify: passed (quality gate OK)
+2026-12-19T23:20:20.514Z [reporter] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/101
+2026-12-19T23:20:20.516Z [reporter] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py ci-wait: waiting for the CI workflow on becd591
+2026-12-19T23:20:21.059Z [reporter] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50553011532 is in_progress
+2026-12-19T23:24:56.224Z [reporter] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py ci-done: CI passed in 266 s: https://github.com/sduvvuri26/dagshift/actions/runs/50553011532
+2026-12-19T23:24:57.041Z [reporter] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/101, CI passed
+2026-12-19T23:24:57.044Z [crew] sample-dags/dags/airflow_test_dags/test_only_empty_tasks.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/101
+2026-12-19T23:24:58.028Z [migrator] sample-dags/dags/airflow_test_dags/test_datasets.py tirion-start: pass 1
+2026-12-19T23:25:16.205Z [migrator] sample-dags/dags/airflow_test_dags/test_datasets.py tirion-end: ok (exit 0)
+2026-12-19T23:25:21.015Z [verifier] sample-dags/dags/airflow_test_dags/test_datasets.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/102 for the SonarQube scan
+2026-12-19T23:25:43.762Z [verifier] sample-dags/dags/airflow_test_dags/test_datasets.py verify: passed (quality gate OK)
+2026-12-19T23:25:44.184Z [reporter] sample-dags/dags/airflow_test_dags/test_datasets.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/102
+2026-12-19T23:25:44.187Z [reporter] sample-dags/dags/airflow_test_dags/test_datasets.py ci-wait: waiting for the CI workflow on b33814b
+2026-12-19T23:25:44.671Z [reporter] sample-dags/dags/airflow_test_dags/test_datasets.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50553545643 is in_progress
+2026-12-19T23:29:19.689Z [reporter] sample-dags/dags/airflow_test_dags/test_datasets.py ci-done: CI passed in 225 s: https://github.com/sduvvuri26/dagshift/actions/runs/50553545643
+2026-12-19T23:29:20.510Z [reporter] sample-dags/dags/airflow_test_dags/test_datasets.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/102, CI passed
+2026-12-19T23:29:20.512Z [crew] sample-dags/dags/airflow_test_dags/test_datasets.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/102
+2026-12-19T23:29:21.529Z [migrator] sample-dags/dags/11_partition_by_execution_date.py tirion-start: pass 1
+2026-12-19T23:29:37.406Z [migrator] sample-dags/dags/11_partition_by_execution_date.py tirion-end: ok (exit 0)
+2026-12-19T23:29:42.161Z [verifier] sample-dags/dags/11_partition_by_execution_date.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/103 for the SonarQube scan
+2026-12-19T23:30:05.064Z [verifier] sample-dags/dags/11_partition_by_execution_date.py verify: passed (quality gate OK)
+2026-12-19T23:30:05.482Z [reporter] sample-dags/dags/11_partition_by_execution_date.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/103
+2026-12-19T23:30:05.483Z [reporter] sample-dags/dags/11_partition_by_execution_date.py ci-wait: waiting for the CI workflow on 38ef1d0
+2026-12-19T23:30:06.075Z [reporter] sample-dags/dags/11_partition_by_execution_date.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50553936440 is in_progress
+2026-12-19T23:33:40.092Z [reporter] sample-dags/dags/11_partition_by_execution_date.py ci-done: CI passed in 213 s: https://github.com/sduvvuri26/dagshift/actions/runs/50553936440
+2026-12-19T23:33:40.850Z [reporter] sample-dags/dags/11_partition_by_execution_date.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/103, CI passed
+2026-12-19T23:33:40.852Z [crew] sample-dags/dags/11_partition_by_execution_date.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/103
+2026-12-19T23:33:41.843Z [migrator] sample-dags/dags/12_compare_with_yesterday.py tirion-start: pass 1
+2026-12-19T23:33:53.817Z [migrator] sample-dags/dags/12_compare_with_yesterday.py tirion-end: ok (exit 0)
+2026-12-19T23:33:58.954Z [verifier] sample-dags/dags/12_compare_with_yesterday.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/104 for the SonarQube scan
+2026-12-19T23:34:20.442Z [verifier] sample-dags/dags/12_compare_with_yesterday.py verify: passed (quality gate OK)
+2026-12-19T23:34:20.850Z [reporter] sample-dags/dags/12_compare_with_yesterday.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/104
+2026-12-19T23:34:20.853Z [reporter] sample-dags/dags/12_compare_with_yesterday.py ci-wait: waiting for the CI workflow on a45ee49
+2026-12-19T23:34:21.410Z [reporter] sample-dags/dags/12_compare_with_yesterday.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50554370302 is queued
+2026-12-19T23:38:26.387Z [reporter] sample-dags/dags/12_compare_with_yesterday.py ci-done: CI passed in 241 s: https://github.com/sduvvuri26/dagshift/actions/runs/50554370302
+2026-12-19T23:38:27.193Z [reporter] sample-dags/dags/12_compare_with_yesterday.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/104, CI passed
+2026-12-19T23:38:27.197Z [crew] sample-dags/dags/12_compare_with_yesterday.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/104
+2026-12-19T23:38:28.230Z [migrator] sample-dags/dags/20_default_args_sla.py tirion-start: pass 1
+2026-12-19T23:38:38.897Z [migrator] sample-dags/dags/20_default_args_sla.py tirion-end: ok (exit 0)
+2026-12-19T23:38:40.080Z [verifier] sample-dags/dags/20_default_args_sla.py verify: failed: 2 finding(s) remain
+2026-12-19T23:38:40.676Z [migrator] sample-dags/dags/20_default_args_sla.py tirion-start: pass 2
+2026-12-19T23:38:52.215Z [migrator] sample-dags/dags/20_default_args_sla.py tirion-end: ok (exit 0)
+2026-12-19T23:38:53.396Z [verifier] sample-dags/dags/20_default_args_sla.py verify: failed: 2 finding(s) remain
+2026-12-19T23:38:53.982Z [migrator] sample-dags/dags/20_default_args_sla.py tirion-start: pass 3
+2026-12-19T23:45:29.961Z [migrator] sample-dags/dags/20_default_args_sla.py tirion-end: ok (exit 0)
+2026-12-19T23:45:31.225Z [verifier] sample-dags/dags/20_default_args_sla.py verify: failed: 2 finding(s) remain
+2026-12-19T23:45:31.226Z [reporter] sample-dags/dags/20_default_args_sla.py parked: NEEDS HUMAN: Airflow 3 dropped task-level `sla` and `sla_miss_callback`, and the replacement, DAG-level `DeadlineAlert`, is a different feature. It tracks a whole run instead of each task, and its callback has to be importable by dotted path. That is not possible from `20_default_args_sla.py`, because the module name starts with a digit and I may not add another file. Please decide whether to drop the SLA, which is what Airflow 3 already does, or to add a deadline alert with its callback in a separate module. I left the file unchanged.
+2026-12-19T23:45:31.227Z [crew] sample-dags/dags/20_default_args_sla.py dag-finished: parked
+2026-12-19T23:45:31.939Z [migrator] sample-dags/dags/22_dataset_consumer.py tirion-start: pass 1
+2026-12-19T23:45:42.628Z [migrator] sample-dags/dags/22_dataset_consumer.py tirion-end: ok (exit 0)
+2026-12-19T23:45:47.184Z [verifier] sample-dags/dags/22_dataset_consumer.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/105 for the SonarQube scan
+2026-12-19T23:46:10.655Z [verifier] sample-dags/dags/22_dataset_consumer.py verify: passed (quality gate OK)
+2026-12-19T23:46:11.110Z [reporter] sample-dags/dags/22_dataset_consumer.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/105
+2026-12-19T23:46:11.112Z [reporter] sample-dags/dags/22_dataset_consumer.py ci-wait: waiting for the CI workflow on 25ff567
+2026-12-19T23:46:11.652Z [reporter] sample-dags/dags/22_dataset_consumer.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50555473074 is in_progress
+2026-12-19T23:50:16.361Z [reporter] sample-dags/dags/22_dataset_consumer.py ci-done: CI passed in 258 s: https://github.com/sduvvuri26/dagshift/actions/runs/50555473074
+2026-12-19T23:50:17.202Z [reporter] sample-dags/dags/22_dataset_consumer.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/105, CI passed
+2026-12-19T23:50:17.205Z [crew] sample-dags/dags/22_dataset_consumer.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/105
+2026-12-19T23:50:18.236Z [migrator] sample-dags/dags/28_custom_timetable_plugin.py tirion-start: pass 1
+2026-12-19T23:50:34.566Z [migrator] sample-dags/dags/28_custom_timetable_plugin.py tirion-end: ok (exit 0)
+2026-12-19T23:50:39.394Z [verifier] sample-dags/dags/28_custom_timetable_plugin.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/106 for the SonarQube scan
+2026-12-19T23:51:02.628Z [verifier] sample-dags/dags/28_custom_timetable_plugin.py verify: passed (quality gate OK)
+2026-12-19T23:51:03.068Z [reporter] sample-dags/dags/28_custom_timetable_plugin.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/106
+2026-12-19T23:51:03.068Z [reporter] sample-dags/dags/28_custom_timetable_plugin.py ci-wait: waiting for the CI workflow on 76e1328
+2026-12-19T23:51:03.563Z [reporter] sample-dags/dags/28_custom_timetable_plugin.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50555927467 is in_progress
+2026-12-19T23:54:06.957Z [reporter] sample-dags/dags/28_custom_timetable_plugin.py ci-done: CI passed in 176 s: https://github.com/sduvvuri26/dagshift/actions/runs/50555927467
+2026-12-19T23:54:07.769Z [reporter] sample-dags/dags/28_custom_timetable_plugin.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/106, CI passed
+2026-12-19T23:54:07.773Z [crew] sample-dags/dags/28_custom_timetable_plugin.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/106
+2026-12-19T23:54:08.778Z [migrator] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py tirion-start: pass 1
+2026-12-19T23:54:31.634Z [migrator] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py tirion-end: asked (exit 1)
+2026-12-19T23:54:36.323Z [verifier] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/107 for the SonarQube scan
+2026-12-19T23:54:57.060Z [verifier] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py verify: passed (quality gate OK)
+2026-12-19T23:54:57.495Z [reporter] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/107
+2026-12-19T23:54:57.497Z [reporter] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py ci-wait: waiting for the CI workflow on 5694634
+2026-12-19T23:54:58.049Z [reporter] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50556294230 is in_progress
+2026-12-19T23:59:02.892Z [reporter] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py ci-done: CI passed in 262 s: https://github.com/sduvvuri26/dagshift/actions/runs/50556294230
+2026-12-19T23:59:03.635Z [reporter] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/107, CI passed
+2026-12-19T23:59:03.638Z [crew] sample-dags/dags/airflow_examples/example_branch_python_dop_operator_3.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/107
+2026-12-19T23:59:04.628Z [migrator] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py tirion-start: pass 1
+2026-12-19T23:59:21.674Z [migrator] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py tirion-end: ok (exit 0)
+2026-12-19T23:59:22.859Z [verifier] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py verify: failed: 5 finding(s) remain
+2026-12-19T23:59:23.440Z [migrator] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py tirion-start: pass 2
+2026-12-19T23:59:37.227Z [migrator] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py tirion-end: asked (exit 1)
+2026-12-19T23:59:38.392Z [verifier] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py verify: failed: 5 finding(s) remain
+2026-12-19T23:59:38.978Z [migrator] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py tirion-start: pass 3
+2026-12-19T23:59:49.028Z [migrator] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py tirion-end: ok (exit 0)
+2026-12-19T23:59:50.195Z [verifier] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py verify: failed: 5 finding(s) remain
+2026-12-19T23:59:50.198Z [reporter] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py parked: NEEDS HUMAN: `airflow.providers.openlineage` isn't installed and I can't add dependencies. The `Dataset` here is the OpenLineage facet class from `airflow.providers.common.compat.openlineage.facet`, not an Airflow `Dataset`. Swapping in `airflow.sdk.Asset` would break `OperatorLineage(inputs=[...])`. Someone has to decide whether to install the provider or accept these findings as false positives. I left the file unchanged.
+2026-12-19T23:59:50.199Z [crew] sample-dags/dags/airflow_test_dags/test_openlineage_execution.py dag-finished: parked
+2026-12-19T23:59:50.936Z [migrator] sample-dags/dags/15_prev_execution_date.py tirion-start: pass 1
+2026-12-20T00:00:14.092Z [migrator] sample-dags/dags/15_prev_execution_date.py tirion-end: ok (exit 0)
+2026-12-20T00:00:19.211Z [verifier] sample-dags/dags/15_prev_execution_date.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/108 for the SonarQube scan
+2026-12-20T00:00:41.817Z [verifier] sample-dags/dags/15_prev_execution_date.py verify: passed (quality gate OK)
+2026-12-20T00:00:42.270Z [reporter] sample-dags/dags/15_prev_execution_date.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/108
+2026-12-20T00:00:42.271Z [reporter] sample-dags/dags/15_prev_execution_date.py ci-wait: waiting for the CI workflow on d159187
+2026-12-20T00:00:42.840Z [reporter] sample-dags/dags/15_prev_execution_date.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50556809848 is in_progress
+2026-12-20T00:03:46.545Z [reporter] sample-dags/dags/15_prev_execution_date.py ci-done: CI passed in 193 s: https://github.com/sduvvuri26/dagshift/actions/runs/50556809848
+2026-12-20T00:03:47.408Z [reporter] sample-dags/dags/15_prev_execution_date.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/108, CI passed
+2026-12-20T00:03:47.410Z [crew] sample-dags/dags/15_prev_execution_date.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/108
+2026-12-20T00:03:48.400Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py tirion-start: pass 1
+2026-12-20T00:04:03.985Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py tirion-end: provider_retry (exit 1)
+2026-12-20T00:04:04.014Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-20T00:05:04.016Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py tirion-start: pass 1
+2026-12-20T00:05:25.334Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py tirion-end: ok (exit 0)
+2026-12-20T00:05:29.988Z [verifier] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/109 for the SonarQube scan
+2026-12-20T00:05:52.195Z [verifier] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py verify: passed (quality gate OK)
+2026-12-20T00:05:52.623Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/109
+2026-12-20T00:05:52.626Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py ci-wait: waiting for the CI workflow on 9b85af2
+2026-12-20T00:05:53.195Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50557326684 is in_progress
+2026-12-20T00:09:58.726Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py ci-done: CI passed in 240 s: https://github.com/sduvvuri26/dagshift/actions/runs/50557326684
+2026-12-20T00:09:59.626Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/109, CI passed
+2026-12-20T00:09:59.629Z [crew] sample-dags/dags/airflow_examples/example_dataset_alias_with_no_taskflow.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/109
+2026-12-20T00:10:00.623Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias.py tirion-start: pass 1
+2026-12-20T00:10:18.749Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias.py tirion-end: provider_retry (exit 1)
+2026-12-20T00:10:18.777Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias.py provider-retry: provider outage; waiting 1 min, then trying again
+2026-12-20T00:11:18.779Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias.py tirion-start: pass 1
+2026-12-20T00:11:39.207Z [migrator] sample-dags/dags/airflow_examples/example_dataset_alias.py tirion-end: ok (exit 0)
+2026-12-20T00:11:44.060Z [verifier] sample-dags/dags/airflow_examples/example_dataset_alias.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/110 for the SonarQube scan
+2026-12-20T00:12:07.115Z [verifier] sample-dags/dags/airflow_examples/example_dataset_alias.py verify: passed (quality gate OK)
+2026-12-20T00:12:07.534Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/110
+2026-12-20T00:12:07.535Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias.py ci-wait: waiting for the CI workflow on 2d50184
+2026-12-20T00:12:08.122Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50557912327 is in_progress
+2026-12-20T00:15:11.488Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias.py ci-done: CI passed in 204 s: https://github.com/sduvvuri26/dagshift/actions/runs/50557912327
+2026-12-20T00:15:12.305Z [reporter] sample-dags/dags/airflow_examples/example_dataset_alias.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/110, CI passed
+2026-12-20T00:15:12.306Z [crew] sample-dags/dags/airflow_examples/example_dataset_alias.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/110
+2026-12-20T00:15:13.321Z [migrator] sample-dags/dags/27_contrib_and_api_client.py tirion-start: pass 1
+2026-12-20T00:15:28.707Z [migrator] sample-dags/dags/27_contrib_and_api_client.py tirion-end: ok (exit 0)
+2026-12-20T00:15:33.287Z [verifier] sample-dags/dags/27_contrib_and_api_client.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/111 for the SonarQube scan
+2026-12-20T00:15:55.032Z [verifier] sample-dags/dags/27_contrib_and_api_client.py verify: passed (quality gate OK)
+2026-12-20T00:15:55.463Z [reporter] sample-dags/dags/27_contrib_and_api_client.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/111
+2026-12-20T00:15:55.465Z [reporter] sample-dags/dags/27_contrib_and_api_client.py parked: touches the Airflow metadata database: a person must approve the replacement approach
+2026-12-20T00:15:56.866Z [reporter] sample-dags/dags/27_contrib_and_api_client.py pr-parked: commented on PR #111 and marked it [needs human]
+2026-12-20T00:15:56.871Z [crew] sample-dags/dags/27_contrib_and_api_client.py dag-finished: parked https://github.com/sduvvuri26/dagshift/pull/111
+2026-12-20T00:15:57.869Z [migrator] sample-dags/dags/14_tomorrow_ds_template.py tirion-start: pass 1
+2026-12-20T00:16:10.169Z [migrator] sample-dags/dags/14_tomorrow_ds_template.py tirion-end: ok (exit 0)
+2026-12-20T00:16:14.773Z [verifier] sample-dags/dags/14_tomorrow_ds_template.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/112 for the SonarQube scan
+2026-12-20T00:16:35.477Z [verifier] sample-dags/dags/14_tomorrow_ds_template.py verify: passed (quality gate OK)
+2026-12-20T00:16:35.915Z [reporter] sample-dags/dags/14_tomorrow_ds_template.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/112
+2026-12-20T00:16:35.916Z [reporter] sample-dags/dags/14_tomorrow_ds_template.py ci-wait: waiting for the CI workflow on bb9aa9f
+2026-12-20T00:16:36.499Z [reporter] sample-dags/dags/14_tomorrow_ds_template.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50558334755 is in_progress
+2026-12-20T00:20:41.924Z [reporter] sample-dags/dags/14_tomorrow_ds_template.py ci-done: CI passed in 253 s: https://github.com/sduvvuri26/dagshift/actions/runs/50558334755
+2026-12-20T00:20:42.773Z [reporter] sample-dags/dags/14_tomorrow_ds_template.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/112, CI passed
+2026-12-20T00:20:42.776Z [crew] sample-dags/dags/14_tomorrow_ds_template.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/112
+2026-12-20T00:20:43.792Z [migrator] sample-dags/dags/25_db_session_in_task.py tirion-start: pass 1
+2026-12-20T00:21:08.326Z [migrator] sample-dags/dags/25_db_session_in_task.py tirion-end: ok (exit 0)
+2026-12-20T00:21:12.897Z [verifier] sample-dags/dags/25_db_session_in_task.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/113 for the SonarQube scan
+2026-12-20T00:21:34.595Z [verifier] sample-dags/dags/25_db_session_in_task.py verify: passed (quality gate OK)
+2026-12-20T00:21:34.997Z [reporter] sample-dags/dags/25_db_session_in_task.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/113
+2026-12-20T00:21:35.000Z [reporter] sample-dags/dags/25_db_session_in_task.py parked: touches the Airflow metadata database: a person must approve the replacement approach
+2026-12-20T00:21:36.515Z [reporter] sample-dags/dags/25_db_session_in_task.py pr-parked: commented on PR #113 and marked it [needs human]
+2026-12-20T00:21:36.520Z [crew] sample-dags/dags/25_db_session_in_task.py dag-finished: parked https://github.com/sduvvuri26/dagshift/pull/113
+2026-12-20T00:21:37.546Z [migrator] sample-dags/dags/26_dagrun_cleanup_db.py tirion-start: pass 1
+2026-12-20T00:21:50.124Z [migrator] sample-dags/dags/26_dagrun_cleanup_db.py tirion-end: ok (exit 0)
+2026-12-20T00:21:51.324Z [verifier] sample-dags/dags/26_dagrun_cleanup_db.py verify: failed: 2 finding(s) remain
+2026-12-20T00:21:51.916Z [migrator] sample-dags/dags/26_dagrun_cleanup_db.py tirion-start: pass 2
+2026-12-20T00:22:01.172Z [migrator] sample-dags/dags/26_dagrun_cleanup_db.py tirion-end: ok (exit 0)
+2026-12-20T00:22:02.356Z [verifier] sample-dags/dags/26_dagrun_cleanup_db.py verify: failed: 2 finding(s) remain
+2026-12-20T00:22:02.954Z [migrator] sample-dags/dags/26_dagrun_cleanup_db.py tirion-start: pass 3
+2026-12-20T00:22:30.065Z [migrator] sample-dags/dags/26_dagrun_cleanup_db.py tirion-end: ok (exit 0)
+2026-12-20T00:22:34.898Z [verifier] sample-dags/dags/26_dagrun_cleanup_db.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/114 for the SonarQube scan
+2026-12-20T00:23:03.930Z [verifier] sample-dags/dags/26_dagrun_cleanup_db.py verify: passed (quality gate OK)
+2026-12-20T00:23:04.341Z [reporter] sample-dags/dags/26_dagrun_cleanup_db.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/114
+2026-12-20T00:23:04.343Z [reporter] sample-dags/dags/26_dagrun_cleanup_db.py parked: touches the Airflow metadata database: a person must approve the replacement approach
+2026-12-20T00:23:05.814Z [reporter] sample-dags/dags/26_dagrun_cleanup_db.py pr-parked: commented on PR #114 and marked it [needs human]
+2026-12-20T00:23:05.818Z [crew] sample-dags/dags/26_dagrun_cleanup_db.py dag-finished: parked https://github.com/sduvvuri26/dagshift/pull/114
+2026-12-20T00:23:06.819Z [migrator] sample-dags/dags/airflow_test_dags/test_mark_state.py tirion-start: pass 1
+2026-12-20T00:23:18.224Z [migrator] sample-dags/dags/airflow_test_dags/test_mark_state.py tirion-end: ok (exit 0)
+2026-12-20T00:23:19.412Z [verifier] sample-dags/dags/airflow_test_dags/test_mark_state.py verify: failed: 4 finding(s) remain
+2026-12-20T00:23:20.007Z [migrator] sample-dags/dags/airflow_test_dags/test_mark_state.py tirion-start: pass 2
+2026-12-20T00:23:28.269Z [migrator] sample-dags/dags/airflow_test_dags/test_mark_state.py tirion-end: ok (exit 0)
+2026-12-20T00:23:29.458Z [verifier] sample-dags/dags/airflow_test_dags/test_mark_state.py verify: failed: 4 finding(s) remain
+2026-12-20T00:23:30.052Z [migrator] sample-dags/dags/airflow_test_dags/test_mark_state.py tirion-start: pass 3
+2026-12-20T00:24:10.758Z [migrator] sample-dags/dags/airflow_test_dags/test_mark_state.py tirion-end: ok (exit 0)
+2026-12-20T00:24:15.254Z [verifier] sample-dags/dags/airflow_test_dags/test_mark_state.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/115 for the SonarQube scan
+2026-12-20T00:24:37.999Z [verifier] sample-dags/dags/airflow_test_dags/test_mark_state.py verify: passed (quality gate OK)
+2026-12-20T00:24:38.415Z [reporter] sample-dags/dags/airflow_test_dags/test_mark_state.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/115
+2026-12-20T00:24:38.417Z [reporter] sample-dags/dags/airflow_test_dags/test_mark_state.py parked: touches the Airflow metadata database: a person must approve the replacement approach
+2026-12-20T00:24:40.116Z [reporter] sample-dags/dags/airflow_test_dags/test_mark_state.py pr-parked: commented on PR #115 and marked it [needs human]
+2026-12-20T00:24:40.118Z [crew] sample-dags/dags/airflow_test_dags/test_mark_state.py dag-finished: parked https://github.com/sduvvuri26/dagshift/pull/115
+2026-12-20T00:24:41.119Z [migrator] sample-dags/dags/airflow_examples/example_datasets.py tirion-start: pass 1
+2026-12-20T00:25:19.299Z [migrator] sample-dags/dags/airflow_examples/example_datasets.py tirion-end: ok (exit 0)
+2026-12-20T00:25:23.863Z [verifier] sample-dags/dags/airflow_examples/example_datasets.py pr: opened PR https://github.com/sduvvuri26/dagshift/pull/116 for the SonarQube scan
+2026-12-20T00:25:46.097Z [verifier] sample-dags/dags/airflow_examples/example_datasets.py verify: passed (quality gate OK)
+2026-12-20T00:25:46.591Z [reporter] sample-dags/dags/airflow_examples/example_datasets.py pr: reused PR https://github.com/sduvvuri26/dagshift/pull/116
+2026-12-20T00:25:46.592Z [reporter] sample-dags/dags/airflow_examples/example_datasets.py ci-wait: waiting for the CI workflow on 54a18bd
+2026-12-20T00:25:47.102Z [reporter] sample-dags/dags/airflow_examples/example_datasets.py ci-wait: CI run https://github.com/sduvvuri26/dagshift/actions/runs/50559174902 is in_progress
+2026-12-20T00:29:21.236Z [reporter] sample-dags/dags/airflow_examples/example_datasets.py ci-done: CI passed in 220 s: https://github.com/sduvvuri26/dagshift/actions/runs/50559174902
+2026-12-20T00:29:22.049Z [reporter] sample-dags/dags/airflow_examples/example_datasets.py ready: reused PR https://github.com/sduvvuri26/dagshift/pull/116, CI passed
+2026-12-20T00:29:22.052Z [crew] sample-dags/dags/airflow_examples/example_datasets.py dag-finished: ready https://github.com/sduvvuri26/dagshift/pull/116
+2026-12-20T00:29:22.074Z [crew] - night-done: done: 80 ready, 18 parked, 32 skipped, 0 still queued
