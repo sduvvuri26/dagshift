@@ -37,9 +37,7 @@ from __future__ import annotations
 
 import pendulum
 
-from airflow import DAG
-from airflow.datasets import Dataset, DatasetAlias
-from airflow.decorators import task
+from airflow.sdk import DAG, Asset, AssetAlias, task
 
 with DAG(
     dag_id="dataset_s3_bucket_producer",
@@ -49,7 +47,7 @@ with DAG(
     tags=["producer", "dataset"],
 ):
 
-    @task(outlets=[Dataset("s3://bucket/my-task")])
+    @task(outlets=[Asset("s3://bucket/my-task")])
     def produce_dataset_events():
         pass
 
@@ -63,18 +61,18 @@ with DAG(
     tags=["producer", "dataset-alias"],
 ):
 
-    @task(outlets=[DatasetAlias("example-alias")])
+    @task(outlets=[AssetAlias("example-alias")])
     def produce_dataset_events_through_dataset_alias(*, outlet_events=None):
         bucket_name = "bucket"
         object_path = "my-task"
-        outlet_events[DatasetAlias("example-alias")].add(Dataset(f"s3://{bucket_name}/{object_path}"))
+        outlet_events[AssetAlias("example-alias")].add(Asset(f"s3://{bucket_name}/{object_path}"))
 
     produce_dataset_events_through_dataset_alias()
 
 with DAG(
     dag_id="dataset_s3_bucket_consumer",
     start_date=pendulum.datetime(2021, 1, 1, tz="UTC"),
-    schedule=[Dataset("s3://bucket/my-task")],
+    schedule=[Asset("s3://bucket/my-task")],
     catchup=False,
     tags=["consumer", "dataset"],
 ):
@@ -88,14 +86,14 @@ with DAG(
 with DAG(
     dag_id="dataset_alias_example_alias_consumer",
     start_date=pendulum.datetime(2021, 1, 1, tz="UTC"),
-    schedule=[DatasetAlias("example-alias")],
+    schedule=[AssetAlias("example-alias")],
     catchup=False,
     tags=["consumer", "dataset-alias"],
 ):
 
-    @task(inlets=[DatasetAlias("example-alias")])
+    @task(inlets=[AssetAlias("example-alias")])
     def consume_dataset_event_from_dataset_alias(*, inlet_events=None):
-        for event in inlet_events[DatasetAlias("example-alias")]:
+        for event in inlet_events[AssetAlias("example-alias")]:
             print(event)
 
     consume_dataset_event_from_dataset_alias()
