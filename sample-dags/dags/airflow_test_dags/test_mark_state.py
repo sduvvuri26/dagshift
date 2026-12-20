@@ -17,15 +17,21 @@
 # under the License.
 from __future__ import annotations
 
+import json
+import os
 import time
 from datetime import datetime
 from time import sleep
+from urllib import request
 
-from airflow.models.dag import DAG
-from airflow.operators.python import PythonOperator
-from airflow.utils.session import create_session
-from airflow.utils.state import State
-from airflow.utils.timezone import utcnow
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
+
+# Task states, as accepted and reported by the Airflow REST API.
+RUNNING = "running"
+SUCCESS = "success"
+FAILED = "failed"
+SKIPPED = "skipped"
 
 DEFAULT_DATE = datetime(2016, 1, 1)
 
@@ -36,7 +42,29 @@ args = {
 
 
 dag_id = "test_mark_state"
-dag = DAG(dag_id=dag_id, schedule=None, default_args=args)
+dag = DAG(dag_id=dag_id, schedule=None, catchup=True, default_args=args)
+
+
+def _api_request(method, ti, payload=None):
+    """Call the task instance endpoint of the Airflow REST API (tasks cannot use the metadata DB)."""
+    base_url = os.environ.get("AIRFLOW_API_URL", "http://localhost:8080").rstrip("/")
+    url = f"{base_url}/api/v2/dags/{ti.dag_id}/dagRuns/{ti.run_id}/taskInstances/{ti.task_id}"
+    headers = {"Content-Type": "application/json"}
+    token = os.environ.get("AIRFLOW_API_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = request.Request(url, data=data, headers=headers, method=method)
+    with request.urlopen(req, timeout=30) as response:  # noqa: S310
+        return json.load(response)
+
+
+def _get_state(ti):
+    return _api_request("GET", ti)["state"]
+
+
+def _set_state(ti, new_state):
+    _api_request("PATCH", ti, {"new_state": new_state})
 
 
 def success_callback(context):
@@ -54,15 +82,11 @@ def slow_execution():
 
 
 def test_mark_success_no_kill(ti):
-    assert ti.state == State.RUNNING
+    assert _get_state(ti) == RUNNING
     # Simulate marking this successful in the UI
-    with create_session() as session:
-        ti.state = State.SUCCESS
-        ti.end_date = utcnow()
-        session.merge(ti)
-        session.commit()
-        # The below code will not run as heartbeat will detect change of state
-        sleep(10)
+    _set_state(ti, SUCCESS)
+    # The below code will not run as heartbeat will detect change of state
+    sleep(10)
 
 
 PythonOperator(
@@ -79,12 +103,9 @@ def check_failure(context):
 
 
 def test_mark_failure_externally(ti):
-    assert State.RUNNING == ti.state
-    with create_session() as session:
-        ti.log.info("Marking TI as failed 'externally'")
-        ti.state = State.FAILED
-        session.merge(ti)
-        session.commit()
+    assert RUNNING == _get_state(ti)
+    print("Marking TI as failed 'externally'")
+    _set_state(ti, FAILED)
 
     sleep(10)
     msg = "This should not happen -- the state change should be noticed and the task should get killed"
@@ -100,13 +121,10 @@ PythonOperator(
 
 
 def test_mark_skipped_externally(ti):
-    assert State.RUNNING == ti.state
+    assert RUNNING == _get_state(ti)
     sleep(0.1)  # for timeout
-    with create_session() as session:
-        ti.log.info("Marking TI as failed 'externally'")
-        ti.state = State.SKIPPED
-        session.merge(ti)
-        session.commit()
+    print("Marking TI as skipped 'externally'")
+    _set_state(ti, SKIPPED)
 
     sleep(10)
     msg = "This should not happen -- the state change should be noticed and the task should get killed"
