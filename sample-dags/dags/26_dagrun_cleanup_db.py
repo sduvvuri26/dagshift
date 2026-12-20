@@ -15,5 +15,5 @@ def purge_old_runs():
     session.commit()
 
 
-with DAG("dagrun_cleanup_db", start_date=pendulum.datetime(2024, 1, 1), schedule_interval="@weekly", catchup=False):
+with DAG("dagrun_cleanup_db", start_date=pendulum.datetime(2024, 1, 1), schedule="@weekly", catchup=False):
     PythonOperator(task_id="purge_old_runs", python_callable=purge_old_runs)
