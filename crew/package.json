@@ -1,6 +1,6 @@
 {
   "name": "dagshift",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An overnight crew that migrates Airflow 2 DAGs to Airflow 3, opens a PR per verified DAG and writes a morning report",
   "type": "module",
   "license": "MIT",
