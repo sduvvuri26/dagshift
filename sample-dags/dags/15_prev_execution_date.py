@@ -1,13 +1,13 @@
 """Report how long it has been since the last good inventory sync."""
 import pendulum
-from airflow import DAG
-from airflow.operators.python import PythonOperator, get_current_context
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG, get_current_context
 
 
 def report_gap():
     context = get_current_context()
-    last_ok = context["prev_execution_date_success"]
-    this_run = context["execution_date"]
+    last_ok = context["prev_data_interval_start_success"]
+    this_run = context["logical_date"]
     print(f"last good sync: {last_ok}, this run: {this_run}")
 
 
