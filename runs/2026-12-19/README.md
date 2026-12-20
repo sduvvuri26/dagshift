@@ -17,12 +17,16 @@ The first two lines of `night.log` are a Node `ExperimentalWarning` about SQLite
 ## Files
 
 - `night.log`: the raw run log.
-- `index.html`: the morning report. Open it in a browser.
-- `summary.md`: the same report as Markdown.
+- `index.html`: the morning report, polished version. Open it in a browser.
+- `summary.md`: the same report as Markdown, polished version.
+- `index-original.html` and `summary-original.md`: the report exactly as the crew wrote it on the night, before the report was polished.
 
 `crew.sqlite` from the run is not published.
 
-The only edit to these copies is that the home directory path was replaced with `~` (two lines in each file, all in ruff check commands quoted in error messages). Nothing else was changed.
+### Two versions of the report
+
+- **Original** (`index-original.html`, `summary-original.md`): produced by the crew at the end of the run. The only edit is that the home directory path was replaced with `~` (two lines in each file, all in ruff check commands quoted in error messages). `night.log` has the same single edit.
+- **Polished** (`index.html`, `summary.md`): re-rendered on 2026-12-20 from the unchanged ledger (`crew.sqlite` of the run, copied to a temp folder; the source folder was not touched) with the updated report code. The facts are the same. The layout is new: headline, stat tiles, a short summary, "Needs you", "Ready to merge" (pull-request links collapsed), then the timeline. Crew errors are shortened to one sentence with the raw text collapsed, and "NEEDS HUMAN" is shown as a badge. The home path is again replaced with `~`.
 
 ## How to read the log
 

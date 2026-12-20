@@ -1,0 +1,115 @@
+**80 of 130 DAGs ready to merge**, 18 need you, 32 skipped.
+
+## Needs you (18)
+
+- `no_dags.py`: NEEDS HUMAN: \`no\_dags.py\` has only the license header and \`from \_\_future\_\_ import annotations\`. It defines no DAG, so no dag\_id, task\_ids, schedule or dependencies exist to migrate or preserve. I left the file unchanged.
+- `test_nested_dag.py`: NEEDS HUMAN: \`test\_nested\_dag.py\` defines no DAG. It holds only the license header, \`from \_\_future\_\_ import annotations\` and a \`\# should be ignored\` comment. It looks like a deliberate Airflow test fixture for DAG-discovery that should be skipped. There is no dag\_id, task or schedule to migrate, so I left the file unchanged. Adding a DAG would change its behaviour, and the "no DAG found" finding is probably a false positive that the checker should ignore for this file.
+- `test_imports.py`: NEEDS HUMAN: \`test\_imports.py\` defines no DAG, so there is no dag\_id, schedule, task or dependency to migrate. It is a lexer fixture of deliberately odd import statements, and the "no DAG found" finding would only clear if I invented a DAG, which would change what the file is for. I left it unchanged.
+- `example_sensors.py`: crew error: Tirion failed on sample-dags/dags/airflow\_examples/example\_sensors.py: fter 46s, 13 tool calls, 6 failed, 1 file, claude-sonnet-5-5, 323,545 input and 4,440 output tokens, $0.15, session sess\_5cd775400d6c0f4b warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check \`~/dagshift/.venv-af3/bin/ruff format --check /tmp/orig\_sensors.py\` s
+- `test_ignore_this.py`: NEEDS HUMAN: This file is an Airflow test fixture with no DAG that raises on purpose, because Airflow is supposed to skip it through an \`.airflowignore\`. I found no \`.airflowignore\` in this directory. Migrating the file would mean inventing a DAG or removing the deliberate exception, which would change its behavior, so I left it unchanged.
+- `test_invalid_cron.py`: NEEDS HUMAN: \`test\_invalid\_cron.py\` is a fixture whose schedule \`0 100 \* \* \*\` is deliberately invalid, so the parse findings \(\`AirflowTimetableInvalid\`, no DAG found\) can only be cleared by changing the schedule and defeating the file's purpose. I left the file unchanged.
+- `test_invalid_dup_task.py`: NEEDS HUMAN: \`test\_invalid\_dup\_task.py\` is a deliberate negative test that defines the task id \`hi\` twice to trigger \`DuplicateTaskIdFound\`, so the parse errors can't be fixed without removing that duplicate or renaming a task. Either change breaks the required "same task\_ids" behaviour and the file's purpose, so I left the file unchanged.
+  - Best guess: I migrated the file, but two of the three findings are still there on purpose. I didn't run a lint or parse check. \`ruff\` isn't installed for \`python3\` here, so nothing has checked the edit. In \`sample-dags/dags/airflow\_test\_dags/test\_invalid\_dup\_task.py\` I made three changes: - \*\*DAG import:\*\* it n
+- `test_invalid_param3.py`: NEEDS HUMAN: \`test\_invalid\_param3\` is a deliberate negative test whose \`Param\(default="banana", type="integer"\)\` is invalid on a scheduled DAG, so Airflow 3 refuses to parse it. The only fixes are to change the default, drop the param or drop the schedule, and each one changes what the DAG tests.
+  - Best guess: I left the file unchanged. NEEDS HUMAN: \`test\_invalid\_param3\` is a deliberate negative test whose \`Param\(default="banana", type="integer"\)\` is invalid on a scheduled DAG, so Airflow 3 refuses to parse it. The only fixes are to change the default, drop the param or drop the schedule, and each one cha
+- `test_invalid_param4.py`: NEEDS HUMAN: \`test\_invalid\_param4\` is a deliberate negative test. Its \`str\_param\` default "banana" \(6 characters\) breaks \`maxLength=4\` on a scheduled DAG, so Airflow 3 correctly refuses to parse it. The only fix is to change the param default or drop the schedule, which would defeat the file's purpose, so I left it unchanged.
+- `07_email_on_failure.py`: CI failed: test / SonarQube scan
+  - Best guess: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching Permission
+- `test_clear_subdag.py`: crew error: Tirion failed on sample-dags/dags/airflow\_test\_dags/test\_clear\_subdag.py: failed, 1 file, claude-sonnet-5-5, 240,038 input and 3,640 output tokens, $0.13, session sess\_2ca41dbf9437812b warning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check \`~/dagshift/.venv-af3/bin/ruff check sample-dags/dags/airflow\_test\_dags/test\_clear\_subdag.py\`
+  - Best guess: I migrated \`sample-dags/dags/airflow\_test\_dags/test\_clear\_subdag.py\` and changed no other file. I couldn't run ruff or load the DAG in Airflow 3 here, because \`ruff\` isn't on PATH. The only check was that Python parses the file. - \*\*Imports:\*\* \`DAG\` and \`TaskGroup\` now come from \`airflow.sdk\`, and \`
+- `example_sla_dag.py`: NEEDS HUMAN: Airflow 3 has no task-level equivalent of \`sla=\` or \`sla\_miss\_callback\`, and the closest replacement \(Deadline Alerts\) works at DAG-run level. A faithful migration would need a decision on whether to drop the SLA, replace it with a DAG-level deadline, or leave the file as it is. I left the file unchanged.
+- `20_default_args_sla.py`: NEEDS HUMAN: Airflow 3 dropped task-level \`sla\` and \`sla\_miss\_callback\`, and the replacement, DAG-level \`DeadlineAlert\`, is a different feature. It tracks a whole run instead of each task, and its callback has to be importable by dotted path. That is not possible from \`20\_default\_args\_sla.py\`, because the module name starts with a digit and I may not add another file. Please decide whether to drop the SLA, which is what Airflow 3 already does, or to add a deadline alert with its callback in a separate module. I left the file unchanged.
+- `test_openlineage_execution.py`: NEEDS HUMAN: \`airflow.providers.openlineage\` isn't installed and I can't add dependencies. The \`Dataset\` here is the OpenLineage facet class from \`airflow.providers.common.compat.openlineage.facet\`, not an Airflow \`Dataset\`. Swapping in \`airflow.sdk.Asset\` would break \`OperatorLineage\(inputs=\[...\]\)\`. Someone has to decide whether to install the provider or accept these findings as false positives. I left the file unchanged.
+- `27_contrib_and_api_client.py`: touches the Airflow metadata database: a person must approve the replacement approach
+  - Best guess: I rewrote \`sample-dags/dags/27\_contrib\_and\_api\_client.py\` so it no longer uses \`airflow.api.client.local\_client\`, which reached the metadata DB directly. I only byte-compiled the file, which passed. I didn't run Airflow or the repo's tests. - \*\*Replacement:\*\* a \`TriggerDagRunOperator\` from \`airflow.
+- `25_db_session_in_task.py`: touches the Airflow metadata database: a person must approve the replacement approach
+  - Best guess: I rewrote \`sample-dags/dags/25\_db\_session\_in\_task.py\`. It no longer touches the metadata DB, but I couldn't run it against Airflow because Airflow isn't installed here. - \*\*Checks run:\*\* \`py\_compile\` passed. \`verify\_dag.py\` reported only \`ModuleNotFoundError: No module named 'airflow'\`, so the parse
+- `26_dagrun_cleanup_db.py`: touches the Airflow metadata database: a person must approve the replacement approach
+  - Best guess: I rewrote \`sample-dags/dags/26\_dagrun\_cleanup\_db.py\` so the task no longer touches the metadata DB. The only check that passed is \`py\_compile\`, which just confirms the file compiles. The Airflow 3 checker \(\`crew/python/verify\_dag.py\`\) couldn't run properly: \`airflow\` isn't installed here, so it stop
+- `test_mark_state.py`: touches the Airflow metadata database: a person must approve the replacement approach
+  - Best guess: I migrated \`sample-dags/dags/airflow\_test\_dags/test\_mark\_state.py\` and it compiles. I couldn't run it against Airflow, and \`ruff\` isn't installed, so I only checked the unused-import rule by reading the file. - \*\*Catchup:\*\* I set \`catchup=True\`, which is what Airflow 2 defaulted to. It has no practi
+
+## Ready to merge (80)
+
+- [`example_dag_decorator.py`](https://github.com/sduvvuri26/dagshift/pull/32): Ruff AIR 1 → 0, 1 pass
+- [`example_dynamic_task_mapping.py`](https://github.com/sduvvuri26/dagshift/pull/33): Ruff AIR 0 → 0, 1 pass
+- [`tutorial_taskflow_templates.py`](https://github.com/sduvvuri26/dagshift/pull/34): Ruff AIR 1 → 0, 1 pass
+- [`test_dont_ignore_this.py`](https://github.com/sduvvuri26/dagshift/pull/35): Ruff AIR 0 → 0, 1 pass
+- [`test_backfill_with_upstream_failed_task.py`](https://github.com/sduvvuri26/dagshift/pull/36): Ruff AIR 0 → 0, 1 pass
+- [`test_cli_triggered_dags.py`](https://github.com/sduvvuri26/dagshift/pull/37): Ruff AIR 0 → 0, 1 pass
+- [`test_dag_for_db_queries_counter.py`](https://github.com/sduvvuri26/dagshift/pull/38): Ruff AIR 0 → 0, 1 pass
+- [`test_dag_warnings.py`](https://github.com/sduvvuri26/dagshift/pull/39): Ruff AIR 0 → 0, 1 pass
+- [`test_dag_with_no_tags.py`](https://github.com/sduvvuri26/dagshift/pull/40): Ruff AIR 0 → 0, 1 pass
+- [`test_dagrun_fast_follow.py`](https://github.com/sduvvuri26/dagshift/pull/41): Ruff AIR 0 → 0, 1 pass
+- [`test_default_impersonation.py`](https://github.com/sduvvuri26/dagshift/pull/42): Ruff AIR 0 → 0, 1 pass
+- [`test_double_trigger.py`](https://github.com/sduvvuri26/dagshift/pull/43): Ruff AIR 0 → 0, 1 pass
+- [`test_example_bash_operator.py`](https://github.com/sduvvuri26/dagshift/pull/44): Ruff AIR 0 → 0, 1 pass
+- [`test_failing.py`](https://github.com/sduvvuri26/dagshift/pull/45): Ruff AIR 0 → 0, 1 pass
+- [`test_heartbeat_failed_fast.py`](https://github.com/sduvvuri26/dagshift/pull/46): Ruff AIR 0 → 0, 1 pass
+- [`test_impersonation.py`](https://github.com/sduvvuri26/dagshift/pull/47): Ruff AIR 0 → 0, 1 pass
+- [`test_latest_runs.py`](https://github.com/sduvvuri26/dagshift/pull/48): Ruff AIR 0 → 0, 1 pass
+- [`test_logging_in_dag.py`](https://github.com/sduvvuri26/dagshift/pull/49): Ruff AIR 0 → 0, 1 pass
+- [`test_mapped_classic.py`](https://github.com/sduvvuri26/dagshift/pull/50): Ruff AIR 0 → 0, 1 pass
+- [`test_mapped_taskflow.py`](https://github.com/sduvvuri26/dagshift/pull/51): Ruff AIR 0 → 0, 1 pass
+- [`test_miscellaneous.py`](https://github.com/sduvvuri26/dagshift/pull/52): Ruff AIR 0 → 0, 1 pass
+- [`test_missing_owner.py`](https://github.com/sduvvuri26/dagshift/pull/53): Ruff AIR 0 → 0, 1 pass
+- [`test_multiple_dags.py`](https://github.com/sduvvuri26/dagshift/pull/54): Ruff AIR 0 → 0, 1 pass
+- [`test_no_impersonation.py`](https://github.com/sduvvuri26/dagshift/pull/55): Ruff AIR 0 → 0, 1 pass
+- [`test_on_failure_callback.py`](https://github.com/sduvvuri26/dagshift/pull/56): Ruff AIR 0 → 0, 1 pass
+- [`test_on_kill.py`](https://github.com/sduvvuri26/dagshift/pull/57): Ruff AIR 0 → 0, 1 pass
+- [`test_retry_handling_job.py`](https://github.com/sduvvuri26/dagshift/pull/58): Ruff AIR 0 → 0, 1 pass
+- [`test_task_view_type_check.py`](https://github.com/sduvvuri26/dagshift/pull/59): Ruff AIR 0 → 0, 1 pass
+- [`test_valid_param.py`](https://github.com/sduvvuri26/dagshift/pull/60): Ruff AIR 0 → 0, 1 pass
+- [`test_valid_param2.py`](https://github.com/sduvvuri26/dagshift/pull/61): Ruff AIR 0 → 0, 1 pass
+- [`test_with_non_default_owner.py`](https://github.com/sduvvuri26/dagshift/pull/62): Ruff AIR 0 → 0, 1 pass
+- [`example_branch_day_of_week_operator.py`](https://github.com/sduvvuri26/dagshift/pull/63): Ruff AIR 0 → 0, 1 pass
+- [`example_python_decorator.py`](https://github.com/sduvvuri26/dagshift/pull/64): Ruff AIR 0 → 0, 2 passes
+- [`example_python_operator.py`](https://github.com/sduvvuri26/dagshift/pull/65): Ruff AIR 0 → 0, 3 passes
+- [`tutorial_taskflow_api_virtualenv.py`](https://github.com/sduvvuri26/dagshift/pull/66): Ruff AIR 0 → 0, 3 passes
+- [`test_prev_dagrun_dep.py`](https://github.com/sduvvuri26/dagshift/pull/67): Ruff AIR 0 → 0, 1 pass
+- [`test_scheduler_dags.py`](https://github.com/sduvvuri26/dagshift/pull/68): Ruff AIR 0 → 0, 1 pass
+- [`01_weather_ingest.py`](https://github.com/sduvvuri26/dagshift/pull/69): Ruff AIR 1 → 0, 1 pass
+- [`02_orders_daily.py`](https://github.com/sduvvuri26/dagshift/pull/70): Ruff AIR 1 → 0, 1 pass
+- [`05_wait_for_file.py`](https://github.com/sduvvuri26/dagshift/pull/71): Ruff AIR 1 → 0, 1 pass
+- [`06_trigger_downstream.py`](https://github.com/sduvvuri26/dagshift/pull/72): Ruff AIR 1 → 0, 1 pass
+- [`08_external_sensor.py`](https://github.com/sduvvuri26/dagshift/pull/73): Ruff AIR 1 → 0, 1 pass
+- [`09_short_circuit.py`](https://github.com/sduvvuri26/dagshift/pull/74): Ruff AIR 1 → 0, 1 pass
+- [`10_task_group_etl.py`](https://github.com/sduvvuri26/dagshift/pull/75): Ruff AIR 1 → 0, 1 pass
+- [`19_timedelta_schedule.py`](https://github.com/sduvvuri26/dagshift/pull/76): Ruff AIR 1 → 0, 1 pass
+- [`example_branch_operator_decorator.py`](https://github.com/sduvvuri26/dagshift/pull/77): Ruff AIR 1 → 0, 2 passes
+- [`example_branch_operator.py`](https://github.com/sduvvuri26/dagshift/pull/78): Ruff AIR 1 → 0, 2 passes
+- [`test_dag_parsing_context.py`](https://github.com/sduvvuri26/dagshift/pull/79): Ruff AIR 0 → 0, 1 pass
+- [`test_invalid_param.py`](https://github.com/sduvvuri26/dagshift/pull/80): Ruff AIR 0 → 0, 3 passes
+- [`test_invalid_param2.py`](https://github.com/sduvvuri26/dagshift/pull/81): Ruff AIR 0 → 0, 2 passes
+- [`test_parsing_context.py`](https://github.com/sduvvuri26/dagshift/pull/82): Ruff AIR 0 → 0, 1 pass
+- [`18_cron_backfill.py`](https://github.com/sduvvuri26/dagshift/pull/83): Ruff AIR 1 → 0, 1 pass
+- [`test_dag_xcom_openlineage.py`](https://github.com/sduvvuri26/dagshift/pull/84): Ruff AIR 0 → 0, 1 pass
+- [`test_external_task_sensor_check_existense.py`](https://github.com/sduvvuri26/dagshift/pull/85): Ruff AIR 0 → 0, 1 pass
+- [`04_branch_by_weekday.py`](https://github.com/sduvvuri26/dagshift/pull/86): Ruff AIR 3 → 0, 1 pass
+- [`24_subdag_nested_deps.py`](https://github.com/sduvvuri26/dagshift/pull/88): Ruff AIR 3 → 0, 1 pass
+- [`test_impersonation_subdag.py`](https://github.com/sduvvuri26/dagshift/pull/89): Ruff AIR 1 → 0, 1 pass
+- [`test_subdag.py`](https://github.com/sduvvuri26/dagshift/pull/90): Ruff AIR 1 → 0, 1 pass
+- [`03_cleanup_tmp.py`](https://github.com/sduvvuri26/dagshift/pull/91): Ruff AIR 4 → 0, 1 pass
+- [`13_window_next_ds.py`](https://github.com/sduvvuri26/dagshift/pull/92): Ruff AIR 1 → 0, 1 pass
+- [`16_xcom_without_task_ids.py`](https://github.com/sduvvuri26/dagshift/pull/93): Ruff AIR 1 → 0, 1 pass
+- [`17_xcom_template.py`](https://github.com/sduvvuri26/dagshift/pull/94): Ruff AIR 1 → 0, 1 pass
+- [`example_inlet_event_extra.py`](https://github.com/sduvvuri26/dagshift/pull/95): Ruff AIR 0 → 0, 1 pass
+- [`example_outlet_event_extra.py`](https://github.com/sduvvuri26/dagshift/pull/96): Ruff AIR 0 → 0, 1 pass
+- [`test_default_views.py`](https://github.com/sduvvuri26/dagshift/pull/97): Ruff AIR 2 → 0, 1 pass
+- [`21_dataset_producer.py`](https://github.com/sduvvuri26/dagshift/pull/98): Ruff AIR 1 → 0, 1 pass
+- [`23_subdag_regions.py`](https://github.com/sduvvuri26/dagshift/pull/99): Ruff AIR 5 → 0, 1 pass
+- [`test_issue_1225.py`](https://github.com/sduvvuri26/dagshift/pull/100): Ruff AIR 0 → 0, 1 pass
+- [`test_only_empty_tasks.py`](https://github.com/sduvvuri26/dagshift/pull/101): Ruff AIR 0 → 0, 1 pass
+- [`test_datasets.py`](https://github.com/sduvvuri26/dagshift/pull/102): Ruff AIR 0 → 0, 1 pass
+- [`11_partition_by_execution_date.py`](https://github.com/sduvvuri26/dagshift/pull/103): Ruff AIR 1 → 0, 1 pass
+- [`12_compare_with_yesterday.py`](https://github.com/sduvvuri26/dagshift/pull/104): Ruff AIR 1 → 0, 1 pass
+- [`22_dataset_consumer.py`](https://github.com/sduvvuri26/dagshift/pull/105): Ruff AIR 0 → 0, 1 pass
+- [`28_custom_timetable_plugin.py`](https://github.com/sduvvuri26/dagshift/pull/106): Ruff AIR 1 → 0, 1 pass
+- [`example_branch_python_dop_operator_3.py`](https://github.com/sduvvuri26/dagshift/pull/107): Ruff AIR 3 → 0, 1 pass
+- [`15_prev_execution_date.py`](https://github.com/sduvvuri26/dagshift/pull/108): Ruff AIR 2 → 0, 1 pass
+- [`example_dataset_alias_with_no_taskflow.py`](https://github.com/sduvvuri26/dagshift/pull/109): Ruff AIR 0 → 0, 1 pass
+- [`example_dataset_alias.py`](https://github.com/sduvvuri26/dagshift/pull/110): Ruff AIR 0 → 0, 1 pass
+- [`14_tomorrow_ds_template.py`](https://github.com/sduvvuri26/dagshift/pull/112): Ruff AIR 1 → 0, 1 pass
+- [`example_datasets.py`](https://github.com/sduvvuri26/dagshift/pull/116): Ruff AIR 0 → 0, 1 pass
+
+The crew merged nothing. 7.0 hours unattended, 0 crashes survived, Tirion cost $8.8094.

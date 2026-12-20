@@ -199,6 +199,14 @@ pre.diff span{display:block;padding:0 10px;white-space:pre}
 .tl-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8125rem;margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.8125rem;margin:10px 0 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.summary{margin:20px 0 0;font-size:1.0625rem}
+.badge{display:inline-block;padding:0 7px;margin-right:6px;border-radius:6px;font-size:.6875rem;font-weight:700;
+text-transform:uppercase;letter-spacing:.04em;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber);vertical-align:1px}
+details.prs{margin:0 0 14px}
+details.prs>summary{cursor:pointer;font-weight:600;padding:4px 0}
+details.prs .pills{margin-top:8px}
+details.raw{margin-top:14px}
+details.raw>summary{cursor:pointer;color:var(--muted);font-size:.875rem}
 footer{margin-top:36px;color:var(--muted);font-size:.8125rem}
 @media (max-width:520px){main{padding:14px 10px 36px}h1{font-size:1.3rem}.tile b{font-size:1.35rem}}
 `;
@@ -268,14 +276,48 @@ function diffHtml(diff: string | null): string {
   return `<pre class="diff">${shown.join("")}</pre>${more}`;
 }
 
+interface ParkText {
+  /** What to show as the reason. */
+  text: string;
+  /** The reason started with "NEEDS HUMAN: " (stripped from `text`). */
+  needsHuman: boolean;
+  /** Raw text behind a shortened "crew error:" reason. */
+  raw?: string;
+}
+
+const NEEDS_HUMAN = /^NEEDS HUMAN:\s*/i;
+
+/** One short sentence for a "crew error: ..." park reason; the raw text stays available separately. */
+function crewErrorSentence(raw: string): string {
+  // The ledger text is cut at the front of the duration ("fter 46s"), so match without the leading "a".
+  const secs = /(?:^|[^a-z])a?fter (\d+(?:\.\d+)?) ?s\b/i.exec(raw);
+  const after = secs ? ` after ${secs[1]} s` : "";
+  if (/did not produce a usable result/i.test(raw)) return `Tirion stopped without a usable fix${after}`;
+  if (/^crew error:\s*Tirion failed/i.test(raw)) return `Tirion failed on this file${after}`;
+  return "The crew hit an error on this file";
+}
+
+function parkText(reason: string | null | undefined): ParkText {
+  const text = oneLine(reason);
+  if (text === "") return { text: "No reason recorded.", needsHuman: false };
+  const human = NEEDS_HUMAN.exec(text);
+  if (human) return { text: text.slice(human[0].length) || "No reason recorded.", needsHuman: true };
+  if (/^crew error:/i.test(text)) return { text: crewErrorSentence(text), needsHuman: false, raw: text };
+  return { text, needsHuman: false };
+}
+
 function needsYouCard(row: DagRow, id: string): string {
-  const reason = oneLine(row.park_reason) || "No reason recorded.";
-  const guess = (row.best_guess ?? "").trim();
+  const park = parkText(row.park_reason);
+  const guess = (row.best_guess ?? "").trim().replace(NEEDS_HUMAN, "");
+  const badge = park.needsHuman ? `<span class="badge">needs human</span>` : "";
+  const rawHtml = park.raw
+    ? `<details class="raw"><summary>Raw error text</summary><p class="guess">${esc(park.raw)}</p></details>`
+    : "";
   return `<details class="card parked" id="${id}">
-<summary><span class="name">${esc(dagName(row.dag_file))}</span><span class="reason">${esc(reason)}</span></summary>
+<summary><span class="name">${esc(dagName(row.dag_file))}</span><span class="reason">${badge}${esc(park.text)}</span></summary>
 <div class="body"><h3>The agent's best guess</h3>${
     guess ? `<p class="guess">${esc(guess)}</p>` : `<p class="empty">The agent left no guess.</p>`
-  }<h3>Where</h3><p class="guess">${esc(row.dag_file)}${row.branch ? ` on branch ${esc(row.branch)}` : ""}</p>${
+  }${rawHtml}<h3>Where</h3><p class="guess">${esc(row.dag_file)}${row.branch ? ` on branch ${esc(row.branch)}` : ""}</p>${
     officialChip(row) + ciChip(row) !== "" ? `<h3>Checks</h3><p class="facts" style="margin-left:0">${officialChip(row)}${ciChip(row)}</p>` : ""
   }</div>
 </details>`;
@@ -389,16 +431,85 @@ function hoursText(hours: number): string {
   return hours > 0 && hours < 0.1 ? "<0.1" : hours.toFixed(1);
 }
 
+interface Stats {
+  /** DAGs with a pull request. */
+  prs: number;
+  gatesPassed: number;
+  ciPassed: number;
+  /** provider-retry events: outages the crew waited out. */
+  outages: number;
+  /** Cost covered by the Claude plan. */
+  covered: number;
+  /** Cost not covered by the plan. */
+  extra: number;
+  /** DAGs the crew looked up an official Airflow 3 file for (the airflow_examples ones). */
+  examples: number;
+  matched: number;
+}
+
+function nightStats(snap: Snapshot): Stats {
+  const cost = snap.dags.reduce((sum, d) => sum + d.tirion_cost_usd, 0);
+  const covered = snap.dags.reduce((sum, d) => sum + d.tirion_covered_usd, 0);
+  const examples = snap.dags.filter((d) => d.official_path !== null);
+  return {
+    prs: snap.dags.filter((d) => safeUrl(d.pr_url) !== undefined).length,
+    gatesPassed: snap.dags.filter((d) => parseJson<GateResult | undefined>(d.sonar, undefined)?.status === "OK").length,
+    ciPassed: snap.dags.filter((d) => parseJson<CiRecord | undefined>(d.ci, undefined)?.status === "success").length,
+    outages: snap.events.filter((e) => e.kind === "provider-retry").length,
+    covered,
+    extra: Math.max(0, cost - covered),
+    examples: examples.length,
+    matched: examples.filter((d) => d.official_path !== "").length,
+  };
+}
+
+/** Whole-dollar-and-cents amount for a tile; "$0" for nothing. */
+function tileMoney(usd: number): string {
+  return usd < 0.005 ? "$0" : `$${usd.toFixed(2)}`;
+}
+
+/** Two or three plain sentences about the night. Numbers only, so nothing here needs escaping. */
+function nightSummary(s: Summary, st: Stats): string {
+  const went = `Over ${esc(hoursText(s.hours))} hours unattended, the crew went through ${s.total} ${plural(s.total, "DAG", "DAGs")}: ${s.ready} migrated and passed their checks, ${s.parked} ${plural(s.parked, "needs", "need")} a human decision and ${s.skipped} ${plural(s.skipped, "was", "were")} skipped.`;
+  const outages = st.outages > 0 ? ` and waited out ${st.outages} provider ${plural(st.outages, "outage", "outages")}` : "";
+  const opened = `It opened ${st.prs} pull ${plural(st.prs, "request", "requests")}${outages}, but it never merges, so nothing lands until you merge it.`;
+  const next =
+    s.pending > 0
+      ? `${s.pending} ${plural(s.pending, "DAG is", "DAGs are")} still pending.`
+      : s.parked > 0
+        ? `Start with "Needs you" below; the rest can be reviewed and merged when you are ready.`
+        : `Nothing needs you, so the pull requests below are ready for review.`;
+  return `${went} ${opened} ${next}`;
+}
+
 export function renderHtml(ledger: Ledger): string {
   const snap = snapshot(ledger);
   const s = summarizeSnapshot(snap);
   const ids = new Map(snap.dags.map((d, i) => [d.dag_file, `dag-${i}`]));
   const parked = snap.dags.filter((d) => d.status === "parked");
   const ready = snap.dags.filter((d) => d.status === "ready");
-  const covered = snap.dags.reduce((sum, d) => sum + d.tirion_covered_usd, 0);
+  const st = nightStats(snap);
   const span = s.hours * 3_600_000;
 
   const pills = ready.map(prPill).filter((p) => p !== "");
+  const prLinks =
+    pills.length > 0
+      ? `<details class="prs"><summary>Pull requests (${pills.length})</summary><ul class="pills">${pills.map((p) => `<li>${p}</li>`).join("")}</ul></details>\n`
+      : "";
+  const tile = (value: string, label: string) => `<div class="tile"><b>${value}</b><span>${label}</span></div>`;
+  const tiles = [
+    tile(esc(hoursText(s.hours)), `hours unattended${span > 0 && s.hours < 0.1 ? ` (${esc(duration(span))})` : ""}`),
+    tile(String(st.prs), plural(st.prs, "PR opened", "PRs opened")),
+    tile(String(st.gatesPassed), plural(st.gatesPassed, "SonarQube gate passed", "SonarQube gates passed")),
+    tile(String(st.ciPassed), plural(st.ciPassed, "CI run passed", "CI runs passed")),
+    tile(String(st.outages), plural(st.outages, "provider outage survived", "provider outages survived")),
+    tile("0", "merges by the crew"),
+    tile(tileMoney(st.covered), `of plan usage, ${tileMoney(st.extra)} extra`),
+    ...(s.crashes > 0 ? [tile(String(s.crashes), `${plural(s.crashes, "crash", "crashes")} survived`)] : []),
+    ...(st.examples > 0
+      ? [tile(String(st.matched), `matched an official Airflow 3 file${st.matched < st.examples ? ` (of ${st.examples} example DAGs)` : ""}`)]
+      : []),
+  ];
 
   return `<!doctype html>
 <html lang="en">
@@ -412,20 +523,16 @@ export function renderHtml(ledger: Ledger): string {
 <body>
 <main>
 <h1>${headline(s)}</h1>
-<p class="sub">${pendingNote(s).trim() || "The crew finished the night."}</p>
-${pills.length > 0 ? `<ul class="pills">${pills.map((p) => `<li>${p}</li>`).join("")}</ul>` : ""}
 <section class="tiles" aria-label="Night in numbers">
-<div class="tile"><b>${hoursText(s.hours)}</b><span>hours unattended${span > 0 && s.hours < 0.1 ? ` (${esc(duration(span))})` : ""}</span></div>
-<div class="tile"><b>${s.crashes}</b><span>${plural(s.crashes, "crash", "crashes")} survived</span></div>
-<div class="tile"><b>${esc(money(s.costUsd))}</b><span>Tirion cost${covered > 0 ? ` (${esc(money(covered))} covered by plan)` : ""}</span></div>
-<div class="tile"><b>0</b><span>merges by the crew</span></div>
+${tiles.join("\n")}
 </section>
+<p class="summary">${nightSummary(s, st)}</p>
 
 <h2>Needs you (${parked.length})</h2>
 ${parked.length === 0 ? `<p class="empty">Nothing needs you.</p>` : parked.map((d) => needsYouCard(d, ids.get(d.dag_file) ?? "")).join("\n")}
 
 <h2>Ready to merge (${ready.length})</h2>
-${ready.length === 0 ? `<p class="empty">Nothing is ready yet.</p>` : ready.map((d) => readyCard(d, ids.get(d.dag_file) ?? "")).join("\n")}
+${prLinks}${ready.length === 0 ? `<p class="empty">Nothing is ready yet.</p>` : ready.map((d) => readyCard(d, ids.get(d.dag_file) ?? "")).join("\n")}
 
 <h2>Night timeline</h2>
 ${timelineHtml(snap)}
