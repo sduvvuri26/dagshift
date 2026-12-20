@@ -12,5 +12,5 @@ def count_running(session=None):
     print(f"{running} task instances running")
 
 
-with DAG("db_session_in_task", start_date=pendulum.datetime(2024, 1, 1), schedule_interval="@hourly", catchup=False):
+with DAG("db_session_in_task", start_date=pendulum.datetime(2024, 1, 1), schedule="@hourly", catchup=False):
     PythonOperator(task_id="count_running", python_callable=count_running)
