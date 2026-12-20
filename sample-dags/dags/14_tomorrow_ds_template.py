@@ -3,7 +3,7 @@ import pendulum
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
-with DAG("tomorrow_ds_template", start_date=pendulum.datetime(2024, 1, 1), schedule_interval="@daily", catchup=False):
+with DAG("tomorrow_ds_template", start_date=pendulum.datetime(2024, 1, 1), schedule="@daily", catchup=False):
     banner = BashOperator(
         task_id="schedule_banner",
         bash_command="echo 'banner for {{ tomorrow_ds }} (run {{ execution_date }})'",
