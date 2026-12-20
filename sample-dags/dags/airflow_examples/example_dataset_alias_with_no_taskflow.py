@@ -35,9 +35,8 @@ from __future__ import annotations
 
 import pendulum
 
-from airflow import DAG
-from airflow.datasets import Dataset, DatasetAlias
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG, Asset, AssetAlias
 
 with DAG(
     dag_id="dataset_s3_bucket_producer_with_no_taskflow",
@@ -52,7 +51,7 @@ with DAG(
 
     PythonOperator(
         task_id="produce_dataset_events",
-        outlets=[Dataset("s3://bucket/my-task-with-no-taskflow")],
+        outlets=[Asset("s3://bucket/my-task-with-no-taskflow")],
         python_callable=produce_dataset_events,
     )
 
@@ -68,20 +67,20 @@ with DAG(
     def produce_dataset_events_through_dataset_alias_with_no_taskflow(*, outlet_events=None):
         bucket_name = "bucket"
         object_path = "my-task"
-        outlet_events[DatasetAlias("example-alias-no-taskflow")].add(
-            Dataset(f"s3://{bucket_name}/{object_path}")
+        outlet_events[AssetAlias("example-alias-no-taskflow")].add(
+            Asset(f"s3://{bucket_name}/{object_path}")
         )
 
     PythonOperator(
         task_id="produce_dataset_events_through_dataset_alias_with_no_taskflow",
-        outlets=[DatasetAlias("example-alias-no-taskflow")],
+        outlets=[AssetAlias("example-alias-no-taskflow")],
         python_callable=produce_dataset_events_through_dataset_alias_with_no_taskflow,
     )
 
 with DAG(
     dag_id="dataset_s3_bucket_consumer_with_no_taskflow",
     start_date=pendulum.datetime(2021, 1, 1, tz="UTC"),
-    schedule=[Dataset("s3://bucket/my-task-with-no-taskflow")],
+    schedule=[Asset("s3://bucket/my-task-with-no-taskflow")],
     catchup=False,
     tags=["consumer", "dataset"],
 ):
@@ -94,17 +93,17 @@ with DAG(
 with DAG(
     dag_id="dataset_alias_example_alias_consumer_with_no_taskflow",
     start_date=pendulum.datetime(2021, 1, 1, tz="UTC"),
-    schedule=[DatasetAlias("example-alias-no-taskflow")],
+    schedule=[AssetAlias("example-alias-no-taskflow")],
     catchup=False,
     tags=["consumer", "dataset-alias"],
 ):
 
     def consume_dataset_event_from_dataset_alias(*, inlet_events=None):
-        for event in inlet_events[DatasetAlias("example-alias-no-taskflow")]:
+        for event in inlet_events[AssetAlias("example-alias-no-taskflow")]:
             print(event)
 
     PythonOperator(
         task_id="consume_dataset_event_from_dataset_alias",
         python_callable=consume_dataset_event_from_dataset_alias,
-        inlets=[DatasetAlias("example-alias-no-taskflow")],
+        inlets=[AssetAlias("example-alias-no-taskflow")],
     )
