@@ -159,7 +159,7 @@ describe("renderHtml", () => {
     assert.ok(html.includes("2</b><span>provider outages survived"));
     assert.ok(html.includes("0</b><span>merges by the crew"));
     assert.ok(html.includes("$0.75</b><span>of plan usage, $0 extra"));
-    assert.ok(html.includes("1</b><span>matched an official Airflow 3 file"));
+    assert.ok(html.includes("1</b><span>had an official Airflow 3 version to compare against"));
     assert.ok(html.includes("1</b><span>crash survived"));
     assert.ok(!html.includes("</b><span>Tirion cost"), "the old cost tile is gone");
     const summary = /<p class="summary">(.*?)<\/p>/s.exec(html)?.[1] ?? "";
@@ -190,7 +190,7 @@ describe("renderHtml", () => {
     ledger.upsertQueued(A, 1);
     const html = renderHtml(ledger);
     assert.ok(!/crash(es)? survived/.test(html));
-    assert.ok(!html.includes("matched an official Airflow 3 file"));
+    assert.ok(!html.includes("had an official Airflow 3 version"));
     assert.ok(html.includes("0</b><span>provider outages survived"));
     assert.ok(!html.includes('<details class="prs"'));
     ledger.close();
@@ -199,7 +199,7 @@ describe("renderHtml", () => {
   it("counts example DAGs without an official file in the tile label", () => {
     const ledger = fixture();
     ledger.update(C, { official_path: "" });
-    assert.ok(renderHtml(ledger).includes("1</b><span>matched an official Airflow 3 file (of 2 example DAGs)"));
+    assert.ok(renderHtml(ledger).includes("1</b><span>had an official Airflow 3 version to compare against (of 2 example DAGs)"));
     ledger.close();
   });
 

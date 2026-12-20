@@ -444,7 +444,8 @@ interface Stats {
   extra: number;
   /** DAGs the crew looked up an official Airflow 3 file for (the airflow_examples ones). */
   examples: number;
-  matched: number;
+  /** Example DAGs that have an official Airflow 3 version to compare against. */
+  comparable: number;
 }
 
 function nightStats(snap: Snapshot): Stats {
@@ -459,7 +460,7 @@ function nightStats(snap: Snapshot): Stats {
     covered,
     extra: Math.max(0, cost - covered),
     examples: examples.length,
-    matched: examples.filter((d) => d.official_path !== "").length,
+    comparable: examples.filter((d) => d.official_path !== "").length,
   };
 }
 
@@ -507,7 +508,7 @@ export function renderHtml(ledger: Ledger): string {
     tile(tileMoney(st.covered), `of plan usage, ${tileMoney(st.extra)} extra`),
     ...(s.crashes > 0 ? [tile(String(s.crashes), `${plural(s.crashes, "crash", "crashes")} survived`)] : []),
     ...(st.examples > 0
-      ? [tile(String(st.matched), `matched an official Airflow 3 file${st.matched < st.examples ? ` (of ${st.examples} example DAGs)` : ""}`)]
+      ? [tile(String(st.comparable), `had an official Airflow 3 version to compare against${st.comparable < st.examples ? ` (of ${st.examples} example DAGs)` : ""}`)]
       : []),
   ];
 

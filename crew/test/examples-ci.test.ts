@@ -168,7 +168,7 @@ describe("PR body and morning report", () => {
     assert.match(html, /CI failed \(2 min\)/);
     assert.doesNotMatch(html, /javascript:alert/);
     // A DAG that is not an Airflow example shows no official-version note.
-    assert.equal(html.match(/official Airflow 3 version/g)?.length, 3);
+    assert.equal(html.match(/official Airflow 3 version: /g)?.length, 3);
     ledger.close();
   });
 });
