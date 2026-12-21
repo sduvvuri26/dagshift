@@ -3,7 +3,7 @@
 An overnight crew that migrates Apache Airflow 2 DAGs to Airflow 3. It opens one pull request per verified DAG,
 parks the ones that need a human, and leaves a morning report. It never merges anything.
 
-- Demo video (2:19): https://youtu.be/nGYZodhfhxk
+- Demo video (2:26): https://youtu.be/eGLWJNte_qc
 - npm package: https://www.npmjs.com/package/dagshift
 - Overnight run folder: [`runs/2026-12-19/`](runs/2026-12-19/README.md)
 
