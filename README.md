@@ -44,6 +44,23 @@ The corpus has 130 DAGs:
 
 ## What the four agents do
 
+How one night works. Steps 2 to 5 repeat for every DAG, and Omega saves a checkpoint after each step.
+
+```mermaid
+flowchart TD
+    A["make night / dagshift run"] --> S["Scout: check all DAGs, build the queue"]
+    S --> M["Migrator: Ruff safe fixes, then Tirion fixes the DAG"]
+    M --> V["Verifier: Airflow 3 load + Ruff, open PR, SonarQube gate"]
+    V -->|checks fail, up to 3 passes| M
+    V -->|gate OK| R["Reporter: wait for CI"]
+    R -->|CI passed| Ready["Ready PR"]
+    R -->|CI failed or needs human| Parked["Parked with a reason"]
+    Ready --> Next{"More DAGs?"}
+    Parked --> Next
+    Next -->|yes| M
+    Next -->|no| Report["Morning report"]
+```
+
 | Agent | Job |
 |-------|-----|
 | **Scout** | Checks every DAG once against Airflow 3 (AST checks, a real DagBag parse, Ruff `AIR301`/`AIR302`), scores the risk and builds the queue, easiest first. DAGs that already pass are skipped. |
