@@ -7,11 +7,11 @@ parks the ones that need a human, and leaves a morning report. It never merges a
 - npm package: https://www.npmjs.com/package/dagshift
 - Overnight run folder: [`runs/2026-12-19/`](runs/2026-12-19/README.md)
 
-## Last night's real run
+## The overnight run (19-20 Dec 2026)
 
 One unattended run on a MacBook, lid open, on commit `07782f1`.
 
-| | |
+| Measure | Result |
 |---|---|
 | Unattended | 7 h 1 min (2026-12-19 17:27:50Z to 2026-12-20 00:29:22Z) |
 | DAGs | 130 |
@@ -89,6 +89,45 @@ local. Without the SonarQube variables the gate is skipped.
 
 Commands: `dagshift run`, `dagshift check <dag.py>`, `dagshift report`, `dagshift status`, `dagshift reset [--yes]`,
 `dagshift --version`. `dagshift --help` lists every environment variable.
+
+## Use it on your own DAGs
+
+1. In your DAG repo, create the Airflow 3 Python that dagshift looks for:
+
+   ```sh
+   uv venv --python 3.12 .venv-af3
+   uv pip install --python .venv-af3/bin/python "apache-airflow==3.4.1" "ruff==0.16.9" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.12.txt"
+   ```
+
+2. Check one DAG. This uses no AI and no tokens, and it changes nothing:
+
+   ```sh
+   npx dagshift check dags/my_dag.py
+   ```
+
+3. Install Tirion and sign it in to a model provider. See https://www.tirioncode.com/docs/.
+
+4. Point dagshift at your DAG folder:
+
+   ```sh
+   export DAGSHIFT_DAGS_SUBDIR=dags
+   ```
+
+   Optionally set `GITHUB_TOKEN` and `DAGSHIFT_GITHUB_REPO` to open PRs. Set `SONAR_TOKEN`, `SONAR_ORGANIZATION` and
+   `SONAR_PROJECT_KEY` for the quality gate. See `.env.example`.
+
+5. Run the night from the repo root. If it is stopped, run it again and it resumes:
+
+   ```sh
+   npx dagshift run
+   ```
+
+6. In the morning, print the status and rebuild the report. Then open `.dagshift/report/index.html` and review the PRs:
+
+   ```sh
+   npx dagshift status
+   npx dagshift report
+   ```
 
 ### Clean re-runs: `dagshift reset`
 
